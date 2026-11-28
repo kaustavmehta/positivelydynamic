@@ -1,0 +1,195 @@
+{
+ "k_constfold": {
+  "functions": 11,
+  "insns": 1839,
+  "bitops": 137,
+  "branches": 263,
+  "intmul": 1,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_f32_axpy": {
+  "functions": 1,
+  "insns": 5,
+  "fp": 2,
+  "fp_ops": {
+   "mulss": 1,
+   "addss": 1
+  },
+  "external_calls": []
+ },
+ "k_f64_axpy": {
+  "functions": 1,
+  "insns": 5,
+  "fp": 2,
+  "fp_ops": {
+   "mulsd": 1,
+   "addsd": 1
+  },
+  "external_calls": []
+ },
+ "k_fix_incr": {
+  "functions": 1,
+  "insns": 8,
+  "fp": 4,
+  "branches": 1,
+  "fp_ops": {
+   "fildll": 1,
+   "fldt": 1,
+   "fmulp": 1,
+   "fstpt": 1
+  },
+  "external_calls": [
+   "nearbyintl"
+  ]
+ },
+ "k_fp16_mul": {
+  "functions": 5,
+  "insns": 608,
+  "branches": 91,
+  "bitops": 37,
+  "intmul": 1,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_lj_fs": {
+  "functions": 16,
+  "insns": 3208,
+  "branches": 444,
+  "bitops": 233,
+  "fp": 13,
+  "intmul": 4,
+  "fp_ops": {
+   "fldl": 2,
+   "fstp": 1,
+   "fstpl": 1,
+   "ucomisd": 3,
+   "addsd": 5,
+   "sqrtsd": 1
+  },
+  "external_calls": [
+   "__stack_chk_fail",
+   "fmod",
+   "ldexp",
+   "sqrt"
+  ]
+ },
+ "k_p16_add": {
+  "functions": 7,
+  "insns": 1170,
+  "bitops": 79,
+  "branches": 174,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_p16_div": {
+  "functions": 5,
+  "insns": 987,
+  "branches": 141,
+  "bitops": 77,
+  "intmul": 3,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_p16_from_double": {
+  "functions": 2,
+  "insns": 234,
+  "branches": 32,
+  "bitops": 23,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_p16_mul": {
+  "functions": 5,
+  "insns": 747,
+  "bitops": 58,
+  "branches": 114,
+  "intmul": 1,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_p16_sqrt": {
+  "functions": 4,
+  "insns": 730,
+  "branches": 105,
+  "bitops": 53,
+  "fp": 13,
+  "fp_ops": {
+   "ucomisd": 3,
+   "sqrtsd": 1,
+   "fldl": 2,
+   "fstp": 1,
+   "fstpl": 1,
+   "addsd": 5
+  },
+  "external_calls": [
+   "__stack_chk_fail",
+   "fmod",
+   "ldexp",
+   "sqrt"
+  ]
+ },
+ "k_p16_to_double": {
+  "functions": 3,
+  "insns": 494,
+  "branches": 71,
+  "bitops": 30,
+  "fp": 11,
+  "fp_ops": {
+   "fldl": 2,
+   "fstp": 1,
+   "fstpl": 1,
+   "ucomisd": 2,
+   "addsd": 5
+  },
+  "external_calls": [
+   "__stack_chk_fail",
+   "fmod",
+   "ldexp"
+  ]
+ },
+ "k_p8_mul": {
+  "functions": 3,
+  "insns": 392,
+  "bitops": 27,
+  "branches": 70,
+  "intmul": 1,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_quire_mac": {
+  "functions": 3,
+  "insns": 834,
+  "branches": 115,
+  "bitops": 62,
+  "intmul": 1,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ },
+ "k_quire_resolve": {
+  "functions": 3,
+  "insns": 403,
+  "branches": 73,
+  "bitops": 31,
+  "fp_ops": {},
+  "external_calls": [
+   "__stack_chk_fail"
+  ]
+ }
+}

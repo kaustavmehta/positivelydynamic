@@ -1,0 +1,68 @@
+"""All MLIP (stage 2, EMT-Cu-trained BP network) simulations. Usage: python scripts/run_mlip.py [grid|rev|long|all]"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from runner import run_jobs, ROOT
+from ase import units
+
+DT = repr(2.0 * units.fs)
+RUNS = os.path.join('results', 'mlip', 'runs')
+MODEL, INIT = 'data/mlip_model.txt', 'data/mlip_init.f64'
+COST = {'f64': 2, 'f32': 2, 'bf16': 70, 'fp16': 70, 'p32e2': 150, 'p16e2': 100, 'p16e1': 100}
+NN_SCHEMES = ['f32', 'bf16', 'fp16', 'p16e2', 'int8', 'mxint8', 'mxfp8', 'fp8', 'p8e0', 'p8e1', 'p8e2', 'p8e0s', 'p8e1s', 'p8e2s']
+
+def job(pos, comp=None, acc='native', nn=None, nnacc='exact', steps=5000, every=10, tag='grid', reverse=False, perturb=None):
+    if nn:
+        name = f'{tag}__{pos}__nn-{nn}__{nnacc}__n{steps}'
+        cmd = ['engine/bin/mlip_f32', 'run', '--nn', nn, '--nnacc', nnacc]
+        cost = 30
+    else:
+        name = f'{tag}__{pos}__{comp}__{acc}__n{steps}'
+        cmd = [f'engine/bin/mlip_{comp}', 'run', '--acc', acc]
+        cost = COST[comp] * (2 if acc == 'quire' else 1)
+    if perturb: name += f'__p{perturb[1]}'; cmd += ['--perturb', str(perturb[0]), '--pseed', str(perturb[1])]
+    out = os.path.join(RUNS, name)
+    cmd += ['--model', MODEL, '--init', INIT, '--pos', pos, '--dt', DT, '--steps', str(steps), '--out_every', str(every), '--out', out]
+    if reverse: cmd.append('--reverse')
+    return (name, cmd, os.path.join(ROOT, out, 'meta.json'), cost * steps * (2 if reverse else 1))
+
+def grid_jobs():
+    J = []
+    for comp in ['f64', 'f32', 'bf16', 'fp16', 'p32e2', 'p16e2', 'p16e1']:
+        for acc in (['native'] if comp == 'f64' else ['native', 'quire']):
+            J.append(job('f64', comp, acc))
+    for pos, comp, acc in [('f32', 'f32', 'native'), ('fix64', 'f32', 'native'), ('fix64', 'p16e2', 'native'),
+                           ('fix64', 'p16e2', 'quire'), ('fix32', 'p16e2', 'quire'), ('fix64', 'f64', 'native')]:
+        J.append(job(pos, comp, acc))
+    for nn in NN_SCHEMES:
+        for nnacc in (['exact'] if nn == 'int8' else ['exact', 'native']):
+            J.append(job('f64', nn=nn, nnacc=nnacc))
+    for k in range(1, 5):
+        J.append(job('f64', 'f64', 'native', perturb=(1e-7, k)))
+    return J
+
+def rev_jobs():
+    J = []
+    for n in [100, 500]:
+        for pos in ['f64', 'fix64']:
+            J += [job(pos, 'f64', 'native', steps=n, every=n, tag='rev', reverse=True),
+                  job(pos, 'p16e2', 'quire', steps=n, every=n, tag='rev', reverse=True),
+                  job(pos, 'p16e2', 'native', steps=n, every=n, tag='rev', reverse=True),
+                  job(pos, nn='int8', steps=n, every=n, tag='rev', reverse=True),
+                  job(pos, nn='p8e2s', steps=n, every=n, tag='rev', reverse=True)]
+    return J
+
+def long_jobs(steps=25000, every=25):
+    return [job('f64', 'f64', 'native', steps=steps, every=every, tag='long'),
+            job('f32', 'f32', 'native', steps=steps, every=every, tag='long'),
+            job('fix64', 'p16e2', 'quire', steps=steps, every=every, tag='long'),
+            job('fix64', 'p16e2', 'native', steps=steps, every=every, tag='long'),
+            job('f64', nn='int8', steps=steps, every=every, tag='long'),
+            job('f64', nn='p8e0s', steps=steps, every=every, tag='long')]
+
+if __name__ == '__main__':
+    what = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    J = []
+    if what in ('grid', 'all'): J += grid_jobs()
+    if what in ('rev', 'all'): J += rev_jobs()
+    if what in ('long', 'all'): J += long_jobs()
+    print(len(J), 'jobs'); run_jobs(J)
