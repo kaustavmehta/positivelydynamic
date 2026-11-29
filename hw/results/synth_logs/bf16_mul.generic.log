@@ -1,0 +1,1434 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog -I/home/user/mdposit/hw/build/hardfloat/source -I/home/user/mdposit/hw/build/hardfloat/source/RISCV /home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v /home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v /home/user/mdposit/hw/build/hardfloat/source/RISCV/HardFloat_specialize.v /home/user/mdposit/hw/build/hardfloat/source/isSigNaNRecFN.v /home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v /home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v /home/user/mdposit/hw/build/hardfloat/source/addRecFN.v /home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v /home/user/mdposit/hw/build/hardfloat/source/mulAddRecFN.v /home/user/mdposit/hw/build/wrap/bf16_mul.v; hierarchy -check -top bf16_mul; synth -flatten -top bf16_mul; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/bf16_mul.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/bf16_mul.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/bf16_mul.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v' to AST representation.
+Generating RTLIL representation for module `\reverse'.
+Generating RTLIL representation for module `\lowMaskHiLo'.
+Generating RTLIL representation for module `\lowMaskLoHi'.
+Generating RTLIL representation for module `\countLeadingZeros'.
+Generating RTLIL representation for module `\compressBy2'.
+Generating RTLIL representation for module `\compressBy4'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v' to AST representation.
+Generating RTLIL representation for module `\recFNToRawFN'.
+Generating RTLIL representation for module `\roundAnyRawFNToRecFN'.
+Generating RTLIL representation for module `\roundRawFNToRecFN'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/RISCV/HardFloat_specialize.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/RISCV/HardFloat_specialize.v' to AST representation.
+Generating RTLIL representation for module `\iNFromException'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/isSigNaNRecFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/isSigNaNRecFN.v' to AST representation.
+Generating RTLIL representation for module `\isSigNaNRecFN'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v' to AST representation.
+Generating RTLIL representation for module `\fNToRecFN'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v' to AST representation.
+Generating RTLIL representation for module `\recFNToFN'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/addRecFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/addRecFN.v' to AST representation.
+Generating RTLIL representation for module `\addRecFNToRaw'.
+Generating RTLIL representation for module `\addRecFN'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v' to AST representation.
+Generating RTLIL representation for module `\mulRecFNToFullRaw'.
+Generating RTLIL representation for module `\mulRecFNToRaw'.
+Generating RTLIL representation for module `\mulRecFN'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/hardfloat/source/mulAddRecFN.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/hardfloat/source/mulAddRecFN.v' to AST representation.
+Generating RTLIL representation for module `\mulAddRecFNToRaw_preMul'.
+Generating RTLIL representation for module `\mulAddRecFNToRaw_postMul'.
+/home/user/mdposit/hw/build/hardfloat/source/mulAddRecFN.v:296: Warning: Range [2:1] select out of bounds on signal `\intermed_CDom_CAlignDist': Setting 1 MSB bits to undef.
+Generating RTLIL representation for module `\mulAddRecFNToRaw'.
+Generating RTLIL representation for module `\mulAddRecFN'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/bf16_mul.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/bf16_mul.v' to AST representation.
+Generating RTLIL representation for module `\bf16_mul'.
+Successfully finished Verilog frontend.
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     \recFNToFN
+Used module:         \recFNToRawFN
+Used module:     \mulRecFN
+Used module:         \roundRawFNToRecFN
+Used module:             \roundAnyRawFNToRecFN
+Used module:                 \lowMaskLoHi
+Used module:                     \reverse
+Used module:         \mulRecFNToRaw
+Used module:             \isSigNaNRecFN
+Used module:     \fNToRecFN
+Used module:         \countLeadingZeros
+Parameter 1 (\width) = 1
+
+11.2. Executing AST frontend in derive mode using pre-parsed AST for module `\reverse'.
+Parameter 1 (\width) = 1
+Generating RTLIL representation for module `$paramod\reverse\width=s32'00000000000000000000000000000001'.
+Parameter 1 (\width) = 1
+Found cached RTLIL representation for module `$paramod\reverse\width=s32'00000000000000000000000000000001'.
+Parameter 1 (\inWidth) = 4
+Parameter 2 (\topBound) = 2
+Parameter 3 (\bottomBound) = 6
+
+11.3. Executing AST frontend in derive mode using pre-parsed AST for module `\lowMaskLoHi'.
+Parameter 1 (\inWidth) = 4
+Parameter 2 (\topBound) = 2
+Parameter 3 (\bottomBound) = 6
+Generating RTLIL representation for module `$paramod$11fcd83ed3051a5a2d6a97dbfe05208dc992a743\lowMaskLoHi'.
+Parameter 1 (\inExpWidth) = 3
+Parameter 2 (\inSigWidth) = 5
+Parameter 3 (\outExpWidth) = 3
+Parameter 4 (\outSigWidth) = 3
+Parameter 5 (\options) = 0
+
+11.4. Executing AST frontend in derive mode using pre-parsed AST for module `\roundAnyRawFNToRecFN'.
+Parameter 1 (\inExpWidth) = 3
+Parameter 2 (\inSigWidth) = 5
+Parameter 3 (\outExpWidth) = 3
+Parameter 4 (\outSigWidth) = 3
+Parameter 5 (\options) = 0
+Generating RTLIL representation for module `$paramod$e8822d2b2d4df8e56412cc85a04d674bc018d07b\roundAnyRawFNToRecFN'.
+Parameter 1 (\inWidth) = 2
+Parameter 2 (\countWidth) = 2
+
+11.5. Executing AST frontend in derive mode using pre-parsed AST for module `\countLeadingZeros'.
+Parameter 1 (\inWidth) = 2
+Parameter 2 (\countWidth) = 2
+Generating RTLIL representation for module `$paramod$a1d2a7fac7eac7c9bc511e9e5710ba82630d4909\countLeadingZeros'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+
+11.6. Executing AST frontend in derive mode using pre-parsed AST for module `\recFNToRawFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Generating RTLIL representation for module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\recFNToRawFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+
+11.7. Executing AST frontend in derive mode using pre-parsed AST for module `\isSigNaNRecFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Generating RTLIL representation for module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\isSigNaNRecFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Found cached RTLIL representation for module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\recFNToRawFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Found cached RTLIL representation for module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\isSigNaNRecFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Found cached RTLIL representation for module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\recFNToRawFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Parameter 3 (\options) = 0
+
+11.8. Executing AST frontend in derive mode using pre-parsed AST for module `\roundRawFNToRecFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Parameter 3 (\options) = 0
+Generating RTLIL representation for module `$paramod$f0fdc2867967b57c144085292ff33d698a4d3e43\roundRawFNToRecFN'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+
+11.9. Executing AST frontend in derive mode using pre-parsed AST for module `\mulRecFNToRaw'.
+Parameter 1 (\expWidth) = 3
+Parameter 2 (\sigWidth) = 3
+Generating RTLIL representation for module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\mulRecFNToRaw'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+
+11.10. Executing AST frontend in derive mode using pre-parsed AST for module `\recFNToFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Generating RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+
+11.11. Executing AST frontend in derive mode using pre-parsed AST for module `\mulRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Generating RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+
+11.12. Executing AST frontend in derive mode using pre-parsed AST for module `\fNToRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Generating RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Found cached RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN'.
+
+11.13. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         \recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         \roundRawFNToRecFN
+Used module:             $paramod$e8822d2b2d4df8e56412cc85a04d674bc018d07b\roundAnyRawFNToRecFN
+Used module:                 \lowMaskLoHi
+Used module:                     $paramod\reverse\width=s32'00000000000000000000000000000001
+Used module:         \mulRecFNToRaw
+Used module:             $paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\isSigNaNRecFN
+Used module:             $paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         \countLeadingZeros
+Parameter 1 (\inWidth) = 4
+Parameter 2 (\topBound) = 2
+Parameter 3 (\bottomBound) = 6
+Found cached RTLIL representation for module `$paramod$11fcd83ed3051a5a2d6a97dbfe05208dc992a743\lowMaskLoHi'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+
+11.14. Executing AST frontend in derive mode using pre-parsed AST for module `\recFNToRawFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Generating RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Parameter 3 (\options) = 0
+
+11.15. Executing AST frontend in derive mode using pre-parsed AST for module `\roundRawFNToRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Parameter 3 (\options) = 0
+Generating RTLIL representation for module `$paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+
+11.16. Executing AST frontend in derive mode using pre-parsed AST for module `\mulRecFNToRaw'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Generating RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw'.
+Parameter 1 (\inWidth) = 7
+Parameter 2 (\countWidth) = 3
+
+11.17. Executing AST frontend in derive mode using pre-parsed AST for module `\countLeadingZeros'.
+Parameter 1 (\inWidth) = 7
+Parameter 2 (\countWidth) = 3
+Generating RTLIL representation for module `$paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros'.
+
+11.18. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             \roundAnyRawFNToRecFN
+Used module:                 $paramod$11fcd83ed3051a5a2d6a97dbfe05208dc992a743\lowMaskLoHi
+Used module:                     \reverse
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             \isSigNaNRecFN
+Used module:             \recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Parameter 1 (\width) = 4
+
+11.19. Executing AST frontend in derive mode using pre-parsed AST for module `\reverse'.
+Parameter 1 (\width) = 4
+Generating RTLIL representation for module `$paramod\reverse\width=s32'00000000000000000000000000000100'.
+Parameter 1 (\inExpWidth) = 8
+Parameter 2 (\inSigWidth) = 10
+Parameter 3 (\outExpWidth) = 8
+Parameter 4 (\outSigWidth) = 8
+Parameter 5 (\options) = 0
+
+11.20. Executing AST frontend in derive mode using pre-parsed AST for module `\roundAnyRawFNToRecFN'.
+Parameter 1 (\inExpWidth) = 8
+Parameter 2 (\inSigWidth) = 10
+Parameter 3 (\outExpWidth) = 8
+Parameter 4 (\outSigWidth) = 8
+Parameter 5 (\options) = 0
+Generating RTLIL representation for module `$paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+
+11.21. Executing AST frontend in derive mode using pre-parsed AST for module `\isSigNaNRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Generating RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Found cached RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Found cached RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN'.
+Parameter 1 (\expWidth) = 8
+Parameter 2 (\sigWidth) = 8
+Found cached RTLIL representation for module `$paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN'.
+Parameter 1 (\width) = 7
+
+11.22. Executing AST frontend in derive mode using pre-parsed AST for module `\reverse'.
+Parameter 1 (\width) = 7
+Generating RTLIL representation for module `$paramod\reverse\width=s32'00000000000000000000000000000111'.
+
+11.23. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN
+Used module:                 \lowMaskLoHi
+Used module:                     $paramod\reverse\width=s32'00000000000000000000000000000001
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Used module:             $paramod\reverse\width=s32'00000000000000000000000000000111
+Parameter 1 (\inWidth) = 9
+Parameter 2 (\topBound) = 121
+Parameter 3 (\bottomBound) = 130
+
+11.24. Executing AST frontend in derive mode using pre-parsed AST for module `\lowMaskLoHi'.
+Parameter 1 (\inWidth) = 9
+Parameter 2 (\topBound) = 121
+Parameter 3 (\bottomBound) = 130
+Generating RTLIL representation for module `$paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi'.
+
+11.25. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN
+Used module:                 $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi
+Used module:                     \reverse
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Used module:             $paramod\reverse\width=s32'00000000000000000000000000000111
+Parameter 1 (\width) = 9
+
+11.26. Executing AST frontend in derive mode using pre-parsed AST for module `\reverse'.
+Parameter 1 (\width) = 9
+Generating RTLIL representation for module `$paramod\reverse\width=s32'00000000000000000000000000001001'.
+
+11.27. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN
+Used module:                 $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi
+Used module:                     $paramod\reverse\width=s32'00000000000000000000000000001001
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Used module:             $paramod\reverse\width=s32'00000000000000000000000000000111
+
+11.28. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN
+Used module:                 $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi
+Used module:                     $paramod\reverse\width=s32'00000000000000000000000000001001
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Used module:             $paramod\reverse\width=s32'00000000000000000000000000000111
+Removing unused module `$paramod\reverse\width=s32'00000000000000000000000000000100'.
+Removing unused module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\mulRecFNToRaw'.
+Removing unused module `$paramod$f0fdc2867967b57c144085292ff33d698a4d3e43\roundRawFNToRecFN'.
+Removing unused module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\isSigNaNRecFN'.
+Removing unused module `$paramod$f16964ff25138183b0ef630f90a8edaa0d2b033a\recFNToRawFN'.
+Removing unused module `$paramod$a1d2a7fac7eac7c9bc511e9e5710ba82630d4909\countLeadingZeros'.
+Removing unused module `$paramod$e8822d2b2d4df8e56412cc85a04d674bc018d07b\roundAnyRawFNToRecFN'.
+Removing unused module `$paramod$11fcd83ed3051a5a2d6a97dbfe05208dc992a743\lowMaskLoHi'.
+Removing unused module `$paramod\reverse\width=s32'00000000000000000000000000000001'.
+Removing unused module `\mulAddRecFN'.
+Removing unused module `\mulAddRecFNToRaw'.
+Removing unused module `\mulAddRecFNToRaw_postMul'.
+Removing unused module `\mulAddRecFNToRaw_preMul'.
+Removing unused module `\mulRecFN'.
+Removing unused module `\mulRecFNToRaw'.
+Removing unused module `\mulRecFNToFullRaw'.
+Removing unused module `\addRecFN'.
+Removing unused module `\addRecFNToRaw'.
+Removing unused module `\recFNToFN'.
+Removing unused module `\fNToRecFN'.
+Removing unused module `\isSigNaNRecFN'.
+Removing unused module `\iNFromException'.
+Removing unused module `\roundRawFNToRecFN'.
+Removing unused module `\roundAnyRawFNToRecFN'.
+Removing unused module `\recFNToRawFN'.
+Removing unused module `\compressBy4'.
+Removing unused module `\compressBy2'.
+Removing unused module `\countLeadingZeros'.
+Removing unused module `\lowMaskLoHi'.
+Removing unused module `\lowMaskHiLo'.
+Removing unused module `\reverse'.
+Removed 31 unused modules.
+Mapping positional arguments of cell $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros.reverse_in ($paramod\reverse\width=s32'00000000000000000000000000000111).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw.isSigNaN_b ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw.recFNToRawFN_b ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw.isSigNaN_a ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw.recFNToRawFN_a ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN).
+Mapping positional arguments of cell $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN.roundAnyRawFNToRecFN ($paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN).
+Mapping positional arguments of cell bf16_mul.co ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN).
+Mapping positional arguments of cell bf16_mul.u ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN).
+Mapping positional arguments of cell bf16_mul.cb ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN).
+Mapping positional arguments of cell bf16_mul.ca ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN.countLeadingZeros ($paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN.roundRawOut ($paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN.mulRecFNToRaw ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw).
+Mapping positional arguments of cell $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN.recFNToRawFN ($paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN).
+Mapping positional arguments of cell $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi.reverse ($paramod\reverse\width=s32'00000000000000000000000000001001).
+Mapping positional arguments of cell $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN.genblk2.genblk1.lowMask_roundMask ($paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi).
+
+12. Executing SYNTH pass.
+
+12.1. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1.1. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN
+Used module:                 $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi
+Used module:                     $paramod\reverse\width=s32'00000000000000000000000000001001
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Used module:             $paramod\reverse\width=s32'00000000000000000000000000000111
+
+12.1.2. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN
+Used module:         $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN
+Used module:             $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN
+Used module:                 $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi
+Used module:                     $paramod\reverse\width=s32'00000000000000000000000000001001
+Used module:         $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw
+Used module:             $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN
+Used module:     $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN
+Used module:         $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros
+Used module:             $paramod\reverse\width=s32'00000000000000000000000000000111
+Removed 0 unused modules.
+
+12.2. Executing PROC pass (convert processes to netlists).
+
+12.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+12.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+12.2.4. Executing PROC_INIT pass (extract init attributes).
+
+12.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+12.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+12.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+12.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+12.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw.
+Optimizing module $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN.
+Optimizing module bf16_mul.
+Optimizing module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN.
+<suppressed ~5 debug messages>
+Optimizing module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN.
+Optimizing module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\reverse\width=s32'00000000000000000000000000000111.
+Optimizing module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN.
+Optimizing module $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN.
+<suppressed ~24 debug messages>
+Optimizing module $paramod\reverse\width=s32'00000000000000000000000000001001.
+
+12.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$2f6f88fc0a8b6f1e1c03f6d8aab57298740e9de6\countLeadingZeros.
+Deleting now unused module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFNToRaw.
+Deleting now unused module $paramod$dec2740f9c7bc6ca9febd1bbd1a8cf5f82a7e597\roundRawFNToRecFN.
+Deleting now unused module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToRawFN.
+Deleting now unused module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\fNToRecFN.
+Deleting now unused module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\mulRecFN.
+Deleting now unused module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\recFNToFN.
+Deleting now unused module $paramod$41402ef21a6a2b835a2462de2de79fd63f0ea140\lowMaskLoHi.
+Deleting now unused module $paramod\reverse\width=s32'00000000000000000000000000000111.
+Deleting now unused module $paramod$32e2a9b062582e570d6912119846bfe7e7e00182\isSigNaNRecFN.
+Deleting now unused module $paramod$912fe15b102f5c2899efd880fa33d084b00734dd\roundAnyRawFNToRecFN.
+Deleting now unused module $paramod\reverse\width=s32'00000000000000000000000000001001.
+<suppressed ~16 debug messages>
+
+12.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+<suppressed ~49 debug messages>
+
+12.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 24 unused cells and 163 unused wires.
+<suppressed ~36 debug messages>
+
+12.6. Executing CHECK pass (checking for obvious problems).
+Checking module bf16_mul...
+Found and reported 0 problems.
+
+12.7. Executing OPT pass (performing simple optimizations).
+
+12.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+12.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+12.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+12.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+12.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.7.16. Finished OPT passes. (There is nothing left to do.)
+
+12.8. Executing FSM pass (extract and optimize FSM).
+
+12.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+12.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+12.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+12.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+12.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+12.9. Executing OPT pass (performing simple optimizations).
+
+12.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+12.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.9.9. Finished OPT passes. (There is nothing left to do.)
+
+12.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$754 ($mux).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$760 ($mux).
+Removed top 1 bits (of 7) from port Y of cell bf16_mul.$flatten\ca.$shl$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:63$710 ($shl).
+Removed top 6 bits (of 9) from port A of cell bf16_mul.$flatten\ca.$auto$opt_expr.cc:706:replace_const_cells$920 ($not).
+Removed top 23 bits (of 32) from mux cell bf16_mul.$flatten\ca.$ternary$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$714 ($mux).
+Removed top 30 bits (of 32) from mux cell bf16_mul.$flatten\ca.$ternary$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:66$715 ($mux).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\ca.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+Removed top 24 bits (of 32) from port B of cell bf16_mul.$flatten\ca.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$759 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$759 ($or).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$758 ($mux).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$757 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$757 ($or).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$756 ($mux).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$755 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$755 ($or).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$753 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$753 ($or).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$754 ($mux).
+Removed top 30 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$752 ($mux).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$753 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$753 ($or).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$751 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$751 ($or).
+Removed top 30 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$752 ($mux).
+Removed top 30 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$750 ($mux).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$751 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$751 ($or).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$761 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$761 ($or).
+Removed top 30 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$750 ($mux).
+Removed top 31 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$748 ($mux).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$761 ($or).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$761 ($or).
+Removed top 24 bits (of 32) from port A of cell bf16_mul.$flatten\cb.\countLeadingZeros.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$747 ($and).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$747 ($and).
+Removed top 24 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$747 ($and).
+Removed top 31 bits (of 32) from mux cell bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$748 ($mux).
+Removed top 25 bits (of 32) from port A of cell bf16_mul.$flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+Removed top 31 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+Removed top 24 bits (of 32) from port A of cell bf16_mul.$flatten\ca.\countLeadingZeros.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$747 ($and).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$747 ($and).
+Removed top 24 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$747 ($and).
+Removed top 25 bits (of 32) from port A of cell bf16_mul.$flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+Removed top 31 bits (of 32) from port B of cell bf16_mul.$flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$759 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$759 ($or).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$756 ($mux).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$758 ($mux).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$755 ($or).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$755 ($or).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$757 ($or).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$757 ($or).
+Removed top 6 bits (of 9) from port A of cell bf16_mul.$flatten\cb.$auto$opt_expr.cc:706:replace_const_cells$920 ($not).
+Removed top 30 bits (of 32) from mux cell bf16_mul.$flatten\cb.$ternary$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:66$715 ($mux).
+Removed top 23 bits (of 32) from mux cell bf16_mul.$flatten\cb.$ternary$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$714 ($mux).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\cb.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+Removed top 24 bits (of 32) from port B of cell bf16_mul.$flatten\cb.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\cb.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+Removed top 29 bits (of 32) from mux cell bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$760 ($mux).
+Removed top 1 bits (of 7) from port Y of cell bf16_mul.$flatten\cb.$shl$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:63$710 ($shl).
+Removed top 22 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:213$869 ($mux).
+Removed top 9 bits (of 11) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:221$882 ($add).
+Removed top 22 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:213$870 ($not).
+Removed top 3 bits (of 10) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:226$884 ($mux).
+Removed top 21 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:216$873 ($not).
+Removed top 28 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ge$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:228$886 ($ge).
+Removed top 29 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ge$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:228$886 ($ge).
+Removed top 24 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$lt$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:230$887 ($lt).
+Removed top 382 bits (of 513) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.\genblk2.genblk1.lowMask_roundMask.$sshr$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:103$918 ($sshr).
+Removed top 22 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:211$880 ($mux).
+Removed top 2 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864 ($add).
+Removed top 31 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864 ($add).
+Removed top 1 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864 ($add).
+Removed top 21 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$862 ($or).
+Removed top 1 bits (of 8) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:199$850 ($and).
+Removed top 1 bits (of 11) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:192$841 ($not).
+Removed top 25 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$833 ($or).
+Removed top 25 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$833 ($or).
+Removed top 25 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$833 ($or).
+Removed top 26 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:309$832 ($mux).
+Removed top 25 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$825 ($or).
+Removed top 25 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$825 ($or).
+Removed top 25 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$825 ($or).
+Removed top 25 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:307$824 ($mux).
+Removed top 25 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$819 ($mux).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$817 ($or).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$817 ($or).
+Removed top 23 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$817 ($or).
+Removed top 23 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816 ($mux).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$815 ($or).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$815 ($or).
+Removed top 23 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$815 ($or).
+Removed top 23 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814 ($mux).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$809 ($and).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$809 ($and).
+Removed top 23 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$809 ($and).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$808 ($not).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$808 ($not).
+Removed top 25 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$807 ($mux).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$800 ($and).
+Removed top 23 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:287$800 ($and).
+Removed top 23 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$799 ($not).
+Removed top 23 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$799 ($not).
+Removed top 23 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798 ($mux).
+Removed top 31 bits (of 32) from mux cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:284$796 ($mux).
+Converting cell bf16_mul.$flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 ($add) from signed to unsigned.
+Removed top 21 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 ($add).
+Removed top 1 bits (of 10) from port A of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 ($add).
+Removed top 1 bits (of 10) from port B of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 ($add).
+Removed top 1 bits (of 11) from port Y of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 ($add).
+Removed top 21 bits (of 32) from port A of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub).
+Removed top 22 bits (of 32) from port B of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub).
+Converting cell bf16_mul.$flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub) from signed to unsigned.
+Removed top 22 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub).
+Removed top 1 bits (of 11) from port A of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub).
+Removed top 1 bits (of 10) from port B of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub).
+Removed top 1 bits (of 9) from port A of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$mul$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:156$740 ($mul).
+Removed top 1 bits (of 9) from port B of cell bf16_mul.$flatten\u.\mulRecFNToRaw.$mul$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:156$740 ($mul).
+Removed top 25 bits (of 32) from port A of cell bf16_mul.$flatten\co.$shr$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$703 ($shr).
+Removed top 24 bits (of 32) from mux cell bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$705 ($mux).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\co.$or$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$701 ($or).
+Removed top 24 bits (of 32) from port A of cell bf16_mul.$flatten\co.$or$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$701 ($or).
+Removed top 24 bits (of 32) from port B of cell bf16_mul.$flatten\co.$or$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$701 ($or).
+Removed top 24 bits (of 32) from mux cell bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:64$700 ($mux).
+Removed top 25 bits (of 32) from mux cell bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$706 ($mux).
+Removed top 24 bits (of 32) from mux cell bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$697 ($mux).
+Removed top 31 bits (of 32) from port B of cell bf16_mul.$flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696 ($add).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696 ($add).
+Removed top 24 bits (of 32) from port A of cell bf16_mul.$flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696 ($add).
+Removed top 1 bits (of 10) from port A of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695 ($sub).
+Removed top 1 bits (of 9) from port B of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695 ($sub).
+Removed top 24 bits (of 32) from port Y of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695 ($sub).
+Removed top 1 bits (of 9) from port A of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695 ($sub).
+Removed top 24 bits (of 32) from port A of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694 ($sub).
+Removed top 1 bits (of 10) from port B of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694 ($sub).
+Removed top 29 bits (of 32) from port Y of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694 ($sub).
+Removed top 7 bits (of 8) from port A of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694 ($sub).
+Removed top 6 bits (of 9) from port B of cell bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694 ($sub).
+Removed top 1 bits (of 10) from port A of cell bf16_mul.$flatten\co.$lt$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:58$693 ($lt).
+Removed top 1 bits (of 9) from port B of cell bf16_mul.$flatten\co.$lt$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:58$693 ($lt).
+Removed top 1 bits (of 32) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$871 ($and).
+Removed top 22 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$871 ($and).
+Removed top 21 bits (of 31) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$871 ($and).
+Removed top 22 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$871 ($and).
+Removed top 20 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:216$874 ($and).
+Removed top 20 bits (of 32) from port B of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:216$874 ($and).
+Removed top 25 bits (of 32) from port Y of cell bf16_mul.$flatten\co.$shr$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$703 ($shr).
+Removed top 1 bits (of 8) from mux cell bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$705 ($mux).
+Removed top 22 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:213$870 ($not).
+Removed top 20 bits (of 32) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:216$873 ($not).
+Removed top 21 bits (of 30) from port A of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864 ($add).
+Removed top 21 bits (of 31) from port Y of cell bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864 ($add).
+Removed top 30 bits (of 32) from wire bf16_mul.$flatten\ca.$or$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:66$716_Y.
+Removed top 1 bits (of 7) from wire bf16_mul.$flatten\ca.$shl$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:63$710_Y.
+Removed top 23 bits (of 32) from wire bf16_mul.$flatten\ca.$ternary$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$714_Y.
+Removed top 24 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746_Y.
+Removed top 31 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$749_Y.
+Removed top 30 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$750_Y.
+Removed top 30 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$752_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$754_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$756_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$758_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$760_Y.
+Removed top 1 bits (of 7) from wire bf16_mul.$flatten\cb.$shl$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:63$710_Y.
+Removed top 23 bits (of 32) from wire bf16_mul.$flatten\cb.$ternary$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$714_Y.
+Removed top 24 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746_Y.
+Removed top 31 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$749_Y.
+Removed top 30 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$750_Y.
+Removed top 30 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$752_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$754_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$756_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$758_Y.
+Removed top 29 bits (of 32) from wire bf16_mul.$flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$760_Y.
+Removed top 24 bits (of 32) from wire bf16_mul.$flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696_Y.
+Removed top 25 bits (of 32) from wire bf16_mul.$flatten\co.$shr$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$703_Y.
+Removed top 24 bits (of 32) from wire bf16_mul.$flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695_Y.
+Removed top 26 bits (of 32) from wire bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:64$700_Y.
+Removed top 31 bits (of 32) from wire bf16_mul.$flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:66$705_Y.
+Removed top 22 bits (of 32) from wire bf16_mul.$flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738_Y.
+Removed top 22 bits (of 32) from wire bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864_Y.
+Removed top 22 bits (of 32) from wire bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$871_Y.
+Removed top 20 bits (of 32) from wire bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$and$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:216$874_Y.
+Removed top 22 bits (of 32) from wire bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:213$870_Y.
+Removed top 20 bits (of 32) from wire bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$not$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:216$873_Y.
+Removed top 382 bits (of 513) from wire bf16_mul.$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.\genblk2.genblk1.lowMask_roundMask.$sshr$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:103$918_Y.
+Removed top 2 bits (of 5) from wire bf16_mul.fl.
+
+12.11. Executing PEEPOPT pass (run peephole optimizers).
+
+12.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 0 unused cells and 68 unused wires.
+<suppressed ~1 debug messages>
+
+12.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module bf16_mul:
+  creating $macc model for $flatten\ca.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+  creating $macc model for $flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+  creating $macc model for $flatten\cb.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717 ($add).
+  creating $macc model for $flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746 ($add).
+  creating $macc model for $flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696 ($add).
+  creating $macc model for $flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694 ($sub).
+  creating $macc model for $flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695 ($sub).
+  creating $macc model for $flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 ($add).
+  creating $macc model for $flatten\u.\mulRecFNToRaw.$mul$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:156$740 ($mul).
+  creating $macc model for $flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739 ($sub).
+  creating $macc model for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864 ($add).
+  creating $macc model for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:221$882 ($add).
+  merging $macc model for $flatten\u.\mulRecFNToRaw.$add$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$738 into $flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739.
+  merging $macc model for $flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$695 into $flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696.
+  creating $alu model for $macc $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864.
+  creating $alu model for $macc $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:221$882.
+  creating $alu model for $macc $flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694.
+  creating $alu model for $macc $flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746.
+  creating $alu model for $macc $flatten\cb.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717.
+  creating $alu model for $macc $flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746.
+  creating $alu model for $macc $flatten\ca.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717.
+  creating $macc cell for $flatten\co.$add$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:63$696: $auto$alumacc.cc:365:replace_macc$956
+  creating $macc cell for $flatten\u.\mulRecFNToRaw.$mul$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:156$740: $auto$alumacc.cc:365:replace_macc$957
+  creating $macc cell for $flatten\u.\mulRecFNToRaw.$sub$/home/user/mdposit/hw/build/hardfloat/source/mulRecFN.v:155$739: $auto$alumacc.cc:365:replace_macc$958
+  creating $alu model for $flatten\co.$lt$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:58$693 ($lt): new $alu
+  creating $alu model for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ge$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:228$886 ($ge): new $alu
+  creating $alu model for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$lt$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:230$887 ($lt): new $alu
+  creating $alu cell for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$lt$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:230$887: $auto$alumacc.cc:485:replace_alu$962
+  creating $alu cell for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ge$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:228$886: $auto$alumacc.cc:485:replace_alu$975
+  creating $alu cell for $flatten\co.$lt$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:58$693: $auto$alumacc.cc:485:replace_alu$986
+  creating $alu cell for $flatten\ca.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717: $auto$alumacc.cc:485:replace_alu$997
+  creating $alu cell for $flatten\ca.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746: $auto$alumacc.cc:485:replace_alu$1000
+  creating $alu cell for $flatten\cb.$add$/home/user/mdposit/hw/build/hardfloat/source/fNToRecFN.v:65$717: $auto$alumacc.cc:485:replace_alu$1003
+  creating $alu cell for $flatten\cb.\countLeadingZeros.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:119$746: $auto$alumacc.cc:485:replace_alu$1006
+  creating $alu cell for $flatten\co.$sub$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:61$694: $auto$alumacc.cc:485:replace_alu$1009
+  creating $alu cell for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:221$882: $auto$alumacc.cc:485:replace_alu$1012
+  creating $alu cell for $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$add$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:212$864: $auto$alumacc.cc:485:replace_alu$1015
+  created 10 $alu and 3 $macc cells.
+
+12.14. Executing SHARE pass (SAT-based resource sharing).
+
+12.15. Executing OPT pass (performing simple optimizations).
+
+12.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+<suppressed ~3 debug messages>
+
+12.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+12.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 3 unused cells and 7 unused wires.
+<suppressed ~5 debug messages>
+
+12.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+12.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.15.16. Finished OPT passes. (There is nothing left to do.)
+
+12.16. Executing MEMORY pass.
+
+12.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+12.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+12.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+12.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+12.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+12.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.18. Executing OPT pass (performing simple optimizations).
+
+12.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+<suppressed ~159 debug messages>
+
+12.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+12.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 4 unused cells and 55 unused wires.
+<suppressed ~5 debug messages>
+
+12.18.5. Finished fast OPT passes.
+
+12.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12.20. Executing OPT pass (performing simple optimizations).
+
+12.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+12.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+    New input vector for $reduce_or cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$reduce_or$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:201$853: { $auto$opt_expr.cc:205:group_cell_inputs$1055 \u.mulRecFNToRaw.sigProd [5:0] }
+    Consolidated identical input bits for $mux cell $flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$750:
+      Old ports: A=2'00, B=2'10, Y={ \ca.countLeadingZeros.Bit[2].countSoFar [1] $auto$wreduce.cc:461:run$927 [0] }
+      New ports: A=1'0, B=1'1, Y=\ca.countLeadingZeros.Bit[2].countSoFar [1]
+      New connections: $auto$wreduce.cc:461:run$927 [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$752:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:461:run$928 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$928 [0]
+      New connections: $auto$wreduce.cc:461:run$928 [1] = $auto$wreduce.cc:461:run$928 [0]
+    Consolidated identical input bits for $mux cell $flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$754:
+      Old ports: A=3'000, B=3'100, Y={ \ca.countLeadingZeros.Bit[4].countSoFar [2] $auto$wreduce.cc:461:run$929 [1:0] }
+      New ports: A=1'0, B=1'1, Y=\ca.countLeadingZeros.Bit[4].countSoFar [2]
+      New connections: $auto$wreduce.cc:461:run$929 [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$756:
+      Old ports: A=3'000, B=3'101, Y=$auto$wreduce.cc:461:run$930 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$930 [0]
+      New connections: $auto$wreduce.cc:461:run$930 [2:1] = { $auto$wreduce.cc:461:run$930 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$758:
+      Old ports: A=3'000, B=3'110, Y=$auto$wreduce.cc:461:run$931 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$931 [1]
+      New connections: { $auto$wreduce.cc:461:run$931 [2] $auto$wreduce.cc:461:run$931 [0] } = { $auto$wreduce.cc:461:run$931 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\ca.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$760:
+      Old ports: A=3'000, B=3'111, Y=$auto$wreduce.cc:461:run$932 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$932 [0]
+      New connections: $auto$wreduce.cc:461:run$932 [2:1] = { $auto$wreduce.cc:461:run$932 [0] $auto$wreduce.cc:461:run$932 [0] }
+    Consolidated identical input bits for $mux cell $flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$750:
+      Old ports: A=2'00, B=2'10, Y={ \cb.countLeadingZeros.Bit[2].countSoFar [1] $auto$wreduce.cc:461:run$937 [0] }
+      New ports: A=1'0, B=1'1, Y=\cb.countLeadingZeros.Bit[2].countSoFar [1]
+      New connections: $auto$wreduce.cc:461:run$937 [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$752:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:461:run$938 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$938 [0]
+      New connections: $auto$wreduce.cc:461:run$938 [1] = $auto$wreduce.cc:461:run$938 [0]
+    Consolidated identical input bits for $mux cell $flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$754:
+      Old ports: A=3'000, B=3'100, Y={ \cb.countLeadingZeros.Bit[4].countSoFar [2] $auto$wreduce.cc:461:run$939 [1:0] }
+      New ports: A=1'0, B=1'1, Y=\cb.countLeadingZeros.Bit[4].countSoFar [2]
+      New connections: $auto$wreduce.cc:461:run$939 [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$756:
+      Old ports: A=3'000, B=3'101, Y=$auto$wreduce.cc:461:run$940 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$940 [0]
+      New connections: $auto$wreduce.cc:461:run$940 [2:1] = { $auto$wreduce.cc:461:run$940 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$758:
+      Old ports: A=3'000, B=3'110, Y=$auto$wreduce.cc:461:run$941 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$941 [1]
+      New connections: { $auto$wreduce.cc:461:run$941 [2] $auto$wreduce.cc:461:run$941 [0] } = { $auto$wreduce.cc:461:run$941 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\cb.\countLeadingZeros.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_primitives.v:128$760:
+      Old ports: A=3'000, B=3'111, Y=$auto$wreduce.cc:461:run$942 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$942 [0]
+      New connections: $auto$wreduce.cc:461:run$942 [2:1] = { $auto$wreduce.cc:461:run$942 [0] $auto$wreduce.cc:461:run$942 [0] }
+    Consolidated identical input bits for $mux cell $flatten\co.$ternary$/home/user/mdposit/hw/build/hardfloat/source/recFNToFN.v:64$700:
+      Old ports: A=8'00000000, B=8'11111111, Y=$auto$wreduce.cc:461:run$946 [7:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$946 [0]
+      New connections: $auto$wreduce.cc:461:run$946 [7:1] = { $auto$wreduce.cc:461:run$946 [0] $auto$wreduce.cc:461:run$946 [0] $auto$wreduce.cc:461:run$946 [0] $auto$wreduce.cc:461:run$946 [0] $auto$wreduce.cc:461:run$946 [0] $auto$wreduce.cc:461:run$946 [0] $auto$wreduce.cc:461:run$946 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798:
+      Old ports: A=9'000000000, B=9'111000000, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798_Y [8:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798_Y [6]
+      New connections: { $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798_Y [8:7] $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798_Y [5:0] } = { $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798_Y [6] $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:288$798_Y [6] 6'000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$807:
+      Old ports: A=7'0000000, B=7'1000000, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$807_Y [6:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$807_Y [6]
+      New connections: $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:291$807_Y [5:0] = 6'000000
+    Consolidated identical input bits for $mux cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814:
+      Old ports: A=9'000000000, B=9'110000000, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814_Y [8:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814_Y [7]
+      New connections: { $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814_Y [8] $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814_Y [6:0] } = { $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:294$814_Y [7] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816:
+      Old ports: A=9'000000000, B=9'111000000, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816_Y [8:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816_Y [6]
+      New connections: { $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816_Y [8:7] $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816_Y [5:0] } = { $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816_Y [6] $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:295$816_Y [6] 6'000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$819:
+      Old ports: A=7'0000000, B=7'1000000, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$819_Y [6:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$819_Y [6]
+      New connections: $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:306$819_Y [5:0] = 6'000000
+    Consolidated identical input bits for $mux cell $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:307$824:
+      Old ports: A=7'0000000, B={ \u.roundRawOut.roundAnyRawFNToRecFN.common_fractOut [6] 6'000000 }, Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:307$824_Y [6:0]
+      New ports: A=1'0, B=\u.roundRawOut.roundAnyRawFNToRecFN.common_fractOut [6], Y=$flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:307$824_Y [6]
+      New connections: $flatten\u.\roundRawOut.\roundAnyRawFNToRecFN.$ternary$/home/user/mdposit/hw/build/hardfloat/source/HardFloat_rawFN.v:307$824_Y [5:0] = 6'000000
+  Optimizing cells in module \bf16_mul.
+Performed a total of 20 changes.
+
+12.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+12.20.6. Executing OPT_SHARE pass.
+
+12.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 1 unused cells and 6 unused wires.
+<suppressed ~2 debug messages>
+
+12.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+<suppressed ~83 debug messages>
+
+12.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+12.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.20.14. Executing OPT_SHARE pass.
+
+12.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 0 unused cells and 36 unused wires.
+<suppressed ~1 debug messages>
+
+12.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bf16_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+12.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bf16_mul.
+Performed a total of 0 changes.
+
+12.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+Removed a total of 0 cells.
+
+12.20.22. Executing OPT_SHARE pass.
+
+12.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+
+12.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+
+12.20.26. Finished OPT passes. (There is nothing left to do.)
+
+12.21. Executing TECHMAP pass (map to technology primitives).
+
+12.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+12.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$constmap:7f8d5707c7a75181835c695d8001a952016278ea$paramod$0529309632f7734e253caf1504e30cc3d6278ff9\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$0a77e3c00010cb33e399decd813a7380c6e25cba\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$ab313d375496893adcde266216bf525b268f5522\_90_alu for cells of type $alu.
+Using template $paramod$d1615bf4e5e328245ffd1550e5fe105901cda77b\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$78464f9f65d57061f7490f3fe5dd257e4a61e2b7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper maccmap for cells of type $macc.
+  add { \co.recFNToRawFN.exp [7:6] \u.roundRawOut.roundAnyRawFNToRecFN.genblk2.sRoundedExp [5:0] } (8 bits, unsigned)
+  add 8'01111111 (8 bits, unsigned)
+Using template $paramod$b566a1c74c98c77ef2d871a6dafea3b87badd8b1\_90_alu for cells of type $alu.
+Using template $paramod$b2626aff51a34e60b9c57dceb41667aaf5650a38\_90_alu for cells of type $alu.
+Using template $paramod$0cf90cc92a8a726f7480da3c1dd521ff92701be4\_90_alu for cells of type $alu.
+Using template $paramod$constmap:b6b21f717aa26e652540597017ab0be5c9314058$paramod$e8402c132550ebd5771cdee725cb144a47ec90cb\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshr.
+Using extmapper simplemap for cells of type $logic_or.
+  add { \u.mulRecFNToRaw.isSigNaN_a.in [15:13] \ca.adjustedExp [5:0] } (9 bits, unsigned)
+  add { \u.mulRecFNToRaw.isSigNaN_b.in [15:13] \cb.adjustedExp [5:0] } (9 bits, unsigned)
+  add 10'1100000000 (10 bits, unsigned)
+Using template $paramod$constmap:b5233d63927a6f8e88fe2190895df871ce8c70c4$paramod$1ebe185327a5c62ce56dda25ca42f1887cca405b\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+  add { \u.mulRecFNToRaw.sigA [7] \u.mulRecFNToRaw.recFNToRawFN_a.fract } * { \u.mulRecFNToRaw.sigB [7] \u.mulRecFNToRaw.recFNToRawFN_b.fract } (8x8 bits, unsigned)
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~15497 debug messages>
+
+12.22. Executing OPT pass (performing simple optimizations).
+
+12.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+<suppressed ~1460 debug messages>
+
+12.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+<suppressed ~198 debug messages>
+Removed a total of 66 cells.
+
+12.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 545 unused cells and 676 unused wires.
+<suppressed ~550 debug messages>
+
+12.22.5. Finished fast OPT passes.
+
+12.23. Executing ABC pass (technology mapping using ABC).
+
+12.23.1. Extracting gate netlist of module `\bf16_mul' to `<abc-temp-dir>/input.blif'..
+Extracted 1114 gates and 1148 wires to a netlist network with 32 inputs and 16 outputs.
+
+12.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+12.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:       56
+ABC RESULTS:             ORNOT cells:       52
+ABC RESULTS:              NAND cells:       25
+ABC RESULTS:               NOT cells:       58
+ABC RESULTS:               MUX cells:       80
+ABC RESULTS:            ANDNOT cells:      268
+ABC RESULTS:               AND cells:       36
+ABC RESULTS:               XOR cells:      127
+ABC RESULTS:               NOR cells:      158
+ABC RESULTS:                OR cells:      192
+ABC RESULTS:        internal signals:     1100
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+12.24. Executing OPT pass (performing simple optimizations).
+
+12.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bf16_mul.
+<suppressed ~23 debug messages>
+
+12.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bf16_mul'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+12.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 0 unused cells and 417 unused wires.
+<suppressed ~89 debug messages>
+
+12.24.5. Finished fast OPT passes.
+
+12.25. Executing HIERARCHY pass (managing design hierarchy).
+
+12.25.1. Analyzing design hierarchy..
+Top module:  \bf16_mul
+
+12.25.2. Analyzing design hierarchy..
+Top module:  \bf16_mul
+Removed 0 unused modules.
+
+12.26. Printing statistics.
+
+=== bf16_mul ===
+
+   Number of wires:               1160
+   Number of wire bits:           2477
+   Number of public wires:         127
+   Number of public wire bits:    1444
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1049
+     $_ANDNOT_                     266
+     $_AND_                         36
+     $_MUX_                         80
+     $_NAND_                        25
+     $_NOR_                        158
+     $_NOT_                         58
+     $_ORNOT_                       52
+     $_OR_                         191
+     $_XNOR_                        56
+     $_XOR_                        127
+
+12.27. Executing CHECK pass (checking for obvious problems).
+Checking module bf16_mul...
+Found and reported 0 problems.
+
+13. Executing ABC pass (technology mapping using ABC).
+
+13.1. Extracting gate netlist of module `\bf16_mul' to `<abc-temp-dir>/input.blif'..
+Extracted 1049 gates and 1081 wires to a netlist network with 32 inputs and 16 outputs.
+
+13.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+13.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:             ORNOT cells:       54
+ABC RESULTS:               XOR cells:      133
+ABC RESULTS:            ANDNOT cells:       38
+ABC RESULTS:               MUX cells:       52
+ABC RESULTS:               NOR cells:       28
+ABC RESULTS:                OR cells:       35
+ABC RESULTS:               AND cells:      224
+ABC RESULTS:              XNOR cells:       30
+ABC RESULTS:              NAND cells:      272
+ABC RESULTS:        internal signals:     1033
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bf16_mul..
+Removed 0 unused cells and 1081 unused wires.
+<suppressed ~1 debug messages>
+
+17. Executing Verilog backend.
+
+17.1. Executing BMUXMAP pass.
+
+17.2. Executing DEMUXMAP pass.
+Dumping module `\bf16_mul'.
+
+Warnings: 1 unique messages, 1 total

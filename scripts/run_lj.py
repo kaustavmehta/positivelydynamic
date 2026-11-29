@@ -36,10 +36,17 @@ def grid_jobs(steps=10000, every=20):
         J.append(job('f64', 'f64', 'native', steps, every, perturb=(1e-9, k)))
     return J
 
+def rep_jobs(steps=10000, every=20):
+    """independent replicas (equilibrated states from seeds 2-4) for the comparisons behind H1/H2"""
+    cfgs = [('f64', 'f64', 'native'), ('f32', 'f32', 'native'), ('f64', 'p16e2', 'native'), ('f64', 'p16e2', 'quire'),
+            ('f64', 'p16e1', 'native'), ('f64', 'p16e1', 'quire'), ('f64', 'fp16', 'native'), ('f64', 'fp16', 'quire'),
+            ('fix64', 'p16e2', 'quire'), ('fix64', 'p16e1', 'quire')]
+    return [job(p, c, a, steps, every, seed=s) for s in (2, 3, 4) for p, c, a in cfgs]
+
 def long_jobs(steps=50000, every=100):
     cfgs = [('f64', 'f64', 'native'), ('f32', 'f32', 'native'), ('f32', 'f32', 'quire'), ('fix32', 'f32', 'native'),
-            ('fix64', 'p16e2', 'quire'), ('fix64', 'p16e2', 'native'), ('f64', 'p16e2', 'quire'), ('f64', 'p16e2', 'native'),
-            ('fix64', 'bf16', 'quire'), ('fix64', 'fp16', 'quire'), ('fix64', 'p32e2', 'quire'), ('fix32', 'p16e2', 'quire')]
+            ('fix64', 'p16e2', 'quire'), ('fix64', 'p16e2', 'native'),
+            ('fix64', 'p16e1', 'quire'), ('fix64', 'p16e1', 'native'), ('fix64', 'fp16', 'quire'), ('fix32', 'p16e2', 'quire')]
     return [job(p, c, a, steps, every, tag='long') for p, c, a in cfgs]
 
 def rev_jobs():
@@ -50,6 +57,10 @@ def rev_jobs():
             for comp in ['f32', 'bf16', 'p16e2']:
                 for acc in ['native', 'quire']:
                     J.append(job(pos, comp, acc, n, n, tag='rev', reverse=True))
+    for n in [3000, 10000]:      # onset of chaotic amplification with float positions
+        for comp, acc in [('f64', 'native'), ('f32', 'native'), ('p16e2', 'quire'), ('bf16', 'native')]:
+            J.append(job('f64', comp, acc, n, n, tag='rev', reverse=True))
+        J.append(job('fix64', 'p16e2', 'quire', n, n, tag='rev', reverse=True))
     return J
 
 if __name__ == '__main__':
@@ -57,6 +68,7 @@ if __name__ == '__main__':
     J = []
     if what in ('grid', 'all'): J += grid_jobs()
     if what in ('rev', 'all'): J += rev_jobs()
+    if what in ('rep', 'all'): J += rep_jobs()
     if what in ('long', 'all'): J += long_jobs()
     print(len(J), 'jobs')
     run_jobs(J)

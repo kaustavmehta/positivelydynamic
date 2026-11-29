@@ -1,0 +1,61 @@
+format,unit,bits,source,gates_total,nand2_eq,luts,logic_depth,verified,notes
+fp32,add,32,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),2186,3302.9,993,146,"yes (100400 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp32,mul,32,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),4839,6864.7,2501,169,"yes (100400 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp32,mac,32,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),6544,9402.0,3171,277,"yes (101400 vec rtl, 5000 gate-level)","mul then add, two roundings, IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp32,fma,32,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),7351,10916.3,3628,244,"yes (101400 vec rtl, 5000 gate-level)","fused a*b+c, single rounding, IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp16,add,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),1009,1452.9,480,86,"yes (100400 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp16,mul,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),1294,1809.2,600,95,"yes (100400 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp16,mac,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),2073,2953.1,897,161,"yes (101400 vec rtl, 5000 gate-level)","mul then add, two roundings, IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp16,fma,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),2416,3569.0,1162,145,"yes (101400 vec rtl, 5000 gate-level)","fused a*b+c, single rounding, IEEE RNE, subnormals; IEEE in/out incl. recoding"
+bf16,add,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),848,1204.5,335,91,"yes (100400 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE in/out incl. recoding"
+bf16,mul,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),871,1217.3,375,76,"yes (100400 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE in/out incl. recoding"
+bf16,mac,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),1548,2189.8,615,136,"yes (101400 vec rtl, 5000 gate-level)","mul then add, two roundings, IEEE RNE, subnormals; IEEE in/out incl. recoding"
+bf16,fma,16,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),1805,2638.0,917,135,"yes (101400 vec rtl, 5000 gate-level)","fused a*b+c, single rounding, IEEE RNE, subnormals; IEEE in/out incl. recoding"
+fp8_e4m3,add,8,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),426,592.6,182,60,"yes (65536 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE-style E4M3 (has Inf, max 240), not OCP E4M3FN; IEEE in/out incl. recoding"
+fp8_e4m3,mul,8,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),327,438.5,140,45,"yes (65536 vec rtl, 5000 gate-level)","IEEE RNE, subnormals; IEEE-style E4M3 (has Inf, max 240), not OCP E4M3FN; IEEE in/out incl. recoding"
+fp8_e4m3,mac,8,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),675,935.2,291,88,"yes (101400 vec rtl, 5000 gate-level)","mul then add, two roundings, IEEE RNE, subnormals; IEEE-style E4M3 (has Inf, max 240), not OCP E4M3FN; IEEE in/out incl. recoding"
+fp8_e4m3,fma,8,Berkeley HardFloat Release 1 (Verilog; HardFloat-1.zip),795,1137.3,405,86,"yes (101400 vec rtl, 5000 gate-level)","fused a*b+c, single rounding, IEEE RNE, subnormals; IEEE-style E4M3 (has Inf, max 240), not OCP E4M3FN; IEEE in/out incl. recoding"
+posit32_2,add,32,PACoGen @5f6572c (renamed copy),2542,4136.2,1361,199,"MISMATCH 2771/100196 rtl (2.7656%), gate 160/5000",PACoGen es=2
+posit32_2,mul,32,PACoGen @5f6572c (renamed copy),6461,9463.3,3264,236,"MISMATCH 17/100196 rtl (0.0170%), gate 16/5000",PACoGen es=2
+posit32_2,mac,32,PACoGen @5f6572c (renamed copy),8776,13183.5,3932,406,"MISMATCH 1389/100196 rtl (1.3863%), gate 68/5000",PACoGen es=2; MAC = mult then add (two roundings)
+posit16_2,add,16,PACoGen @5f6572c (renamed copy),1178,1819.8,573,124,"MISMATCH 2611/100196 rtl (2.6059%), gate 151/5000",PACoGen es=2
+posit16_2,mul,16,PACoGen @5f6572c (renamed copy),1573,2348.8,691,122,"MISMATCH 234/100196 rtl (0.2335%), gate 32/5000",PACoGen es=2
+posit16_2,mac,16,PACoGen @5f6572c (renamed copy),2735,4118.8,1245,232,"MISMATCH 1366/100196 rtl (1.3633%), gate 95/5000",PACoGen es=2; MAC = mult then add (two roundings)
+posit16_1,add,16,PACoGen @5f6572c (renamed copy),1123,1742.6,578,121,"MISMATCH 3439/100196 rtl (3.4323%), gate 162/5000",PACoGen es=1
+posit16_1,mul,16,PACoGen @5f6572c (renamed copy),1693,2514.8,859,129,"MISMATCH 177/100196 rtl (0.1767%), gate 26/5000",PACoGen es=1
+posit16_1,mac,16,PACoGen @5f6572c (renamed copy),2875,4323.0,1284,237,"MISMATCH 2371/100196 rtl (2.3664%), gate 130/5000",PACoGen es=1; MAC = mult then add (two roundings)
+posit8_2,add,8,PACoGen @5f6572c (renamed copy),505,751.7,202,79,"MISMATCH 3100/65536 rtl (4.7302%), gate 55/5000",PACoGen es=2
+posit8_2,mul,8,PACoGen @5f6572c (renamed copy),390,574.0,157,66,"MISMATCH 6034/65536 rtl (9.2072%), gate 824/5000",PACoGen es=2
+posit8_2,mac,8,PACoGen @5f6572c (renamed copy),901,1316.1,385,142,"MISMATCH 9062/100196 rtl (9.0443%), gate 470/5000",PACoGen es=2; MAC = mult then add (two roundings)
+posit32_2,add,32,this work (hw/rtl),2837,4621.6,1499,228,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit32_2,mul,32,this work (hw/rtl),6301,9411.2,3264,227,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit32_2,mac,32,this work (hw/rtl),9258,14121.2,4458,426,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding); MAC = mult then add (two roundings)
+posit16_2,add,16,this work (hw/rtl),1276,2034.7,696,142,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit16_2,mul,16,this work (hw/rtl),1586,2453.1,798,120,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit16_2,mac,16,this work (hw/rtl),2886,4480.2,1632,255,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding); MAC = mult then add (two roundings)
+posit16_1,add,16,this work (hw/rtl),1279,2012.0,711,146,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit16_1,mul,16,this work (hw/rtl),1735,2654.3,824,125,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit16_1,mac,16,this work (hw/rtl),3038,4687.7,1716,260,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding); MAC = mult then add (two roundings)
+posit8_2,add,8,this work (hw/rtl),579,846.9,302,91,"yes (65536 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit8_2,mul,8,this work (hw/rtl),402,603.0,149,69,"yes (65536 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit8_2,mac,8,this work (hw/rtl),967,1435.3,539,154,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding); MAC = mult then add (two roundings)
+posit8_0,add,8,this work (hw/rtl),580,861.6,362,87,"yes (65536 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit8_0,mul,8,this work (hw/rtl),516,786.8,193,72,"yes (65536 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding)
+posit8_0,mac,8,this work (hw/rtl),1073,1605.2,602,155,"yes (100196 vec rtl, 5000 gate-level)",in-house posit core (Standard-2022 rounding); MAC = mult then add (two roundings)
+posit32_2,quire_mac,32,this work + PACoGen decoder,14078,19507.8,4988,861,"yes (110019 vec rtl, 5000 gate-level)",exact a*b accumulated into 512-bit quire (lsb 2^-240); NaR sticky
+posit32_2,quire_to_posit,32,this work (hw/rtl),9276,15477.6,4575,153,"yes (105049 vec rtl, 5000 gate-level)","512-bit quire -> posit, RNE + saturation; LZC is PACoGen LOD"
+posit16_2,quire_mac,16,this work + PACoGen decoder,5109,7029.0,1915,489,"yes (110018 vec rtl, 5000 gate-level)",exact a*b accumulated into 256-bit quire (lsb 2^-112); NaR sticky
+posit16_2,quire_to_posit,16,this work (hw/rtl),4325,7086.3,3254,129,"yes (105023 vec rtl, 5000 gate-level)","256-bit quire -> posit, RNE + saturation; LZC is PACoGen LOD"
+posit8_2,quire_mac,8,this work + PACoGen decoder,1948,2621.4,579,257,"yes (110048 vec rtl, 5000 gate-level)",exact a*b accumulated into 128-bit quire (lsb 2^-48); NaR sticky
+posit8_2,quire_to_posit,8,this work (hw/rtl),1927,3144.9,1233,110,"yes (104828 vec rtl, 5000 gate-level)","128-bit quire -> posit, RNE + saturation; LZC is PACoGen LOD"
+fp16,kulisch_mac,16,this work (hw/rtl),1830,2728.0,770,216,"yes (110006 vec rtl, 5000 gate-level)",exact a*b into 112-bit fixed-point acc (lsb 2^-48) + sticky Inf/NaN flag
+bf16,kulisch_mac,16,this work (hw/rtl),6520,9488.8,2576,753,"yes (110005 vec rtl, 5000 gate-level)",exact a*b into 554-bit fixed-point acc (lsb 2^-266) + sticky Inf/NaN flag
+mxint8,block_dot32,8,this work (hw/rtl),15894,22541.8,5557,51,"yes (20000 vec rtl, 5000 gate-level)",32 int8 products + exact adder tree (21b) + E8M0 scale add; no final FP32 conversion
+mxint8,mac_per_element,8,this work (hw/rtl) (derived: block_dot32 / 32),496.7,704.4,173.7,51,"yes (20000 vec rtl, 5000 gate-level)",block_dot32 cost divided by 32 elements
+mxfp8_e4m3,block_dot32,8,this work (hw/rtl),16852,24339.6,5250,104,"yes (20000 vec rtl, 5000 gate-level)",32 E4M3 products aligned to 36b fixed point + exact adder tree (42b) + scale add; no final FP32 conversion
+mxfp8_e4m3,mac_per_element,8,this work (hw/rtl) (derived: block_dot32 / 32),526.6,760.6,164.1,104,"yes (20000 vec rtl, 5000 gate-level)",block_dot32 cost divided by 32 elements
+int8,mul,8,this work (hw/rtl),431,612.7,155,30,"yes (65536 vec rtl, 5000 gate-level)",signed 8x8 -> 16
+int8,mac,8,this work (hw/rtl),595,858.8,189,57,"yes (100003 vec rtl, 5000 gate-level)",acc32 + int8*int8 (wrap)
+fixed32,add,32,this work (hw/rtl),165,228.6,32,62,"yes (100003 vec rtl, 5000 gate-level)",32-bit two's complement adder
+fixed64,add,64,this work (hw/rtl),342,469.4,64,126,"yes (100003 vec rtl, 5000 gate-level)",64-bit two's complement adder
+fixed32,mul,32,this work (hw/rtl),7538,10622.6,2556,128,"yes (100003 vec rtl, 5000 gate-level)",signed 32x32 -> 64 full product

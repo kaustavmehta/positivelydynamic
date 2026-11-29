@@ -1,0 +1,6 @@
+PACoGen adder mismatch analysis (value-midpoint test on the exact sum)
+unit mismatches tie_rounded_to_odd tie_rounded_to_even non_tie(not nearest)
+posit32_2_add 2771 1983 0 788
+posit16_2_add 2611 1986 0 625
+posit16_1_add 3439 2633 0 806
+posit8_2_add 3100 1194 0 1906

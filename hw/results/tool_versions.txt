@@ -1,0 +1,10 @@
+yosys:    Yosys 0.33 (git sha1 2584903a060)
+iverilog: Icarus Verilog version 12.0 (stable) ()
+g++:      g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python:   Python 3.13.18
+numpy:    2.5.5
+ml_dtypes: 0.7.0
+PACoGen:  5f6572c9c3862b74e158f31ada4f36942522fd89
+Universal: 19ba06a8006a9d48ef341fd36ddd684b8b088ef7
+HardFloat: 6b3757c9fbfa2230c6a2b84605e39372cb589dd7500e979c4f0b8ecc8a03b14b  HardFloat-1.zip
+settings: HW_NRAND=100000 HW_GATE_NV=5000

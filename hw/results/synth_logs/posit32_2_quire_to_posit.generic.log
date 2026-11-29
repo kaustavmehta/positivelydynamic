@@ -1,0 +1,1014 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/rtl/common.v /home/user/mdposit/hw/rtl/quire.v /home/user/mdposit/hw/rtl/mx_int.v /home/user/mdposit/hw/rtl/posit_core.v /home/user/mdposit/hw/build/pacogen/pa_posit_add.v /home/user/mdposit/hw/build/wrap/posit32_2_quire_to_posit.v; hierarchy -check -top posit32_2_quire_to_posit; synth -flatten -top posit32_2_quire_to_posit; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/posit32_2_quire_to_posit.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/posit32_2_quire_to_posit.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/posit32_2_quire_to_posit.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/common.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/common.v' to AST representation.
+Generating RTLIL representation for module `\add_tree'.
+Generating RTLIL representation for module `\posit_encode'.
+Generating RTLIL representation for module `\posit_dec_pg'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/quire.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/quire.v' to AST representation.
+Generating RTLIL representation for module `\quire_mac_posit'.
+Generating RTLIL representation for module `\quire_to_posit'.
+Generating RTLIL representation for module `\kulisch_mac_fp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/mx_int.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/mx_int.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32'.
+Generating RTLIL representation for module `\mxfp8_dot32'.
+Generating RTLIL representation for module `\int8_mul_core'.
+Generating RTLIL representation for module `\int8_mac32_core'.
+Generating RTLIL representation for module `\fix_add32'.
+Generating RTLIL representation for module `\fix_add64'.
+Generating RTLIL representation for module `\fix_mul32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/posit_core.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/posit_core.v' to AST representation.
+Generating RTLIL representation for module `\posit_dec'.
+Generating RTLIL representation for module `\posit_mul_own'.
+Generating RTLIL representation for module `\posit_add_own'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pa_posit_add.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pa_posit_add.v' to AST representation.
+Generating RTLIL representation for module `\pa_posit_add'.
+Generating RTLIL representation for module `\pa_data_extract_v1'.
+Generating RTLIL representation for module `\pa_sub_N'.
+Generating RTLIL representation for module `\pa_add_N'.
+Generating RTLIL representation for module `\pa_sub_N_in'.
+Generating RTLIL representation for module `\pa_add_N_in'.
+Generating RTLIL representation for module `\pa_add_sub_N'.
+Generating RTLIL representation for module `\pa_add_1'.
+Generating RTLIL representation for module `\pa_abs_regime'.
+Generating RTLIL representation for module `\pa_conv_2c'.
+Generating RTLIL representation for module `\pa_reg_exp_op'.
+Generating RTLIL representation for module `\pa_DSR_left_N_S'.
+Generating RTLIL representation for module `\pa_DSR_right_N_S'.
+Generating RTLIL representation for module `\pa_LOD_N'.
+Generating RTLIL representation for module `\pa_LOD'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/posit32_2_quire_to_posit.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/posit32_2_quire_to_posit.v' to AST representation.
+Generating RTLIL representation for module `\posit32_2_quire_to_posit'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     \quire_to_posit
+Used module:         \posit_encode
+Used module:         \pa_LOD_N
+Used module:             \pa_LOD
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 16
+Parameter \SCW = 10
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 16
+Parameter \SCW = 10
+Generating RTLIL representation for module `$paramod$4b13b0bb599c1a70173d6e2420736b021efe5f95\posit_encode'.
+Parameter \N = 256
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 256
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000100000000'.
+Parameter \N = 64
+
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 64
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Parameter 1 (\N) = 32
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 32
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 32
+Parameter \ES = 2
+Parameter \LZW = 9
+Parameter \SCW = 11
+
+7.6. Executing AST frontend in derive mode using pre-parsed AST for module `\quire_to_posit'.
+Parameter \N = 32
+Parameter \ES = 2
+Parameter \LZW = 9
+Parameter \SCW = 11
+Generating RTLIL representation for module `$paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit'.
+
+7.7. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         \posit_encode
+Used module:         \pa_LOD_N
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 16
+
+7.8. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 16
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter \N = 32
+Parameter \ES = 2
+Parameter \FW = 32
+Parameter \SCW = 11
+
+7.9. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 32
+Parameter \ES = 2
+Parameter \FW = 32
+Parameter \SCW = 11
+Generating RTLIL representation for module `$paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode'.
+Parameter \N = 512
+
+7.10. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 512
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000001000000000'.
+
+7.11. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             \pa_LOD
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Parameter 1 (\N) = 8
+
+7.12. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 8
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter 1 (\N) = 8
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter \N = 512
+
+7.13. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 512
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000001000000000'.
+
+7.14. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Parameter 1 (\N) = 4
+
+7.15. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 4
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 4
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 256
+
+7.16. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 256
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000100000000'.
+Parameter 1 (\N) = 256
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000100000000'.
+
+7.17. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000100000000
+Used module:                     \pa_LOD
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                                     $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Parameter 1 (\N) = 2
+
+7.18. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 2
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+Parameter 1 (\N) = 2
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+Parameter 1 (\N) = 128
+
+7.19. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 128
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000010000000'.
+Parameter 1 (\N) = 128
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000010000000'.
+
+7.20. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000100000000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000010000000
+Used module:                         \pa_LOD
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Parameter 1 (\N) = 64
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Parameter 1 (\N) = 64
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+
+7.21. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000100000000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000010000000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+
+7.22. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000100000000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000010000000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Removing unused module `$paramod\pa_LOD_N\N=s32'00000000000000000000000100000000'.
+Removing unused module `$paramod$4b13b0bb599c1a70173d6e2420736b021efe5f95\posit_encode'.
+Removing unused module `\pa_LOD'.
+Removing unused module `\pa_LOD_N'.
+Removing unused module `\pa_DSR_right_N_S'.
+Removing unused module `\pa_DSR_left_N_S'.
+Removing unused module `\pa_reg_exp_op'.
+Removing unused module `\pa_conv_2c'.
+Removing unused module `\pa_abs_regime'.
+Removing unused module `\pa_add_1'.
+Removing unused module `\pa_add_sub_N'.
+Removing unused module `\pa_add_N_in'.
+Removing unused module `\pa_sub_N_in'.
+Removing unused module `\pa_add_N'.
+Removing unused module `\pa_sub_N'.
+Removing unused module `\pa_data_extract_v1'.
+Removing unused module `\pa_posit_add'.
+Removing unused module `\posit_add_own'.
+Removing unused module `\posit_mul_own'.
+Removing unused module `\posit_dec'.
+Removing unused module `\fix_mul32'.
+Removing unused module `\fix_add64'.
+Removing unused module `\fix_add32'.
+Removing unused module `\int8_mac32_core'.
+Removing unused module `\int8_mul_core'.
+Removing unused module `\mxfp8_dot32'.
+Removing unused module `\mxint8_dot32'.
+Removing unused module `\kulisch_mac_fp'.
+Removing unused module `\quire_to_posit'.
+Removing unused module `\quire_mac_posit'.
+Removing unused module `\posit_dec_pg'.
+Removing unused module `\posit_encode'.
+Removing unused module `\add_tree'.
+Removed 33 unused modules.
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000100000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000100000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000001000000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000100000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000001000000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000100000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000010000000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000001000000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000010000000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000001000000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000100000000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000010000000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000100000000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000010000000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000001000000000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000100000000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000001000000000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000100000000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000.l1 ($paramod\pa_LOD\N=s32'00000000000000000000001000000000).
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000100000000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000010000000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Used module:     $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit
+Used module:         $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000001000000000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000100000000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000010000000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode.
+<suppressed ~4 debug messages>
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000010000.
+Optimizing module $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000100000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000001000000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000010000000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Optimizing module posit32_2_quire_to_posit.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000100000000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000001000000000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Optimizing module $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000.
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$bc4a17f2141c3a4e050002c6f9e9216c18e0c3cb\posit_encode.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000010000.
+Deleting now unused module $paramod$5ff4fb7fd83cbef6b068e503cd1639063f24e357\quire_to_posit.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000001000000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000010000000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000100000000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000001000000000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod\pa_LOD_N\N=s32'00000000000000000000001000000000.
+<suppressed ~20 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 3 unused cells and 1044 unused wires.
+<suppressed ~8 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module posit32_2_quire_to_posit...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_quire_to_posit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u.$ternary$/home/user/mdposit/hw/rtl/quire.v:50$835: \x -> { 1'0 \x [510:0] }
+      Replacing known input bits on port A of cell $flatten\u.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$849: { \u.enc.k [10] \u.enc.k [10] \u.enc.k [10] \u.enc.k [7:0] } -> { 3'000 \u.enc.k [7:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_quire_to_posit.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.7.9. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_quire_to_posit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_quire_to_posit.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.9.9. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 32) from port B of cell posit32_2_quire_to_posit.$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$845 ($lt).
+Removed top 2 bits (of 11) from port A of cell posit32_2_quire_to_posit.$flatten\u.\enc.$not$/home/user/mdposit/hw/rtl/common.v:45$848 ($not).
+Removed top 1 bits (of 32) from port A of cell posit32_2_quire_to_posit.$flatten\u.\enc.$not$/home/user/mdposit/hw/rtl/common.v:66$862 ($not).
+Removed top 24 bits (of 32) from port B of cell posit32_2_quire_to_posit.$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$844 ($gt).
+Removed top 22 bits (of 32) from port A of cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+Removed top 22 bits (of 32) from port B of cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+Converting cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub) from signed to unsigned.
+Removed top 21 bits (of 32) from port Y of cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+Removed top 1 bits (of 10) from port A of cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+Removed top 1 bits (of 10) from port B of cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+Removed top 1 bits (of 11) from port Y of cell posit32_2_quire_to_posit.$flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+Removed top 1 bits (of 512) from port Y of cell posit32_2_quire_to_posit.$flatten\u.$shl$/home/user/mdposit/hw/rtl/quire.v:53$836 ($shl).
+Removed top 1 bits (of 11) from port A of cell posit32_2_quire_to_posit.$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$845 ($lt).
+Removed top 1 bits (of 9) from port A of cell posit32_2_quire_to_posit.$flatten\u.\enc.$not$/home/user/mdposit/hw/rtl/common.v:45$848 ($not).
+Removed top 1 bits (of 11) from port A of cell posit32_2_quire_to_posit.$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$844 ($gt).
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module posit32_2_quire_to_posit:
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/quire.v:50$834 ($add).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837 ($sub).
+  creating $macc model for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$859 ($add).
+  creating $macc model for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$863 ($add).
+  creating $alu model for $macc $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$863.
+  creating $alu model for $macc $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$859.
+  creating $alu model for $macc $flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837.
+  creating $alu model for $macc $flatten\u.$add$/home/user/mdposit/hw/rtl/quire.v:50$834.
+  creating $alu model for $flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$844 ($gt): new $alu
+  creating $alu model for $flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$845 ($lt): new $alu
+  creating $alu cell for $flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$845: $auto$alumacc.cc:485:replace_alu$888
+  creating $alu cell for $flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$844: $auto$alumacc.cc:485:replace_alu$901
+  creating $alu cell for $flatten\u.$add$/home/user/mdposit/hw/rtl/quire.v:50$834: $auto$alumacc.cc:485:replace_alu$908
+  creating $alu cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/quire.v:55$837: $auto$alumacc.cc:485:replace_alu$911
+  creating $alu cell for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$859: $auto$alumacc.cc:485:replace_alu$914
+  creating $alu cell for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$863: $auto$alumacc.cc:485:replace_alu$917
+  created 6 $alu and 0 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+Found 3 cells in module posit32_2_quire_to_posit that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$853 ($shr):
+    Found 1 activation_patterns using ctrl signal { \u.qnar $flatten\u.$reduce_or$/home/user/mdposit/hw/rtl/quire.v:48$831_Y $auto$rtlil.cc:2401:Not$900 $auto$rtlil.cc:2433:Xor$907 \u.enc.k [10] }.
+    Found 1 candidates: $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$851
+    Analyzing resource sharing with $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$851 ($shr):
+      Found 1 activation_patterns using ctrl signal { \u.qnar $flatten\u.$reduce_or$/home/user/mdposit/hw/rtl/quire.v:48$831_Y $auto$rtlil.cc:2401:Not$900 $auto$rtlil.cc:2433:Xor$907 \u.enc.k [10] }.
+      Activation pattern for cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$853: { \u.qnar $flatten\u.$reduce_or$/home/user/mdposit/hw/rtl/quire.v:48$831_Y $auto$rtlil.cc:2401:Not$900 $auto$rtlil.cc:2433:Xor$907 \u.enc.k [10] } = 5'01001
+      Activation pattern for cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$851: { \u.qnar $flatten\u.$reduce_or$/home/user/mdposit/hw/rtl/quire.v:48$831_Y $auto$rtlil.cc:2401:Not$900 $auto$rtlil.cc:2433:Xor$907 \u.enc.k [10] } = 5'01000
+      Size of SAT problem: 0 cells, 26629 variables, 71042 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$853: $auto$share.cc:977:make_cell_activation_logic$920
+      New cell: $auto$share.cc:667:make_supercell$927 ($shr)
+  Analyzing resource sharing options for $auto$share.cc:667:make_supercell$927 ($shr):
+    Found 1 activation_patterns using ctrl signal { \u.qnar $flatten\u.$reduce_or$/home/user/mdposit/hw/rtl/quire.v:48$831_Y $auto$rtlil.cc:2401:Not$900 $auto$rtlil.cc:2433:Xor$907 }.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/quire.v:53$836 ($shl):
+    Found 1 activation_patterns using ctrl signal { \u.qnar $flatten\u.$reduce_or$/home/user/mdposit/hw/rtl/quire.v:48$831_Y $auto$rtlil.cc:2401:Not$900 $auto$rtlil.cc:2433:Xor$907 }.
+    No candidates found.
+Removing 2 cells in module posit32_2_quire_to_posit:
+  Removing cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$851 ($shr).
+  Removing cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$853 ($shr).
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+<suppressed ~2 debug messages>
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_quire_to_posit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$849: { 3'000 \u.enc.k [10] \u.enc.k [6:0] } -> { 4'0000 \u.enc.k [6:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_quire_to_posit.
+Performed a total of 0 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~2 debug messages>
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_quire_to_posit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+8.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_quire_to_posit.
+Performed a total of 0 changes.
+
+8.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.15.16. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+<suppressed ~17 debug messages>
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_quire_to_posit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_quire_to_posit.
+    Consolidated identical input bits for $mux cell $auto$share.cc:660:make_supercell$924:
+      Old ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$938 [3:0] $auto$opt_expr.cc:205:group_cell_inputs$938 [35:4] 32'11111111111111111111111111111111 }, B={ \u.enc.pat [67:64] \u.norm [510:479] 32'00000000000000000000000000000000 }, Y=$auto$share.cc:657:make_supercell$922
+      New ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$938 [3:0] $auto$opt_expr.cc:205:group_cell_inputs$938 [35:4] 1'1 }, B={ \u.enc.pat [67:64] \u.norm [510:479] 1'0 }, Y={ $auto$share.cc:657:make_supercell$922 [67:32] $auto$share.cc:657:make_supercell$922 [0] }
+      New connections: $auto$share.cc:657:make_supercell$922 [31:1] = { $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] $auto$share.cc:657:make_supercell$922 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$849:
+      Old ports: A={ 4'0000 \u.enc.k [6:0] }, B={ $auto$opt_expr.cc:205:group_cell_inputs$942 [7] $auto$opt_expr.cc:205:group_cell_inputs$942 [7] $auto$opt_expr.cc:205:group_cell_inputs$942 [7] $auto$opt_expr.cc:205:group_cell_inputs$942 }, Y=\u.enc.r
+      New ports: A={ 1'0 \u.enc.k [6:0] }, B=$auto$opt_expr.cc:205:group_cell_inputs$942, Y=\u.enc.r [7:0]
+      New connections: \u.enc.r [10:8] = { \u.enc.r [7] \u.enc.r [7] \u.enc.r [7] }
+  Optimizing cells in module \posit32_2_quire_to_posit.
+Performed a total of 2 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_quire_to_posit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+8.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_quire_to_posit.
+Performed a total of 0 changes.
+
+8.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+Removed a total of 0 cells.
+
+8.20.14. Executing OPT_SHARE pass.
+
+8.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+
+8.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+
+8.20.18. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$constmap:1b2d9fd8238c3e42fbf819cc1b935839f826b898$paramod$a34a681c51f641e9be6403d1ea9d1101bf523077\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$719aadea7a94d31a13cd25a777432aacb0e462b5\_90_alu for cells of type $alu.
+Using template $paramod$5404fad1a86b446f39b010a8ce9b5ebc058574c5\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$e38313d0a2b974a199c0683faa4c5861b34f21ad\_90_alu for cells of type $alu.
+Using template $paramod$788c3d57e5abb3a3f89aea6d4acd665be37f4e9b\_90_alu for cells of type $alu.
+Using template $paramod$constmap:9b73a5a945508210311c027f93f942e4993e4d49$paramod$80ca231dbd79dd270a4d44e313265d4660fc6593\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000001000000000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~11588 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+<suppressed ~4225 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+<suppressed ~1992 debug messages>
+Removed a total of 664 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 69 unused cells and 2182 unused wires.
+<suppressed ~70 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing ABC pass (technology mapping using ABC).
+
+8.23.1. Extracting gate netlist of module `\posit32_2_quire_to_posit' to `<abc-temp-dir>/input.blif'..
+Extracted 11070 gates and 11584 wires to a netlist network with 512 inputs and 32 outputs.
+
+8.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      177
+ABC RESULTS:              XNOR cells:       61
+ABC RESULTS:               NOT cells:     1303
+ABC RESULTS:              NAND cells:      215
+ABC RESULTS:               XOR cells:      562
+ABC RESULTS:               MUX cells:     5439
+ABC RESULTS:            ANDNOT cells:     1378
+ABC RESULTS:                OR cells:     1365
+ABC RESULTS:               NOR cells:      173
+ABC RESULTS:             ORNOT cells:      111
+ABC RESULTS:        internal signals:    11040
+ABC RESULTS:           input signals:      512
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+8.24. Executing OPT pass (performing simple optimizations).
+
+8.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_quire_to_posit.
+<suppressed ~1875 debug messages>
+
+8.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_quire_to_posit'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+8.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 4 unused cells and 3500 unused wires.
+<suppressed ~2061 debug messages>
+
+8.24.5. Finished fast OPT passes.
+
+8.25. Executing HIERARCHY pass (managing design hierarchy).
+
+8.25.1. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+
+8.25.2. Analyzing design hierarchy..
+Top module:  \posit32_2_quire_to_posit
+Removed 0 unused modules.
+
+8.26. Printing statistics.
+
+=== posit32_2_quire_to_posit ===
+
+   Number of wires:              11274
+   Number of wire bits:          18150
+   Number of public wires:         529
+   Number of public wire bits:    7405
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10777
+     $_ANDNOT_                    1377
+     $_AND_                        177
+     $_MUX_                       5439
+     $_NAND_                       215
+     $_NOR_                        173
+     $_NOT_                       1299
+     $_ORNOT_                      111
+     $_OR_                        1363
+     $_XNOR_                        61
+     $_XOR_                        562
+
+8.27. Executing CHECK pass (checking for obvious problems).
+Checking module posit32_2_quire_to_posit...
+Found and reported 0 problems.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\posit32_2_quire_to_posit' to `<abc-temp-dir>/input.blif'..
+Extracted 10777 gates and 11289 wires to a netlist network with 512 inputs and 32 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:               XOR cells:       10
+ABC RESULTS:               NOT cells:       94
+ABC RESULTS:               NOR cells:      267
+ABC RESULTS:              XNOR cells:      445
+ABC RESULTS:            ANDNOT cells:      235
+ABC RESULTS:             ORNOT cells:      352
+ABC RESULTS:               MUX cells:     3433
+ABC RESULTS:              NAND cells:     1355
+ABC RESULTS:                OR cells:      596
+ABC RESULTS:               AND cells:     2489
+ABC RESULTS:               BUF cells:        1
+ABC RESULTS:        internal signals:    10745
+ABC RESULTS:           input signals:      512
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_quire_to_posit..
+Removed 0 unused cells and 11289 unused wires.
+<suppressed ~1 debug messages>
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\posit32_2_quire_to_posit'.
+

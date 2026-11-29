@@ -1,0 +1,1168 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/build/pacogen/pm_posit_mult.v /home/user/mdposit/hw/build/wrap/posit32_2_mul.v; hierarchy -check -top posit32_2_mul; synth -flatten -top posit32_2_mul; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/posit32_2_mul.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/posit32_2_mul.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/posit32_2_mul.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pm_posit_mult.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v' to AST representation.
+Generating RTLIL representation for module `\pm_posit_mult'.
+Generating RTLIL representation for module `\pm_data_extract_v1'.
+Generating RTLIL representation for module `\pm_sub_N'.
+Generating RTLIL representation for module `\pm_add_N'.
+Generating RTLIL representation for module `\pm_add_N_Cin'.
+Generating RTLIL representation for module `\pm_add_1'.
+Generating RTLIL representation for module `\pm_conv_2c'.
+Generating RTLIL representation for module `\pm_reg_exp_op'.
+Generating RTLIL representation for module `\pm_DSR_left_N_S'.
+Generating RTLIL representation for module `\pm_DSR_right_N_S'.
+Generating RTLIL representation for module `\pm_LOD_N'.
+Generating RTLIL representation for module `\pm_LOD'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/posit32_2_mul.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/posit32_2_mul.v' to AST representation.
+Generating RTLIL representation for module `\posit32_2_mul'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     \pm_posit_mult
+Used module:         \pm_add_N
+Used module:         \pm_DSR_right_N_S
+Used module:         \pm_reg_exp_op
+Used module:             \pm_conv_2c
+Used module:         \pm_add_N_Cin
+Used module:         \pm_data_extract_v1
+Used module:             \pm_DSR_left_N_S
+Used module:             \pm_LOD_N
+Used module:                 \pm_LOD
+Parameter \N = 16
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_add_N'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pm_add_N\N=s32'00000000000000000000000000010000'.
+Parameter \N = 51
+Parameter \S = 5
+
+3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_DSR_right_N_S'.
+Parameter \N = 51
+Parameter \S = 5
+Generating RTLIL representation for module `$paramod$175fc98dbf875de7d7b5e96f8a843fefdd320459\pm_DSR_right_N_S'.
+Parameter \es = 3
+Parameter \Bs = 4
+
+3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_reg_exp_op'.
+Parameter \es = 3
+Parameter \Bs = 4
+Generating RTLIL representation for module `$paramod$2f226b93e2f002205ab5dc59cb62a635363fdb2a\pm_reg_exp_op'.
+Parameter \N = 8
+
+3.5. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_add_N_Cin'.
+Parameter \N = 8
+Generating RTLIL representation for module `$paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000'.
+Parameter \N = 16
+Parameter \es = 3
+
+3.6. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_data_extract_v1'.
+Parameter \N = 16
+Parameter \es = 3
+Generating RTLIL representation for module `$paramod$0120ae021071286f32d0f8dc1fb04f4f66fa0af9\pm_data_extract_v1'.
+Parameter \N = 16
+Parameter \es = 3
+Found cached RTLIL representation for module `$paramod$0120ae021071286f32d0f8dc1fb04f4f66fa0af9\pm_data_extract_v1'.
+Parameter \N = 16
+Parameter \S = 4
+
+3.7. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_DSR_left_N_S'.
+Parameter \N = 16
+Parameter \S = 4
+Generating RTLIL representation for module `$paramod$3252fe89cd119cf7c3ef25b9a50779b2d8d95ba3\pm_DSR_left_N_S'.
+Parameter \N = 16
+
+3.8. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD_N'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pm_LOD_N\N=s32'00000000000000000000000000010000'.
+Parameter \N = 8
+
+3.9. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_conv_2c'.
+Parameter \N = 8
+Generating RTLIL representation for module `$paramod\pm_conv_2c\N=s32'00000000000000000000000000001000'.
+Parameter \N = 64
+
+3.10. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD'.
+Parameter \N = 64
+Generating RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000001000000'.
+Parameter 1 (\N) = 32
+
+3.11. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD'.
+Parameter 1 (\N) = 32
+Generating RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 32
+Parameter \es = 2
+
+3.12. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_posit_mult'.
+Parameter \N = 32
+Parameter \es = 2
+Generating RTLIL representation for module `$paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult'.
+
+3.13. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         \pm_add_N
+Used module:         \pm_DSR_right_N_S
+Used module:         \pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=s32'00000000000000000000000000001000
+Used module:         \pm_add_N_Cin
+Used module:         \pm_data_extract_v1
+Used module:             $paramod$3252fe89cd119cf7c3ef25b9a50779b2d8d95ba3\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000010000
+Used module:                 \pm_LOD
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Parameter \N = 16
+
+3.14. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000010000'.
+Parameter \N = 32
+
+3.15. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_add_N'.
+Parameter \N = 32
+Generating RTLIL representation for module `$paramod\pm_add_N\N=s32'00000000000000000000000000100000'.
+Parameter \N = 99
+Parameter \S = 6
+
+3.16. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_DSR_right_N_S'.
+Parameter \N = 99
+Parameter \S = 6
+Generating RTLIL representation for module `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S'.
+Parameter \es = 2
+Parameter \Bs = 5
+
+3.17. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_reg_exp_op'.
+Parameter \es = 2
+Parameter \Bs = 5
+Generating RTLIL representation for module `$paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op'.
+Parameter \N = 8
+Found cached RTLIL representation for module `$paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000'.
+Parameter \N = 32
+Parameter \es = 2
+
+3.18. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_data_extract_v1'.
+Parameter \N = 32
+Parameter \es = 2
+Generating RTLIL representation for module `$paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1'.
+Parameter \N = 32
+Parameter \es = 2
+Found cached RTLIL representation for module `$paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1'.
+
+3.19. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             \pm_conv_2c
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             \pm_DSR_left_N_S
+Used module:             \pm_LOD_N
+Used module:                 $paramod\pm_LOD\N=s32'00000000000000000000000001000000
+Used module:                     \pm_LOD
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 8
+
+3.20. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD'.
+Parameter 1 (\N) = 8
+Generating RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000001000'.
+Parameter 1 (\N) = 8
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000001000'.
+Parameter \N = 7
+
+3.21. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_conv_2c'.
+Parameter \N = 7
+Generating RTLIL representation for module `$paramod\pm_conv_2c\N=32'00000000000000000000000000000111'.
+Parameter \N = 32
+Parameter \S = 5
+
+3.22. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_DSR_left_N_S'.
+Parameter \N = 32
+Parameter \S = 5
+Generating RTLIL representation for module `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S'.
+Parameter \N = 32
+
+3.23. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD_N'.
+Parameter \N = 32
+Generating RTLIL representation for module `$paramod\pm_LOD_N\N=s32'00000000000000000000000000100000'.
+
+3.24. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=32'00000000000000000000000000000111
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000
+Used module:                 \pm_LOD
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000001000
+Parameter 1 (\N) = 4
+
+3.25. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD'.
+Parameter 1 (\N) = 4
+Generating RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 4
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000000100'.
+Parameter \N = 32
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000100000'.
+
+3.26. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=32'00000000000000000000000000000111
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000
+Used module:                 $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 \pm_LOD
+Parameter 1 (\N) = 2
+
+3.27. Executing AST frontend in derive mode using pre-parsed AST for module `\pm_LOD'.
+Parameter 1 (\N) = 2
+Generating RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000000010'.
+Parameter 1 (\N) = 2
+Found cached RTLIL representation for module `$paramod\pm_LOD\N=s32'00000000000000000000000000000010'.
+
+3.28. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=32'00000000000000000000000000000111
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000
+Used module:                 $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pm_LOD\N=s32'00000000000000000000000000000010
+
+3.29. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=32'00000000000000000000000000000111
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000
+Used module:                 $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pm_LOD\N=s32'00000000000000000000000000000010
+Removing unused module `$paramod\pm_LOD\N=s32'00000000000000000000000001000000'.
+Removing unused module `$paramod\pm_conv_2c\N=s32'00000000000000000000000000001000'.
+Removing unused module `$paramod\pm_LOD_N\N=s32'00000000000000000000000000010000'.
+Removing unused module `$paramod$3252fe89cd119cf7c3ef25b9a50779b2d8d95ba3\pm_DSR_left_N_S'.
+Removing unused module `$paramod$0120ae021071286f32d0f8dc1fb04f4f66fa0af9\pm_data_extract_v1'.
+Removing unused module `$paramod$2f226b93e2f002205ab5dc59cb62a635363fdb2a\pm_reg_exp_op'.
+Removing unused module `$paramod$175fc98dbf875de7d7b5e96f8a843fefdd320459\pm_DSR_right_N_S'.
+Removing unused module `$paramod\pm_add_N\N=s32'00000000000000000000000000010000'.
+Removing unused module `\pm_LOD'.
+Removing unused module `\pm_LOD_N'.
+Removing unused module `\pm_DSR_right_N_S'.
+Removing unused module `\pm_DSR_left_N_S'.
+Removing unused module `\pm_reg_exp_op'.
+Removing unused module `\pm_conv_2c'.
+Removing unused module `\pm_add_1'.
+Removing unused module `\pm_add_N_Cin'.
+Removing unused module `\pm_add_N'.
+Removing unused module `\pm_sub_N'.
+Removing unused module `\pm_data_extract_v1'.
+Removing unused module `\pm_posit_mult'.
+Removed 20 unused modules.
+Mapping positional arguments of cell $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op.uut_conv_2c1 ($paramod\pm_conv_2c\N=32'00000000000000000000000000000111).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.h ($paramod\pm_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.l ($paramod\pm_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult.uut_add_ulp ($paramod\pm_add_N\N=s32'00000000000000000000000000100000).
+Mapping positional arguments of cell $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult.uut_reg_ro ($paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op).
+Mapping positional arguments of cell $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult.uut_add_exp ($paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000100000.genblk1.genblk1.h ($paramod\pm_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000100000.genblk1.genblk1.l ($paramod\pm_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.h ($paramod\pm_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.l ($paramod\pm_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000.l1 ($paramod\pm_LOD\N=s32'00000000000000000000000000100000).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.h ($paramod\pm_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pm_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.l ($paramod\pm_LOD\N=s32'00000000000000000000000000000100).
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=32'00000000000000000000000000000111
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000
+Used module:                 $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pm_LOD\N=s32'00000000000000000000000000000010
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Used module:     $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult
+Used module:         $paramod\pm_add_N\N=s32'00000000000000000000000000100000
+Used module:         $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S
+Used module:         $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op
+Used module:             $paramod\pm_conv_2c\N=32'00000000000000000000000000000111
+Used module:         $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000
+Used module:         $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1
+Used module:             $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S
+Used module:             $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000
+Used module:                 $paramod\pm_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pm_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pm_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pm_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pm_LOD\N=s32'00000000000000000000000000000010
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 11 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+Creating decoders for process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.\tmp[0]' from process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+No latch inferred for signal `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.\tmp[1]' from process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+No latch inferred for signal `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.\tmp[2]' from process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+No latch inferred for signal `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.\tmp[3]' from process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+No latch inferred for signal `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.\tmp[4]' from process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+No latch inferred for signal `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.\tmp[5]' from process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+No latch inferred for signal `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.\tmp[0]' from process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+No latch inferred for signal `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.\tmp[1]' from process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+No latch inferred for signal `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.\tmp[2]' from process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+No latch inferred for signal `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.\tmp[3]' from process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+No latch inferred for signal `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.\tmp[4]' from process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$194'.
+Removing empty process `$paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.$proc$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:0$226'.
+Cleaned up 0 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op.
+Optimizing module posit32_2_mul.
+Optimizing module $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\pm_add_N\N=s32'00000000000000000000000000100000.
+Optimizing module $paramod\pm_LOD\N=s32'00000000000000000000000000010000.
+Optimizing module $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult.
+<suppressed ~3 debug messages>
+Optimizing module $paramod\pm_LOD\N=s32'00000000000000000000000000100000.
+Optimizing module $paramod\pm_LOD\N=s32'00000000000000000000000000000010.
+Optimizing module $paramod\pm_LOD\N=s32'00000000000000000000000000000100.
+Optimizing module $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000.
+Optimizing module $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.
+<suppressed ~5 debug messages>
+Optimizing module $paramod\pm_conv_2c\N=32'00000000000000000000000000000111.
+Optimizing module $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000.
+Optimizing module $paramod\pm_LOD\N=s32'00000000000000000000000000001000.
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_data_extract_v1.
+Deleting now unused module $paramod$35ec0065da73b72e2f472f6c58a8d9f09c1734a6\pm_reg_exp_op.
+Deleting now unused module $paramod$27973533014576a0e6d2a1eee63842bb1399f062\pm_DSR_right_N_S.
+Deleting now unused module $paramod\pm_add_N\N=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\pm_LOD\N=s32'00000000000000000000000000010000.
+Deleting now unused module $paramod$558ffb5268be376f9d7c3b00b676ec7fd15bc522\pm_posit_mult.
+Deleting now unused module $paramod\pm_LOD\N=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\pm_LOD\N=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod\pm_LOD\N=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod\pm_LOD_N\N=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod$2bf57058e6deca1fd117ed8b9816ec99a9077859\pm_DSR_left_N_S.
+Deleting now unused module $paramod\pm_conv_2c\N=32'00000000000000000000000000000111.
+Deleting now unused module $paramod\pm_add_N_Cin\N=32'00000000000000000000000000001000.
+Deleting now unused module $paramod\pm_LOD\N=s32'00000000000000000000000000001000.
+<suppressed ~19 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 3 unused cells and 212 unused wires.
+<suppressed ~9 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module posit32_2_mul...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$156: \x [63:32] -> { 1'0 \x [62:32] }
+      Replacing known input bits on port A of cell $flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$158: \x [31:0] -> { 1'0 \x [30:0] }
+      Replacing known input bits on port B of cell $flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:57$163: \u.mult_m -> { 1'1 \u.mult_m [60:0] }
+      Replacing known input bits on port A of cell $flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:75$173: \u.r_o -> { 1'0 \u.r_o [4:0] }
+      Replacing known input bits on port A of cell $flatten\u.\uut_de1.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$217: \u.uut_de1.xin -> { \u.uut_de1.xin [31] 1'0 \u.uut_de1.xin [29:0] }
+      Replacing known input bits on port A of cell $flatten\u.\uut_de2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$217: \u.uut_de2.xin -> { \u.uut_de2.xin [31] 1'0 \u.uut_de2.xin [29:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 0 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~5 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.9.9. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell posit32_2_mul.$flatten\u.\uut_reg_ro.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$212 ($add).
+Removed top 25 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.\uut_reg_ro.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$212 ($add).
+Removed top 26 bits (of 32) from mux cell posit32_2_mul.$flatten\u.\uut_reg_ro.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$214 ($mux).
+Removed top 1 bits (of 32) from mux cell posit32_2_mul.$flatten\u.\uut_de2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$217 ($mux).
+Removed top 31 bits (of 32) from port B of cell posit32_2_mul.$flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+Removed top 26 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+Removed top 27 bits (of 32) from mux cell posit32_2_mul.$flatten\u.\uut_de2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$221 ($mux).
+Removed top 1 bits (of 32) from mux cell posit32_2_mul.$flatten\u.\uut_de1.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$217 ($mux).
+Removed top 31 bits (of 32) from port B of cell posit32_2_mul.$flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+Removed top 26 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+Removed top 27 bits (of 32) from mux cell posit32_2_mul.$flatten\u.\uut_de1.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$221 ($mux).
+Removed top 27 bits (of 32) from port B of cell posit32_2_mul.$flatten\u.$lt$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:84$182 ($lt).
+Removed top 1 bits (of 33) from port A of cell posit32_2_mul.$flatten\u.\uut_add_ulp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:147$193 ($add).
+Removed top 32 bits (of 33) from port B of cell posit32_2_mul.$flatten\u.\uut_add_ulp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:147$193 ($add).
+Removed top 1 bits (of 33) from port Y of cell posit32_2_mul.$flatten\u.\uut_add_ulp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:147$193 ($add).
+Removed top 1 bits (of 6) from mux cell posit32_2_mul.$flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:75$173 ($mux).
+Removed top 32 bits (of 99) from mux cell posit32_2_mul.$flatten\u.\dsr2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:228$206 ($mux).
+Removed top 2 bits (of 7) from port A of cell posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:60$168 ($neg).
+Removed top 2 bits (of 7) from port A of cell posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:59$165 ($neg).
+Removed top 1 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.\uut_de2.$not$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$216 ($not).
+Removed top 1 bits (of 32) from port A of cell posit32_2_mul.$flatten\u.\uut_de2.$not$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$216 ($not).
+Removed top 1 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.\uut_de1.$not$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$216 ($not).
+Removed top 1 bits (of 32) from port A of cell posit32_2_mul.$flatten\u.\uut_de1.$not$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$216 ($not).
+Removed top 1 bits (of 32) from mux cell posit32_2_mul.$flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$158 ($mux).
+Removed top 1 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$157 ($neg).
+Removed top 1 bits (of 32) from port A of cell posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$157 ($neg).
+Removed top 1 bits (of 32) from mux cell posit32_2_mul.$flatten\u.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$156 ($mux).
+Removed top 1 bits (of 32) from port Y of cell posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$155 ($neg).
+Removed top 1 bits (of 32) from port A of cell posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$155 ($neg).
+Removed top 1 bits (of 7) from port Y of cell posit32_2_mul.$flatten\u.\uut_reg_ro.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$212 ($add).
+Removed top 1 bits (of 6) from port Y of cell posit32_2_mul.$flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+Removed top 1 bits (of 6) from port Y of cell posit32_2_mul.$flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+Removed top 1 bits (of 32) from wire posit32_2_mul.$flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$155_Y.
+Removed top 1 bits (of 32) from wire posit32_2_mul.$flatten\u.\uut_de1.$not$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$216_Y.
+Removed top 27 bits (of 32) from wire posit32_2_mul.$flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219_Y.
+Removed top 1 bits (of 32) from wire posit32_2_mul.$flatten\u.\uut_de2.$not$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:118$216_Y.
+Removed top 27 bits (of 32) from wire posit32_2_mul.$flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219_Y.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module posit32_2_mul:
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:55$160 ($mul).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$155 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$157 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:59$165 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:60$168 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:88$184 ($neg).
+  creating $macc model for $flatten\u.\uut_add_exp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:156$116 ($add).
+  creating $macc model for $flatten\u.\uut_add_exp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:156$117 ($add).
+  creating $macc model for $flatten\u.\uut_add_ulp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:147$193 ($add).
+  creating $macc model for $flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+  creating $macc model for $flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219 ($sub).
+  creating $macc model for $flatten\u.\uut_reg_ro.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$212 ($add).
+  creating $macc model for $flatten\u.\uut_reg_ro.\uut_conv_2c1.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:174$225 ($add).
+  merging $macc model for $flatten\u.\uut_add_exp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:156$116 into $flatten\u.\uut_add_exp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:156$117.
+  creating $alu model for $macc $flatten\u.\uut_reg_ro.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$212.
+  creating $alu model for $macc $flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219.
+  creating $alu model for $macc $flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219.
+  creating $alu model for $macc $flatten\u.\uut_add_ulp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:147$193.
+  creating $alu model for $macc $flatten\u.\uut_add_exp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:156$117.
+  creating $alu model for $macc $flatten\u.\uut_reg_ro.\uut_conv_2c1.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:174$225.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:88$184.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:60$168.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:59$165.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$157.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$155.
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:55$160: $auto$alumacc.cc:365:replace_macc$250
+  creating $alu model for $flatten\u.$lt$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:84$182 ($lt): new $alu
+  creating $alu cell for $flatten\u.$lt$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:84$182: $auto$alumacc.cc:485:replace_alu$252
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:44$155: $auto$alumacc.cc:485:replace_alu$263
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:45$157: $auto$alumacc.cc:485:replace_alu$266
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:59$165: $auto$alumacc.cc:485:replace_alu$269
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:60$168: $auto$alumacc.cc:485:replace_alu$272
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:88$184: $auto$alumacc.cc:485:replace_alu$275
+  creating $alu cell for $flatten\u.\uut_reg_ro.\uut_conv_2c1.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:174$225: $auto$alumacc.cc:485:replace_alu$278
+  creating $alu cell for $flatten\u.\uut_add_exp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:156$117: $auto$alumacc.cc:485:replace_alu$281
+  creating $alu cell for $flatten\u.\uut_add_ulp.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:147$193: $auto$alumacc.cc:485:replace_alu$284
+  creating $alu cell for $flatten\u.\uut_de1.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219: $auto$alumacc.cc:485:replace_alu$287
+  creating $alu cell for $flatten\u.\uut_de2.$sub$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:123$219: $auto$alumacc.cc:485:replace_alu$290
+  creating $alu cell for $flatten\u.\uut_reg_ro.$add$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:191$212: $auto$alumacc.cc:485:replace_alu$293
+  created 12 $alu and 1 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+<suppressed ~2 debug messages>
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 2 unused cells and 3 unused wires.
+<suppressed ~3 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+<suppressed ~1 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+    Consolidated identical input bits for $mux cell $flatten\u.\dsr2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:224$196:
+      Old ports: A={ \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.mult_e [8] \u.uut_reg_ro.exp_o [1:0] \u.mult_mN [60:30] \u.dsr2.a [32] 32'00000000000000000000000000000000 }, B={ 1'0 \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.mult_e [8] \u.uut_reg_ro.exp_o [1:0] \u.mult_mN [60:30] \u.dsr2.a [32] 31'0000000000000000000000000000000 }, Y=\u.dsr2.tmp[0]
+      New ports: A={ \u.dsr2.a [98] \u.mult_e [8] \u.uut_reg_ro.exp_o [1:0] \u.mult_mN [60:30] \u.dsr2.a [32] 1'0 }, B={ 1'0 \u.dsr2.a [98] \u.mult_e [8] \u.uut_reg_ro.exp_o [1:0] \u.mult_mN [60:30] \u.dsr2.a [32] }, Y={ \u.dsr2.tmp[0] [98] \u.dsr2.tmp[0] [66:31] }
+      New connections: { \u.dsr2.tmp[0] [97:67] \u.dsr2.tmp[0] [30:0] } = { \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] 31'0000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de1.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:203$228:
+      Old ports: A={ \u.uut_de1.xin [29:0] 2'00 }, B={ \u.uut_de1.xin [28:0] 3'000 }, Y=\u.uut_de1.ls.tmp[0]
+      New ports: A=\u.uut_de1.xin [29:0], B={ \u.uut_de1.xin [28:0] 1'0 }, Y=\u.uut_de1.ls.tmp[0] [31:2]
+      New connections: \u.uut_de1.ls.tmp[0] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de2.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:203$228:
+      Old ports: A={ \u.uut_de2.xin [29:0] 2'00 }, B={ \u.uut_de2.xin [28:0] 3'000 }, Y=\u.uut_de2.ls.tmp[0]
+      New ports: A=\u.uut_de2.xin [29:0], B={ \u.uut_de2.xin [28:0] 1'0 }, Y=\u.uut_de2.ls.tmp[0] [31:2]
+      New connections: \u.uut_de2.ls.tmp[0] [1:0] = 2'00
+  Optimizing cells in module \posit32_2_mul.
+    Consolidated identical input bits for $mux cell $flatten\u.\dsr2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:228$198:
+      Old ports: A=\u.dsr2.tmp[0], B={ 2'00 \u.dsr2.tmp[0] [98:2] }, Y=\u.dsr2.tmp[1]
+      New ports: A={ \u.dsr2.tmp[0] [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[0] [66:31] 2'00 }, B={ 2'00 \u.dsr2.tmp[0] [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[0] [66:31] }, Y={ \u.dsr2.tmp[1] [98:96] \u.dsr2.tmp[1] [66:29] }
+      New connections: { \u.dsr2.tmp[1] [95:67] \u.dsr2.tmp[1] [28:0] } = { \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] 29'00000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de1.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$230:
+      Old ports: A=\u.uut_de1.ls.tmp[0], B={ \u.uut_de1.ls.tmp[0] [29:0] 2'00 }, Y=\u.uut_de1.ls.tmp[1]
+      New ports: A=\u.uut_de1.ls.tmp[0] [31:2], B={ \u.uut_de1.ls.tmp[0] [29:2] 2'00 }, Y=\u.uut_de1.ls.tmp[1] [31:2]
+      New connections: \u.uut_de1.ls.tmp[1] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de2.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$230:
+      Old ports: A=\u.uut_de2.ls.tmp[0], B={ \u.uut_de2.ls.tmp[0] [29:0] 2'00 }, Y=\u.uut_de2.ls.tmp[1]
+      New ports: A=\u.uut_de2.ls.tmp[0] [31:2], B={ \u.uut_de2.ls.tmp[0] [29:2] 2'00 }, Y=\u.uut_de2.ls.tmp[1] [31:2]
+      New connections: \u.uut_de2.ls.tmp[1] [1:0] = 2'00
+  Optimizing cells in module \posit32_2_mul.
+    Consolidated identical input bits for $mux cell $flatten\u.\dsr2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:228$200:
+      Old ports: A=\u.dsr2.tmp[1], B={ 4'0000 \u.dsr2.tmp[1] [98:4] }, Y=\u.dsr2.tmp[2]
+      New ports: A={ \u.dsr2.tmp[1] [98:96] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[1] [66:29] 4'0000 }, B={ 4'0000 \u.dsr2.tmp[1] [98:96] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[1] [66:29] }, Y={ \u.dsr2.tmp[2] [98:92] \u.dsr2.tmp[2] [66:25] }
+      New connections: { \u.dsr2.tmp[2] [91:67] \u.dsr2.tmp[2] [24:0] } = { \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] 25'0000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de1.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$232:
+      Old ports: A=\u.uut_de1.ls.tmp[1], B={ \u.uut_de1.ls.tmp[1] [27:0] 4'0000 }, Y=\u.uut_de1.ls.tmp[2]
+      New ports: A=\u.uut_de1.ls.tmp[1] [31:2], B={ \u.uut_de1.ls.tmp[1] [27:2] 4'0000 }, Y=\u.uut_de1.ls.tmp[2] [31:2]
+      New connections: \u.uut_de1.ls.tmp[2] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de2.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$232:
+      Old ports: A=\u.uut_de2.ls.tmp[1], B={ \u.uut_de2.ls.tmp[1] [27:0] 4'0000 }, Y=\u.uut_de2.ls.tmp[2]
+      New ports: A=\u.uut_de2.ls.tmp[1] [31:2], B={ \u.uut_de2.ls.tmp[1] [27:2] 4'0000 }, Y=\u.uut_de2.ls.tmp[2] [31:2]
+      New connections: \u.uut_de2.ls.tmp[2] [1:0] = 2'00
+  Optimizing cells in module \posit32_2_mul.
+    Consolidated identical input bits for $mux cell $flatten\u.\dsr2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:228$202:
+      Old ports: A=\u.dsr2.tmp[2], B={ 8'00000000 \u.dsr2.tmp[2] [98:8] }, Y=\u.dsr2.tmp[3]
+      New ports: A={ \u.dsr2.tmp[2] [98:92] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[2] [66:25] 8'00000000 }, B={ 8'00000000 \u.dsr2.tmp[2] [98:92] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[2] [66:25] }, Y={ \u.dsr2.tmp[3] [98:84] \u.dsr2.tmp[3] [66:17] }
+      New connections: { \u.dsr2.tmp[3] [83:67] \u.dsr2.tmp[3] [16:0] } = { \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] 17'00000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de1.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$234:
+      Old ports: A=\u.uut_de1.ls.tmp[2], B={ \u.uut_de1.ls.tmp[2] [23:0] 8'00000000 }, Y=\u.uut_de1.ls.tmp[3]
+      New ports: A=\u.uut_de1.ls.tmp[2] [31:2], B={ \u.uut_de1.ls.tmp[2] [23:2] 8'00000000 }, Y=\u.uut_de1.ls.tmp[3] [31:2]
+      New connections: \u.uut_de1.ls.tmp[3] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de2.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$234:
+      Old ports: A=\u.uut_de2.ls.tmp[2], B={ \u.uut_de2.ls.tmp[2] [23:0] 8'00000000 }, Y=\u.uut_de2.ls.tmp[3]
+      New ports: A=\u.uut_de2.ls.tmp[2] [31:2], B={ \u.uut_de2.ls.tmp[2] [23:2] 8'00000000 }, Y=\u.uut_de2.ls.tmp[3] [31:2]
+      New connections: \u.uut_de2.ls.tmp[3] [1:0] = 2'00
+  Optimizing cells in module \posit32_2_mul.
+    Consolidated identical input bits for $mux cell $flatten\u.\dsr2.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:228$204:
+      Old ports: A=\u.dsr2.tmp[3], B={ 16'0000000000000000 \u.dsr2.tmp[3] [98:16] }, Y=\u.dsr2.tmp[4]
+      New ports: A={ \u.dsr2.tmp[3] [98:84] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[3] [66:17] 16'0000000000000000 }, B={ 16'0000000000000000 \u.dsr2.tmp[3] [98:84] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.a [98] \u.dsr2.tmp[3] [66:17] }, Y={ \u.dsr2.tmp[4] [98:68] \u.dsr2.tmp[4] [66:1] }
+      New connections: { \u.dsr2.tmp[4] [67] \u.dsr2.tmp[4] [0] } = { \u.dsr2.a [98] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de1.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$236:
+      Old ports: A=\u.uut_de1.ls.tmp[3], B={ \u.uut_de1.ls.tmp[3] [15:0] 16'0000000000000000 }, Y=\u.uut_de1.ls.c
+      New ports: A=\u.uut_de1.ls.tmp[3] [31:2], B={ \u.uut_de1.ls.tmp[3] [15:2] 16'0000000000000000 }, Y=\u.uut_de1.ls.c [31:2]
+      New connections: \u.uut_de1.ls.c [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u.\uut_de2.\ls.$ternary$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:207$236:
+      Old ports: A=\u.uut_de2.ls.tmp[3], B={ \u.uut_de2.ls.tmp[3] [15:0] 16'0000000000000000 }, Y=\u.uut_de2.ls.c
+      New ports: A=\u.uut_de2.ls.tmp[3] [31:2], B={ \u.uut_de2.ls.tmp[3] [15:2] 16'0000000000000000 }, Y=\u.uut_de2.ls.c [31:2]
+      New connections: \u.uut_de2.ls.c [1:0] = 2'00
+  Optimizing cells in module \posit32_2_mul.
+    New input vector for $reduce_or cell $flatten\u.$reduce_or$/home/user/mdposit/hw/build/pacogen/pm_posit_mult.v:78$174: \u.dsr2.tmp[4] [33:1]
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 16 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \posit32_2_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \posit32_2_mul.
+Performed a total of 0 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+
+4.20.18. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc.
+  add { \u.zero_tmp1 \u.uut_de1.ls.c [29:2] 2'00 } * { \u.zero_tmp2 \u.uut_de2.ls.c [29:2] 2'00 } (31x31 bits, unsigned)
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$e04283ca12514baf3d204c6994bec8f178dd89f8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$4598135cf15630e609dba0dc434804e375ac5643\_90_alu for cells of type $alu.
+Using template $paramod$d2fa05d38998afabc6d4f34471305d0af4b8b2df\_90_alu for cells of type $alu.
+Using template $paramod$c6baa65225090ac0a120feab1b920965244aa496\_90_alu for cells of type $alu.
+Using template $paramod$14541a9cdd3c2f4ec02c36a0686c9dd8b8752ef0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000111110 for cells of type $fa.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod$65b8cef5784a1953105b5f17b6b6438f555d7835\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2794 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+<suppressed ~6943 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 200 unused cells and 1129 unused wires.
+<suppressed ~201 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\posit32_2_mul' to `<abc-temp-dir>/input.blif'..
+Extracted 7316 gates and 7382 wires to a netlist network with 64 inputs and 32 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:      876
+ABC RESULTS:                OR cells:      812
+ABC RESULTS:              XNOR cells:      630
+ABC RESULTS:              NAND cells:       55
+ABC RESULTS:               AND cells:      226
+ABC RESULTS:             ORNOT cells:      485
+ABC RESULTS:               XOR cells:     1491
+ABC RESULTS:            ANDNOT cells:     1835
+ABC RESULTS:               NOT cells:      279
+ABC RESULTS:               MUX cells:      726
+ABC RESULTS:        internal signals:     7286
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module posit32_2_mul.
+<suppressed ~143 debug messages>
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\posit32_2_mul'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 1 unused cells and 942 unused wires.
+<suppressed ~274 debug messages>
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \posit32_2_mul
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== posit32_2_mul ===
+
+   Number of wires:               7522
+   Number of wire bits:          10272
+   Number of public wires:         143
+   Number of public wire bits:    2893
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7411
+     $_ANDNOT_                    1832
+     $_AND_                        226
+     $_MUX_                        726
+     $_NAND_                        55
+     $_NOR_                        876
+     $_NOT_                        278
+     $_ORNOT_                      485
+     $_OR_                         812
+     $_XNOR_                       630
+     $_XOR_                       1491
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module posit32_2_mul...
+Found and reported 0 problems.
+
+5. Executing ABC pass (technology mapping using ABC).
+
+5.1. Extracting gate netlist of module `\posit32_2_mul' to `<abc-temp-dir>/input.blif'..
+Extracted 7411 gates and 7475 wires to a netlist network with 64 inputs and 32 outputs.
+
+5.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       71
+ABC RESULTS:               XOR cells:     1588
+ABC RESULTS:               MUX cells:      442
+ABC RESULTS:              XNOR cells:      307
+ABC RESULTS:             ORNOT cells:      333
+ABC RESULTS:                OR cells:      176
+ABC RESULTS:               AND cells:      953
+ABC RESULTS:            ANDNOT cells:      183
+ABC RESULTS:               NOR cells:      259
+ABC RESULTS:              NAND cells:     2149
+ABC RESULTS:        internal signals:     7379
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \posit32_2_mul..
+Removed 0 unused cells and 7475 unused wires.
+<suppressed ~1 debug messages>
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\posit32_2_mul'.
+

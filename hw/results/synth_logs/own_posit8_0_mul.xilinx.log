@@ -1,0 +1,2066 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/rtl/common.v /home/user/mdposit/hw/rtl/quire.v /home/user/mdposit/hw/rtl/mx_int.v /home/user/mdposit/hw/rtl/posit_core.v /home/user/mdposit/hw/build/pacogen/pa_posit_add.v /home/user/mdposit/hw/build/wrap/own_posit8_0_mul.v; hierarchy -check -top own_posit8_0_mul; synth_xilinx -flatten -nodsp -top own_posit8_0_mul; tee -q -o /home/user/mdposit/hw/build/sim/own_posit8_0_mul.xstat.txt stat' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/common.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/common.v' to AST representation.
+Generating RTLIL representation for module `\add_tree'.
+Generating RTLIL representation for module `\posit_encode'.
+Generating RTLIL representation for module `\posit_dec_pg'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/quire.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/quire.v' to AST representation.
+Generating RTLIL representation for module `\quire_mac_posit'.
+Generating RTLIL representation for module `\quire_to_posit'.
+Generating RTLIL representation for module `\kulisch_mac_fp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/mx_int.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/mx_int.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32'.
+Generating RTLIL representation for module `\mxfp8_dot32'.
+Generating RTLIL representation for module `\int8_mul_core'.
+Generating RTLIL representation for module `\int8_mac32_core'.
+Generating RTLIL representation for module `\fix_add32'.
+Generating RTLIL representation for module `\fix_add64'.
+Generating RTLIL representation for module `\fix_mul32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/posit_core.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/posit_core.v' to AST representation.
+Generating RTLIL representation for module `\posit_dec'.
+Generating RTLIL representation for module `\posit_mul_own'.
+Generating RTLIL representation for module `\posit_add_own'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pa_posit_add.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pa_posit_add.v' to AST representation.
+Generating RTLIL representation for module `\pa_posit_add'.
+Generating RTLIL representation for module `\pa_data_extract_v1'.
+Generating RTLIL representation for module `\pa_sub_N'.
+Generating RTLIL representation for module `\pa_add_N'.
+Generating RTLIL representation for module `\pa_sub_N_in'.
+Generating RTLIL representation for module `\pa_add_N_in'.
+Generating RTLIL representation for module `\pa_add_sub_N'.
+Generating RTLIL representation for module `\pa_add_1'.
+Generating RTLIL representation for module `\pa_abs_regime'.
+Generating RTLIL representation for module `\pa_conv_2c'.
+Generating RTLIL representation for module `\pa_reg_exp_op'.
+Generating RTLIL representation for module `\pa_DSR_left_N_S'.
+Generating RTLIL representation for module `\pa_DSR_right_N_S'.
+Generating RTLIL representation for module `\pa_LOD_N'.
+Generating RTLIL representation for module `\pa_LOD'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/own_posit8_0_mul.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/own_posit8_0_mul.v' to AST representation.
+Generating RTLIL representation for module `\own_posit8_0_mul'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     \posit_mul_own
+Used module:         \posit_encode
+Used module:         \posit_dec
+Used module:             \pa_LOD_N
+Used module:                 \pa_LOD
+Parameter \N = 64
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 64
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Parameter \N = 16
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010000'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 23
+Parameter \SCW = 9
+
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 23
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$758c58b50937daf0bd2cd7a1e2d6f0211f7b08be\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter 1 (\N) = 32
+
+7.6. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 32
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 8
+Parameter \ES = 0
+
+7.7. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_mul_own'.
+Parameter \N = 8
+Parameter \ES = 0
+Generating RTLIL representation for module `$paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own'.
+
+7.8. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         \posit_encode
+Used module:         \posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Parameter \N = 16
+
+7.9. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \FW = 11
+Parameter \SCW = 6
+
+7.10. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \FW = 11
+Parameter \SCW = 6
+Generating RTLIL representation for module `$paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+
+7.11. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_dec'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+Generating RTLIL representation for module `$paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+Found cached RTLIL representation for module `$paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec'.
+
+7.12. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             \pa_LOD_N
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                     \pa_LOD
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 8
+
+7.13. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 8
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter 1 (\N) = 8
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter \N = 8
+
+7.14. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 8
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000001000'.
+
+7.15. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Parameter 1 (\N) = 4
+
+7.16. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 4
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 4
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter \N = 8
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+
+7.17. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                         \pa_LOD
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Parameter 1 (\N) = 2
+
+7.18. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 2
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+Parameter 1 (\N) = 2
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+
+7.19. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+
+7.20. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Removing unused module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Removing unused module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Removing unused module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Removing unused module `$paramod$758c58b50937daf0bd2cd7a1e2d6f0211f7b08be\posit_encode'.
+Removing unused module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010000'.
+Removing unused module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Removing unused module `\pa_LOD'.
+Removing unused module `\pa_LOD_N'.
+Removing unused module `\pa_DSR_right_N_S'.
+Removing unused module `\pa_DSR_left_N_S'.
+Removing unused module `\pa_reg_exp_op'.
+Removing unused module `\pa_conv_2c'.
+Removing unused module `\pa_abs_regime'.
+Removing unused module `\pa_add_1'.
+Removing unused module `\pa_add_sub_N'.
+Removing unused module `\pa_add_N_in'.
+Removing unused module `\pa_sub_N_in'.
+Removing unused module `\pa_add_N'.
+Removing unused module `\pa_sub_N'.
+Removing unused module `\pa_data_extract_v1'.
+Removing unused module `\pa_posit_add'.
+Removing unused module `\posit_add_own'.
+Removing unused module `\posit_mul_own'.
+Removing unused module `\posit_dec'.
+Removing unused module `\fix_mul32'.
+Removing unused module `\fix_add64'.
+Removing unused module `\fix_add32'.
+Removing unused module `\int8_mac32_core'.
+Removing unused module `\int8_mul_core'.
+Removing unused module `\mxfp8_dot32'.
+Removing unused module `\mxint8_dot32'.
+Removing unused module `\kulisch_mac_fp'.
+Removing unused module `\quire_to_posit'.
+Removing unused module `\quire_mac_posit'.
+Removing unused module `\posit_dec_pg'.
+Removing unused module `\posit_encode'.
+Removing unused module `\add_tree'.
+Removed 37 unused modules.
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000.l1 ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+
+8. Executing SYNTH_XILINX pass.
+
+8.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/cells_sim.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\IBUFG'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\OBUFT'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFGCTRL'.
+Generating RTLIL representation for module `\BUFHCE'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT6_2'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\$__ABC9_LUT8'.
+Generating RTLIL representation for module `\MUXCY'.
+Generating RTLIL representation for module `\MUXF5'.
+Generating RTLIL representation for module `\MUXF6'.
+Generating RTLIL representation for module `\MUXF7'.
+Generating RTLIL representation for module `\MUXF8'.
+Generating RTLIL representation for module `\MUXF9'.
+Generating RTLIL representation for module `\XORCY'.
+Generating RTLIL representation for module `\CARRY4'.
+Generating RTLIL representation for module `\CARRY8'.
+Generating RTLIL representation for module `\ORCY'.
+Generating RTLIL representation for module `\MULT_AND'.
+Generating RTLIL representation for module `\FDRE'.
+Generating RTLIL representation for module `\FDRE_1'.
+Generating RTLIL representation for module `\FDSE'.
+Generating RTLIL representation for module `\FDSE_1'.
+Generating RTLIL representation for module `\FDRSE'.
+Generating RTLIL representation for module `\FDRSE_1'.
+Generating RTLIL representation for module `\FDCE'.
+Generating RTLIL representation for module `\FDCE_1'.
+Generating RTLIL representation for module `\FDPE'.
+Generating RTLIL representation for module `\FDPE_1'.
+Generating RTLIL representation for module `\FDCPE'.
+Generating RTLIL representation for module `\FDCPE_1'.
+Generating RTLIL representation for module `\LDCE'.
+Generating RTLIL representation for module `\LDPE'.
+Generating RTLIL representation for module `\LDCPE'.
+Generating RTLIL representation for module `\AND2B1L'.
+Generating RTLIL representation for module `\OR2L'.
+Generating RTLIL representation for module `\RAM16X1S'.
+Generating RTLIL representation for module `\RAM16X1S_1'.
+Generating RTLIL representation for module `\RAM32X1S'.
+Generating RTLIL representation for module `\RAM32X1S_1'.
+Generating RTLIL representation for module `\RAM64X1S'.
+Generating RTLIL representation for module `\RAM64X1S_1'.
+Generating RTLIL representation for module `\RAM128X1S'.
+Generating RTLIL representation for module `\RAM128X1S_1'.
+Generating RTLIL representation for module `\RAM256X1S'.
+Generating RTLIL representation for module `\RAM512X1S'.
+Generating RTLIL representation for module `\RAM16X2S'.
+Generating RTLIL representation for module `\RAM32X2S'.
+Generating RTLIL representation for module `\RAM64X2S'.
+Generating RTLIL representation for module `\RAM16X4S'.
+Generating RTLIL representation for module `\RAM32X4S'.
+Generating RTLIL representation for module `\RAM16X8S'.
+Generating RTLIL representation for module `\RAM32X8S'.
+Generating RTLIL representation for module `\RAM16X1D'.
+Generating RTLIL representation for module `\RAM16X1D_1'.
+Generating RTLIL representation for module `\RAM32X1D'.
+Generating RTLIL representation for module `\RAM32X1D_1'.
+Generating RTLIL representation for module `\RAM64X1D'.
+Generating RTLIL representation for module `\RAM64X1D_1'.
+Generating RTLIL representation for module `\RAM128X1D'.
+Generating RTLIL representation for module `\RAM256X1D'.
+Generating RTLIL representation for module `\RAM32M'.
+Generating RTLIL representation for module `\RAM32M16'.
+Generating RTLIL representation for module `\RAM64M'.
+Generating RTLIL representation for module `\RAM64M8'.
+Generating RTLIL representation for module `\RAM32X16DR8'.
+Generating RTLIL representation for module `\RAM64X8SW'.
+Generating RTLIL representation for module `\ROM16X1'.
+Generating RTLIL representation for module `\ROM32X1'.
+Generating RTLIL representation for module `\ROM64X1'.
+Generating RTLIL representation for module `\ROM128X1'.
+Generating RTLIL representation for module `\ROM256X1'.
+Generating RTLIL representation for module `\SRL16'.
+Generating RTLIL representation for module `\SRL16E'.
+Generating RTLIL representation for module `\SRLC16'.
+Generating RTLIL representation for module `\SRLC16E'.
+Generating RTLIL representation for module `\SRLC32E'.
+Generating RTLIL representation for module `\CFGLUT5'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT18X18S'.
+Generating RTLIL representation for module `\MULT18X18SIO'.
+Generating RTLIL representation for module `\DSP48A'.
+Generating RTLIL representation for module `\DSP48A1'.
+Generating RTLIL representation for module `\DSP48'.
+Generating RTLIL representation for module `\DSP48E1'.
+Generating RTLIL representation for module `\RAMB18E1'.
+Generating RTLIL representation for module `\RAMB36E1'.
+Successfully finished Verilog frontend.
+
+8.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/cells_xtra.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/cells_xtra.v' to AST representation.
+Generating RTLIL representation for module `\RAMB4_S1'.
+Generating RTLIL representation for module `\RAMB4_S2'.
+Generating RTLIL representation for module `\RAMB4_S4'.
+Generating RTLIL representation for module `\RAMB4_S8'.
+Generating RTLIL representation for module `\RAMB4_S16'.
+Generating RTLIL representation for module `\RAMB4_S1_S1'.
+Generating RTLIL representation for module `\RAMB4_S1_S2'.
+Generating RTLIL representation for module `\RAMB4_S1_S4'.
+Generating RTLIL representation for module `\RAMB4_S1_S8'.
+Generating RTLIL representation for module `\RAMB4_S1_S16'.
+Generating RTLIL representation for module `\RAMB4_S2_S2'.
+Generating RTLIL representation for module `\RAMB4_S2_S4'.
+Generating RTLIL representation for module `\RAMB4_S2_S8'.
+Generating RTLIL representation for module `\RAMB4_S2_S16'.
+Generating RTLIL representation for module `\RAMB4_S4_S4'.
+Generating RTLIL representation for module `\RAMB4_S4_S8'.
+Generating RTLIL representation for module `\RAMB4_S4_S16'.
+Generating RTLIL representation for module `\RAMB4_S8_S8'.
+Generating RTLIL representation for module `\RAMB4_S8_S16'.
+Generating RTLIL representation for module `\RAMB4_S16_S16'.
+Generating RTLIL representation for module `\RAMB16_S1'.
+Generating RTLIL representation for module `\RAMB16_S2'.
+Generating RTLIL representation for module `\RAMB16_S4'.
+Generating RTLIL representation for module `\RAMB16_S9'.
+Generating RTLIL representation for module `\RAMB16_S18'.
+Generating RTLIL representation for module `\RAMB16_S36'.
+Generating RTLIL representation for module `\RAMB16_S1_S1'.
+Generating RTLIL representation for module `\RAMB16_S1_S2'.
+Generating RTLIL representation for module `\RAMB16_S1_S4'.
+Generating RTLIL representation for module `\RAMB16_S1_S9'.
+Generating RTLIL representation for module `\RAMB16_S1_S18'.
+Generating RTLIL representation for module `\RAMB16_S1_S36'.
+Generating RTLIL representation for module `\RAMB16_S2_S2'.
+Generating RTLIL representation for module `\RAMB16_S2_S4'.
+Generating RTLIL representation for module `\RAMB16_S2_S9'.
+Generating RTLIL representation for module `\RAMB16_S2_S18'.
+Generating RTLIL representation for module `\RAMB16_S2_S36'.
+Generating RTLIL representation for module `\RAMB16_S4_S4'.
+Generating RTLIL representation for module `\RAMB16_S4_S9'.
+Generating RTLIL representation for module `\RAMB16_S4_S18'.
+Generating RTLIL representation for module `\RAMB16_S4_S36'.
+Generating RTLIL representation for module `\RAMB16_S9_S9'.
+Generating RTLIL representation for module `\RAMB16_S9_S18'.
+Generating RTLIL representation for module `\RAMB16_S9_S36'.
+Generating RTLIL representation for module `\RAMB16_S18_S18'.
+Generating RTLIL representation for module `\RAMB16_S18_S36'.
+Generating RTLIL representation for module `\RAMB16_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWER'.
+Generating RTLIL representation for module `\RAMB8BWER'.
+Generating RTLIL representation for module `\FIFO16'.
+Generating RTLIL representation for module `\RAMB16'.
+Generating RTLIL representation for module `\RAMB32_S64_ECC'.
+Generating RTLIL representation for module `\FIFO18'.
+Generating RTLIL representation for module `\FIFO18_36'.
+Generating RTLIL representation for module `\FIFO36'.
+Generating RTLIL representation for module `\FIFO36_72'.
+Generating RTLIL representation for module `\RAMB18'.
+Generating RTLIL representation for module `\RAMB36'.
+Generating RTLIL representation for module `\RAMB18SDP'.
+Generating RTLIL representation for module `\RAMB36SDP'.
+Generating RTLIL representation for module `\FIFO18E1'.
+Generating RTLIL representation for module `\FIFO36E1'.
+Generating RTLIL representation for module `\FIFO18E2'.
+Generating RTLIL representation for module `\FIFO36E2'.
+Generating RTLIL representation for module `\RAMB18E2'.
+Generating RTLIL representation for module `\RAMB36E2'.
+Generating RTLIL representation for module `\URAM288'.
+Generating RTLIL representation for module `\URAM288_BASE'.
+Generating RTLIL representation for module `\DSP48E'.
+Generating RTLIL representation for module `\DSP48E2'.
+Generating RTLIL representation for module `\FDDRCPE'.
+Generating RTLIL representation for module `\FDDRRSE'.
+Generating RTLIL representation for module `\IFDDRCPE'.
+Generating RTLIL representation for module `\IFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRCPE'.
+Generating RTLIL representation for module `\OFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRTCPE'.
+Generating RTLIL representation for module `\OFDDRTRSE'.
+Generating RTLIL representation for module `\IDDR2'.
+Generating RTLIL representation for module `\ODDR2'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDR_2CLK'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\IDELAYCTRL'.
+Generating RTLIL representation for module `\IDELAY'.
+Generating RTLIL representation for module `\ISERDES'.
+Generating RTLIL representation for module `\OSERDES'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\ISERDES_NODELAY'.
+Generating RTLIL representation for module `\IODELAYE1'.
+Generating RTLIL representation for module `\ISERDESE1'.
+Generating RTLIL representation for module `\OSERDESE1'.
+Generating RTLIL representation for module `\IDELAYE2'.
+Generating RTLIL representation for module `\ODELAYE2'.
+Generating RTLIL representation for module `\ISERDESE2'.
+Generating RTLIL representation for module `\OSERDESE2'.
+Generating RTLIL representation for module `\PHASER_IN'.
+Generating RTLIL representation for module `\PHASER_IN_PHY'.
+Generating RTLIL representation for module `\PHASER_OUT'.
+Generating RTLIL representation for module `\PHASER_OUT_PHY'.
+Generating RTLIL representation for module `\PHASER_REF'.
+Generating RTLIL representation for module `\PHY_CONTROL'.
+Generating RTLIL representation for module `\IDDRE1'.
+Generating RTLIL representation for module `\ODDRE1'.
+Generating RTLIL representation for module `\IDELAYE3'.
+Generating RTLIL representation for module `\ODELAYE3'.
+Generating RTLIL representation for module `\ISERDESE3'.
+Generating RTLIL representation for module `\OSERDESE3'.
+Generating RTLIL representation for module `\BITSLICE_CONTROL'.
+Generating RTLIL representation for module `\RIU_OR'.
+Generating RTLIL representation for module `\RX_BITSLICE'.
+Generating RTLIL representation for module `\RXTX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE_TRI'.
+Generating RTLIL representation for module `\IODELAY2'.
+Generating RTLIL representation for module `\IODRP2'.
+Generating RTLIL representation for module `\IODRP2_MCB'.
+Generating RTLIL representation for module `\ISERDES2'.
+Generating RTLIL representation for module `\OSERDES2'.
+Generating RTLIL representation for module `\IBUF_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUF_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUF_ANALOG'.
+Generating RTLIL representation for module `\IBUFE3'.
+Generating RTLIL representation for module `\IBUFDS'.
+Generating RTLIL representation for module `\IBUFDS_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUFDS_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDSE3'.
+Generating RTLIL representation for module `\IBUFDS_DPHY'.
+Generating RTLIL representation for module `\IBUFGDS'.
+Generating RTLIL representation for module `\IBUFGDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUF_DCIEN'.
+Generating RTLIL representation for module `\IOBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFE3'.
+Generating RTLIL representation for module `\IOBUFDS'.
+Generating RTLIL representation for module `\IOBUFDS_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDSE3'.
+Generating RTLIL representation for module `\OBUFDS'.
+Generating RTLIL representation for module `\OBUFDS_DPHY'.
+Generating RTLIL representation for module `\OBUFTDS'.
+Generating RTLIL representation for module `\KEEPER'.
+Generating RTLIL representation for module `\PULLDOWN'.
+Generating RTLIL representation for module `\PULLUP'.
+Generating RTLIL representation for module `\DCIRESET'.
+Generating RTLIL representation for module `\HPIO_VREF'.
+Generating RTLIL representation for module `\BUFGCE'.
+Generating RTLIL representation for module `\BUFGCE_1'.
+Generating RTLIL representation for module `\BUFGMUX'.
+Generating RTLIL representation for module `\BUFGMUX_1'.
+Generating RTLIL representation for module `\BUFGMUX_CTRL'.
+Generating RTLIL representation for module `\BUFGMUX_VIRTEX4'.
+Generating RTLIL representation for module `\BUFG_GT'.
+Generating RTLIL representation for module `\BUFG_GT_SYNC'.
+Generating RTLIL representation for module `\BUFG_PS'.
+Generating RTLIL representation for module `\BUFGCE_DIV'.
+Generating RTLIL representation for module `\BUFH'.
+Generating RTLIL representation for module `\BUFIO2'.
+Generating RTLIL representation for module `\BUFIO2_2CLK'.
+Generating RTLIL representation for module `\BUFIO2FB'.
+Generating RTLIL representation for module `\BUFPLL'.
+Generating RTLIL representation for module `\BUFPLL_MCB'.
+Generating RTLIL representation for module `\BUFIO'.
+Generating RTLIL representation for module `\BUFIODQS'.
+Generating RTLIL representation for module `\BUFR'.
+Generating RTLIL representation for module `\BUFMR'.
+Generating RTLIL representation for module `\BUFMRCE'.
+Generating RTLIL representation for module `\DCM'.
+Generating RTLIL representation for module `\DCM_SP'.
+Generating RTLIL representation for module `\DCM_CLKGEN'.
+Generating RTLIL representation for module `\DCM_ADV'.
+Generating RTLIL representation for module `\DCM_BASE'.
+Generating RTLIL representation for module `\DCM_PS'.
+Generating RTLIL representation for module `\PMCD'.
+Generating RTLIL representation for module `\PLL_ADV'.
+Generating RTLIL representation for module `\PLL_BASE'.
+Generating RTLIL representation for module `\MMCM_ADV'.
+Generating RTLIL representation for module `\MMCM_BASE'.
+Generating RTLIL representation for module `\MMCME2_ADV'.
+Generating RTLIL representation for module `\MMCME2_BASE'.
+Generating RTLIL representation for module `\PLLE2_ADV'.
+Generating RTLIL representation for module `\PLLE2_BASE'.
+Generating RTLIL representation for module `\MMCME3_ADV'.
+Generating RTLIL representation for module `\MMCME3_BASE'.
+Generating RTLIL representation for module `\PLLE3_ADV'.
+Generating RTLIL representation for module `\PLLE3_BASE'.
+Generating RTLIL representation for module `\MMCME4_ADV'.
+Generating RTLIL representation for module `\MMCME4_BASE'.
+Generating RTLIL representation for module `\PLLE4_ADV'.
+Generating RTLIL representation for module `\PLLE4_BASE'.
+Generating RTLIL representation for module `\BUFT'.
+Generating RTLIL representation for module `\IN_FIFO'.
+Generating RTLIL representation for module `\OUT_FIFO'.
+Generating RTLIL representation for module `\HARD_SYNC'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3E'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3A'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN6'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX4'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX5'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX6'.
+Generating RTLIL representation for module `\STARTUPE2'.
+Generating RTLIL representation for module `\STARTUPE3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3A'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX4'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX5'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX6'.
+Generating RTLIL representation for module `\CAPTUREE2'.
+Generating RTLIL representation for module `\ICAP_SPARTAN3A'.
+Generating RTLIL representation for module `\ICAP_SPARTAN6'.
+Generating RTLIL representation for module `\ICAP_VIRTEX4'.
+Generating RTLIL representation for module `\ICAP_VIRTEX5'.
+Generating RTLIL representation for module `\ICAP_VIRTEX6'.
+Generating RTLIL representation for module `\ICAPE2'.
+Generating RTLIL representation for module `\ICAPE3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3A'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN6'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX4'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX5'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX6'.
+Generating RTLIL representation for module `\BSCANE2'.
+Generating RTLIL representation for module `\DNA_PORT'.
+Generating RTLIL representation for module `\DNA_PORTE2'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX4'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX5'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX6'.
+Generating RTLIL representation for module `\FRAME_ECCE2'.
+Generating RTLIL representation for module `\FRAME_ECCE3'.
+Generating RTLIL representation for module `\FRAME_ECCE4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX5'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX6'.
+Generating RTLIL representation for module `\USR_ACCESSE2'.
+Generating RTLIL representation for module `\POST_CRC_INTERNAL'.
+Generating RTLIL representation for module `\SUSPEND_SYNC'.
+Generating RTLIL representation for module `\KEY_CLEAR'.
+Generating RTLIL representation for module `\MASTER_JTAG'.
+Generating RTLIL representation for module `\SPI_ACCESS'.
+Generating RTLIL representation for module `\EFUSE_USR'.
+Generating RTLIL representation for module `\SYSMON'.
+Generating RTLIL representation for module `\XADC'.
+Generating RTLIL representation for module `\SYSMONE1'.
+Generating RTLIL representation for module `\SYSMONE4'.
+Generating RTLIL representation for module `\GTPA1_DUAL'.
+Generating RTLIL representation for module `\GT11_CUSTOM'.
+Generating RTLIL representation for module `\GT11_DUAL'.
+Generating RTLIL representation for module `\GT11CLK'.
+Generating RTLIL representation for module `\GT11CLK_MGT'.
+Generating RTLIL representation for module `\GTP_DUAL'.
+Generating RTLIL representation for module `\GTX_DUAL'.
+Generating RTLIL representation for module `\CRC32'.
+Generating RTLIL representation for module `\CRC64'.
+Generating RTLIL representation for module `\GTHE1_QUAD'.
+Generating RTLIL representation for module `\GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTHE1'.
+Generating RTLIL representation for module `\GTHE2_CHANNEL'.
+Generating RTLIL representation for module `\GTHE2_COMMON'.
+Generating RTLIL representation for module `\GTPE2_CHANNEL'.
+Generating RTLIL representation for module `\GTPE2_COMMON'.
+Generating RTLIL representation for module `\GTXE2_CHANNEL'.
+Generating RTLIL representation for module `\GTXE2_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE2'.
+Generating RTLIL representation for module `\GTHE3_CHANNEL'.
+Generating RTLIL representation for module `\GTHE3_COMMON'.
+Generating RTLIL representation for module `\GTYE3_CHANNEL'.
+Generating RTLIL representation for module `\GTYE3_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3_ADV'.
+Generating RTLIL representation for module `\GTHE4_CHANNEL'.
+Generating RTLIL representation for module `\GTHE4_COMMON'.
+Generating RTLIL representation for module `\GTYE4_CHANNEL'.
+Generating RTLIL representation for module `\GTYE4_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4_ADV'.
+Generating RTLIL representation for module `\GTM_DUAL'.
+Generating RTLIL representation for module `\IBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM_ADV'.
+Generating RTLIL representation for module `\HSDAC'.
+Generating RTLIL representation for module `\HSADC'.
+Generating RTLIL representation for module `\RFDAC'.
+Generating RTLIL representation for module `\RFADC'.
+Generating RTLIL representation for module `\PCIE_A1'.
+Generating RTLIL representation for module `\PCIE_EP'.
+Generating RTLIL representation for module `\PCIE_2_0'.
+Generating RTLIL representation for module `\PCIE_2_1'.
+Generating RTLIL representation for module `\PCIE_3_0'.
+Generating RTLIL representation for module `\PCIE_3_1'.
+Generating RTLIL representation for module `\PCIE40E4'.
+Generating RTLIL representation for module `\PCIE4CE4'.
+Generating RTLIL representation for module `\EMAC'.
+Generating RTLIL representation for module `\TEMAC'.
+Generating RTLIL representation for module `\TEMAC_SINGLE'.
+Generating RTLIL representation for module `\CMAC'.
+Generating RTLIL representation for module `\CMACE4'.
+Generating RTLIL representation for module `\MCB'.
+Generating RTLIL representation for module `\HBM_REF_CLK'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_APB'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_AXI'.
+Generating RTLIL representation for module `\HBM_ONE_STACK_INTF'.
+Generating RTLIL representation for module `\HBM_TWO_STACK_INTF'.
+Generating RTLIL representation for module `\PPC405_ADV'.
+Generating RTLIL representation for module `\PPC440'.
+Generating RTLIL representation for module `\PS7'.
+Generating RTLIL representation for module `\PS8'.
+Generating RTLIL representation for module `\ILKN'.
+Generating RTLIL representation for module `\ILKNE4'.
+Generating RTLIL representation for module `\VCU'.
+Generating RTLIL representation for module `\FE'.
+Successfully finished Verilog frontend.
+
+8.3. Executing HIERARCHY pass (managing design hierarchy).
+
+8.3.1. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+
+8.3.2. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Removed 0 unused modules.
+
+8.4. Executing PROC pass (convert processes to netlists).
+
+8.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003 in module RAM64M.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831 in module RAM32M.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761 in module RAM128X1D.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713 in module RAM64X1D.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686 in module RAM32X1D_1.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647 in module RAM32X1D.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:815$1510 in module FDPE_1.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$1507 in module FDPE.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$1492 in module FDCE_1.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$1489 in module FDCE.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:592$1474 in module FDSE_1.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:559$1470 in module FDSE.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:527$1452 in module FDRE_1.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$1448 in module FDRE.
+Removed a total of 0 dead cases.
+
+8.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 87 assignments to connections.
+
+8.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2405$2208'.
+  Set init value: \r = 0
+Found init rule in `\SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2361$2201'.
+  Set init value: \r = 16'0000000000000000
+Found init rule in `\SRLC16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2329$2194'.
+  Set init value: \r = 16'0000000000000000
+Found init rule in `\SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2292$2191'.
+  Set init value: \r = 16'0000000000000000
+Found init rule in `\SRL16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2264$2184'.
+  Set init value: \r = 16'0000000000000000
+Found init rule in `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1980$2109'.
+  Set init value: \mem_d = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1979$2108'.
+  Set init value: \mem_c = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1978$2107'.
+  Set init value: \mem_b = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1977$2106'.
+  Set init value: \mem_a = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1806$1957'.
+  Set init value: \mem_d = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1805$1956'.
+  Set init value: \mem_c = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1804$1955'.
+  Set init value: \mem_b = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1803$1954'.
+  Set init value: \mem_a = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1712$1798'.
+  Set init value: \mem = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1607$1750'.
+  Set init value: \mem = 64'0000000000000000000000000000000000000000000000000000000000000000
+Found init rule in `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1561$1705'.
+  Set init value: \mem = 0
+Found init rule in `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1502$1678'.
+  Set init value: \mem = 0
+Found init rule in `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1513'.
+  Set init value: \Q = 1'1
+Found init rule in `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1509'.
+  Set init value: \Q = 1'1
+Found init rule in `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1495'.
+  Set init value: \Q = 1'0
+Found init rule in `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1491'.
+  Set init value: \Q = 1'0
+Found init rule in `\FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1477'.
+  Set init value: \Q = 1'1
+Found init rule in `\FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1473'.
+  Set init value: \Q = 1'1
+Found init rule in `\FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1455'.
+  Set init value: \Q = 1'0
+Found init rule in `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1451'.
+  Set init value: \Q = 1'0
+
+8.4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRE in `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:815$1510'.
+Found async reset \PRE in `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$1507'.
+Found async reset \CLR in `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$1492'.
+Found async reset \CLR in `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$1489'.
+
+8.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~21 debug messages>
+
+8.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2405$2208'.
+Creating decoders for process `\SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2413$2207'.
+     1/1: $0\r[31:0]
+Creating decoders for process `\SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2361$2201'.
+Creating decoders for process `\SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2369$2200'.
+     1/1: $0\r[15:0]
+Creating decoders for process `\SRLC16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2329$2194'.
+Creating decoders for process `\SRLC16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2332$2193'.
+Creating decoders for process `\SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2292$2191'.
+Creating decoders for process `\SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2299$2190'.
+     1/1: $0\r[15:0]
+Creating decoders for process `\SRL16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2264$2184'.
+Creating decoders for process `\SRL16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2266$2183'.
+Creating decoders for process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1980$2109'.
+Creating decoders for process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1979$2108'.
+Creating decoders for process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1978$2107'.
+Creating decoders for process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1977$2106'.
+Creating decoders for process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+     1/16: $1$lookahead\mem_d$2002[63:0]$2020
+     2/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1991$1992[63:0]$2025
+     3/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1991$1991[63:0]$2026
+     4/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1991$1993[5:0]$2024
+     5/16: $1$lookahead\mem_c$2001[63:0]$2021
+     6/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1990$1989[63:0]$2028
+     7/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1990$1988[63:0]$2029
+     8/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1990$1990[5:0]$2027
+     9/16: $1$lookahead\mem_b$2000[63:0]$2022
+    10/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1989$1986[63:0]$2031
+    11/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1989$1985[63:0]$2032
+    12/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1989$1987[5:0]$2030
+    13/16: $1$lookahead\mem_a$1999[63:0]$2023
+    14/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1988$1983[63:0]$2034
+    15/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1988$1982[63:0]$2035
+    16/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1988$1984[5:0]$2033
+Creating decoders for process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1806$1957'.
+Creating decoders for process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1805$1956'.
+Creating decoders for process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1804$1955'.
+Creating decoders for process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1803$1954'.
+Creating decoders for process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+     1/16: $1$lookahead\mem_d$1830[63:0]$1848
+     2/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1817$1812[63:0]$1853
+     3/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1817$1811[63:0]$1854
+     4/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1817$1813[31:0]$1852
+     5/16: $1$lookahead\mem_c$1829[63:0]$1849
+     6/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1816$1809[63:0]$1856
+     7/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1816$1808[63:0]$1857
+     8/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1816$1810[31:0]$1855
+     9/16: $1$lookahead\mem_b$1828[63:0]$1850
+    10/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1815$1806[63:0]$1859
+    11/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1815$1805[63:0]$1860
+    12/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1815$1807[31:0]$1858
+    13/16: $1$lookahead\mem_a$1827[63:0]$1851
+    14/16: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1814$1803[63:0]$1862
+    15/16: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1814$1802[63:0]$1863
+    16/16: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1814$1804[31:0]$1861
+Creating decoders for process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1712$1798'.
+Creating decoders for process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+     1/4: $1$lookahead\mem$1760[127:0]$1766
+     2/4: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1755[127:0]$1768
+     3/4: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1754[127:0]$1769
+     4/4: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1756[6:0]$1767
+Creating decoders for process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1607$1750'.
+Creating decoders for process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+     1/4: $1$lookahead\mem$1712[63:0]$1718
+     2/4: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1707[63:0]$1720
+     3/4: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1706[63:0]$1721
+     4/4: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1708[5:0]$1719
+Creating decoders for process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1561$1705'.
+Creating decoders for process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+     1/4: $1$lookahead\mem$1685[31:0]$1691
+     2/4: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1680[31:0]$1693
+     3/4: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1679[31:0]$1694
+     4/4: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1681[4:0]$1692
+Creating decoders for process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1502$1678'.
+Creating decoders for process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+     1/4: $1$lookahead\mem$1646[31:0]$1652
+     2/4: $1$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1641[31:0]$1654
+     3/4: $1$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1640[31:0]$1655
+     4/4: $1$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1642[4:0]$1653
+Creating decoders for process `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1513'.
+Creating decoders for process `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:815$1510'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1509'.
+Creating decoders for process `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$1507'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1495'.
+Creating decoders for process `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$1492'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1491'.
+Creating decoders for process `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$1489'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1477'.
+Creating decoders for process `\FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:592$1474'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1473'.
+Creating decoders for process `\FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:559$1470'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1455'.
+Creating decoders for process `\FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:527$1452'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1451'.
+Creating decoders for process `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$1448'.
+     1/1: $0\Q[0:0]
+
+8.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\SRLC32E.\r' using process `\SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2413$2207'.
+  created $dff cell `$procdff$2439' with positive edge clock.
+Creating register for signal `\SRLC16E.\r' using process `\SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2369$2200'.
+  created $dff cell `$procdff$2440' with positive edge clock.
+Creating register for signal `\SRLC16.\r' using process `\SRLC16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2332$2193'.
+  created $dff cell `$procdff$2441' with positive edge clock.
+Creating register for signal `\SRL16E.\r' using process `\SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2299$2190'.
+  created $dff cell `$procdff$2442' with positive edge clock.
+Creating register for signal `\SRL16.\r' using process `\SRL16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2266$2183'.
+  created $dff cell `$procdff$2443' with positive edge clock.
+Creating register for signal `\RAM64M.\mem_d' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2444' with positive edge clock.
+Creating register for signal `\RAM64M.\mem_c' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2445' with positive edge clock.
+Creating register for signal `\RAM64M.\mem_b' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2446' with positive edge clock.
+Creating register for signal `\RAM64M.\mem_a' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2447' with positive edge clock.
+Creating register for signal `\RAM64M.$lookahead\mem_d$2002' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2448' with positive edge clock.
+Creating register for signal `\RAM64M.$lookahead\mem_c$2001' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2449' with positive edge clock.
+Creating register for signal `\RAM64M.$lookahead\mem_b$2000' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2450' with positive edge clock.
+Creating register for signal `\RAM64M.$lookahead\mem_a$1999' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2451' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1991$1993' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2452' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1991$1992' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2453' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1991$1991' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2454' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1990$1990' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2455' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1990$1989' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2456' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1990$1988' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2457' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1989$1987' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2458' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1989$1986' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2459' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1989$1985' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2460' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1988$1984' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2461' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1988$1983' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2462' with positive edge clock.
+Creating register for signal `\RAM64M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1988$1982' using process `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+  created $dff cell `$procdff$2463' with positive edge clock.
+Creating register for signal `\RAM32M.$lookahead\mem_d$1830' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2464' with positive edge clock.
+Creating register for signal `\RAM32M.$lookahead\mem_c$1829' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2465' with positive edge clock.
+Creating register for signal `\RAM32M.$lookahead\mem_b$1828' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2466' with positive edge clock.
+Creating register for signal `\RAM32M.$lookahead\mem_a$1827' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2467' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1817$1813' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2468' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1817$1812' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2469' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1817$1811' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2470' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1816$1810' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2471' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1816$1809' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2472' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1816$1808' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2473' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1815$1807' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2474' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1815$1806' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2475' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1815$1805' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2476' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1814$1804' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2477' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1814$1803' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2478' with positive edge clock.
+Creating register for signal `\RAM32M.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1814$1802' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2479' with positive edge clock.
+Creating register for signal `\RAM32M.\mem_d' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2480' with positive edge clock.
+Creating register for signal `\RAM32M.\mem_c' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2481' with positive edge clock.
+Creating register for signal `\RAM32M.\mem_b' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2482' with positive edge clock.
+Creating register for signal `\RAM32M.\mem_a' using process `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+  created $dff cell `$procdff$2483' with positive edge clock.
+Creating register for signal `\RAM128X1D.$lookahead\mem$1760' using process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+  created $dff cell `$procdff$2484' with positive edge clock.
+Creating register for signal `\RAM128X1D.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1756' using process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+  created $dff cell `$procdff$2485' with positive edge clock.
+Creating register for signal `\RAM128X1D.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1755' using process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+  created $dff cell `$procdff$2486' with positive edge clock.
+Creating register for signal `\RAM128X1D.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1754' using process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+  created $dff cell `$procdff$2487' with positive edge clock.
+Creating register for signal `\RAM128X1D.\mem' using process `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+  created $dff cell `$procdff$2488' with positive edge clock.
+Creating register for signal `\RAM64X1D.$lookahead\mem$1712' using process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+  created $dff cell `$procdff$2489' with positive edge clock.
+Creating register for signal `\RAM64X1D.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1708' using process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+  created $dff cell `$procdff$2490' with positive edge clock.
+Creating register for signal `\RAM64X1D.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1707' using process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+  created $dff cell `$procdff$2491' with positive edge clock.
+Creating register for signal `\RAM64X1D.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1706' using process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+  created $dff cell `$procdff$2492' with positive edge clock.
+Creating register for signal `\RAM64X1D.\mem' using process `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+  created $dff cell `$procdff$2493' with positive edge clock.
+Creating register for signal `\RAM32X1D_1.$lookahead\mem$1685' using process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+  created $dff cell `$procdff$2494' with negative edge clock.
+Creating register for signal `\RAM32X1D_1.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1681' using process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+  created $dff cell `$procdff$2495' with negative edge clock.
+Creating register for signal `\RAM32X1D_1.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1680' using process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+  created $dff cell `$procdff$2496' with negative edge clock.
+Creating register for signal `\RAM32X1D_1.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1679' using process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+  created $dff cell `$procdff$2497' with negative edge clock.
+Creating register for signal `\RAM32X1D_1.\mem' using process `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+  created $dff cell `$procdff$2498' with negative edge clock.
+Creating register for signal `\RAM32X1D.$lookahead\mem$1646' using process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+  created $dff cell `$procdff$2499' with positive edge clock.
+Creating register for signal `\RAM32X1D.$bitselwrite$sel$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1642' using process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+  created $dff cell `$procdff$2500' with positive edge clock.
+Creating register for signal `\RAM32X1D.$bitselwrite$data$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1641' using process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+  created $dff cell `$procdff$2501' with positive edge clock.
+Creating register for signal `\RAM32X1D.$bitselwrite$mask$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1640' using process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+  created $dff cell `$procdff$2502' with positive edge clock.
+Creating register for signal `\RAM32X1D.\mem' using process `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+  created $dff cell `$procdff$2503' with positive edge clock.
+Creating register for signal `\FDPE_1.\Q' using process `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:815$1510'.
+  created $adff cell `$procdff$2504' with negative edge clock and positive level reset.
+Creating register for signal `\FDPE.\Q' using process `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$1507'.
+  created $adff cell `$procdff$2505' with positive edge clock and positive level reset.
+Creating register for signal `\FDCE_1.\Q' using process `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$1492'.
+  created $adff cell `$procdff$2506' with negative edge clock and positive level reset.
+Creating register for signal `\FDCE.\Q' using process `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$1489'.
+  created $adff cell `$procdff$2507' with positive edge clock and positive level reset.
+Creating register for signal `\FDSE_1.\Q' using process `\FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:592$1474'.
+  created $dff cell `$procdff$2508' with negative edge clock.
+Creating register for signal `\FDSE.\Q' using process `\FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:559$1470'.
+  created $dff cell `$procdff$2509' with positive edge clock.
+Creating register for signal `\FDRE_1.\Q' using process `\FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:527$1452'.
+  created $dff cell `$procdff$2510' with negative edge clock.
+Creating register for signal `\FDRE.\Q' using process `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$1448'.
+  created $dff cell `$procdff$2511' with positive edge clock.
+
+8.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2405$2208'.
+Found and cleaned up 1 empty switch in `\SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2413$2207'.
+Removing empty process `SRLC32E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2413$2207'.
+Removing empty process `SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2361$2201'.
+Found and cleaned up 1 empty switch in `\SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2369$2200'.
+Removing empty process `SRLC16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2369$2200'.
+Removing empty process `SRLC16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2329$2194'.
+Removing empty process `SRLC16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2332$2193'.
+Removing empty process `SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2292$2191'.
+Found and cleaned up 1 empty switch in `\SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2299$2190'.
+Removing empty process `SRL16E.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2299$2190'.
+Removing empty process `SRL16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2264$2184'.
+Removing empty process `SRL16.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:2266$2183'.
+Removing empty process `RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1980$2109'.
+Removing empty process `RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1979$2108'.
+Removing empty process `RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1978$2107'.
+Removing empty process `RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1977$2106'.
+Found and cleaned up 1 empty switch in `\RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+Removing empty process `RAM64M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1986$2003'.
+Removing empty process `RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1806$1957'.
+Removing empty process `RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1805$1956'.
+Removing empty process `RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1804$1955'.
+Removing empty process `RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1803$1954'.
+Found and cleaned up 1 empty switch in `\RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+Removing empty process `RAM32M.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1812$1831'.
+Removing empty process `RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1712$1798'.
+Found and cleaned up 1 empty switch in `\RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+Removing empty process `RAM128X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1716$1761'.
+Removing empty process `RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1607$1750'.
+Found and cleaned up 1 empty switch in `\RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+Removing empty process `RAM64X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1611$1713'.
+Removing empty process `RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1561$1705'.
+Found and cleaned up 1 empty switch in `\RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+Removing empty process `RAM32X1D_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1565$1686'.
+Removing empty process `RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1502$1678'.
+Found and cleaned up 1 empty switch in `\RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+Removing empty process `RAM32X1D.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:1506$1647'.
+Removing empty process `FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1513'.
+Found and cleaned up 1 empty switch in `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:815$1510'.
+Removing empty process `FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:815$1510'.
+Removing empty process `FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1509'.
+Found and cleaned up 1 empty switch in `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$1507'.
+Removing empty process `FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$1507'.
+Removing empty process `FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1495'.
+Found and cleaned up 1 empty switch in `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$1492'.
+Removing empty process `FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$1492'.
+Removing empty process `FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1491'.
+Found and cleaned up 1 empty switch in `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$1489'.
+Removing empty process `FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$1489'.
+Removing empty process `FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1477'.
+Found and cleaned up 2 empty switches in `\FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:592$1474'.
+Removing empty process `FDSE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:592$1474'.
+Removing empty process `FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1473'.
+Found and cleaned up 2 empty switches in `\FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:559$1470'.
+Removing empty process `FDSE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:559$1470'.
+Removing empty process `FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1455'.
+Found and cleaned up 2 empty switches in `\FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:527$1452'.
+Removing empty process `FDRE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:527$1452'.
+Removing empty process `FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:0$1451'.
+Found and cleaned up 2 empty switches in `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$1448'.
+Removing empty process `FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$1448'.
+Cleaned up 21 empty switches.
+
+8.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Optimizing module $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Optimizing module $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Optimizing module $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec.
+Optimizing module $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode.
+<suppressed ~4 debug messages>
+
+8.5. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec.
+Deleting now unused module $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode.
+<suppressed ~10 debug messages>
+
+8.6. Executing TRIBUF pass.
+
+8.7. Executing DEMINOUT pass (demote inout ports to input or output).
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+<suppressed ~9 debug messages>
+
+8.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+Removed 1 unused cells and 61 unused wires.
+<suppressed ~3 debug messages>
+
+8.10. Executing CHECK pass (checking for obvious problems).
+Checking module own_posit8_0_mul...
+Found and reported 0 problems.
+
+8.11. Executing OPT pass (performing simple optimizations).
+
+8.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$886: \x [15:8] -> { 1'0 \x [14:8] }
+      Replacing known input bits on port A of cell $flatten\u.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$888: \u.da.xin [6:0] -> { 1'0 \u.da.xin [5:0] }
+      Replacing known input bits on port A of cell $flatten\u.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$886: \x [7:0] -> { 1'0 \x [6:0] }
+      Replacing known input bits on port A of cell $flatten\u.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$888: \u.db.xin [6:0] -> { 1'0 \u.db.xin [5:0] }
+      Replacing known input bits on port A of cell $flatten\u.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$862: \u.enc.k -> { 1'0 \u.enc.k [4:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+8.11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 0 changes.
+
+8.11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+8.11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+8.11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 0 changes.
+
+8.11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.11.16. Finished OPT passes. (There is nothing left to do.)
+
+8.12. Executing FSM pass (extract and optimize FSM).
+
+8.12.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.12.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.12.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.12.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.12.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.12.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.12.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.13. Executing OPT pass (performing simple optimizations).
+
+8.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+8.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 0 changes.
+
+8.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.13.9. Finished OPT passes. (There is nothing left to do.)
+
+8.14. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mul.$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$858 ($lt).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mul.$flatten\u.\enc.$not$/home/user/mdposit/hw/rtl/common.v:66$875 ($not).
+Removed top 1 bits (of 8) from mux cell own_posit8_0_mul.$flatten\u.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$886 ($mux).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Converting cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 1 bits (of 5) from port Y of cell own_posit8_0_mul.$flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+Converting cell own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+Removed top 26 bits (of 32) from mux cell own_posit8_0_mul.$flatten\u.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$891 ($mux).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mul.$flatten\u.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892 ($add).
+Removed top 1 bits (of 8) from mux cell own_posit8_0_mul.$flatten\u.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$886 ($mux).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Converting cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 1 bits (of 5) from port Y of cell own_posit8_0_mul.$flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+Converting cell own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+Removed top 26 bits (of 32) from mux cell own_posit8_0_mul.$flatten\u.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$891 ($mux).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mul.$flatten\u.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892 ($add).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mul.$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$857 ($gt).
+Removed top 4 bits (of 6) from port B of cell own_posit8_0_mul.$flatten\u.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$847 ($add).
+Removed top 1 bits (of 8) from port Y of cell own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885 ($neg).
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+Removed top 1 bits (of 8) from port Y of cell own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885 ($neg).
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+Removed top 1 bits (of 8) from wire own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885_Y.
+Removed top 26 bits (of 32) from wire own_posit8_0_mul.$flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890_Y.
+Removed top 1 bits (of 8) from wire own_posit8_0_mul.$flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885_Y.
+
+8.15. Executing PEEPOPT pass (run peephole optimizers).
+
+8.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+8.17. Executing PMUX2SHIFTX pass.
+
+8.18. Executing TECHMAP pass (map to technology primitives).
+
+8.18.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+8.18.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lcu.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lcu.v' to AST representation.
+Generating RTLIL representation for module `\_80_lcu_cmp_'.
+Generating RTLIL representation for module `\$__CMP2LCU'.
+Successfully finished Verilog frontend.
+
+8.18.3. Continuing TECHMAP pass.
+Using template $paramod$3fad4e9122822907242fdda2b9f3a2bc654aa1ae\_80_lcu_cmp_ for cells of type $lt.
+Using template $paramod$0e6b8df2afc6e1f1d535e022d2395cd23cf0be8a\_80_lcu_cmp_ for cells of type $gt.
+Using template $paramod$b6c9af6f057807b09baede87f3d2c0f5a0afb1f6\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$cba5537715a2e948a4e53a5e27f078e33fefa780\_80_lcu_cmp_ for cells of type $gt.
+Using template $paramod$73b23abfef0a4f6fd26b7f7e778a2b84c24b55d4\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$61524aae1a86078c5beb73d571deb10ce67721da\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$fa51dd9e76c089e532c6ccf5211a80ba3485549c\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b71b5e87990f47d844b703e6c4587b1e995034ba\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$ec3b6ac46bcd87b451bb12759b7e7804ed46f1c1\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$bea3e1fe7deea673cb90743d4b80123368d289bb\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$5f44868892cb300415bbe34569964c21852ae149\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$b6e910eda7fd968fe04285ccc9b1e3ec2033b2fb\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$c4a24d87bb5a38ce57fac8c46a35efee9a712f2d\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$81f07404267a180311c315b47f60c0e98b4872e2\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$9ac2da36d2eba73ccb5283baa749187dd5c1b2d1\$__CMP2LCU for cells of type $__CMP2LCU.
+Using template $paramod$57f496d86a6d908ba5061f03dfdab45e160deb60\$__CMP2LCU for cells of type $__CMP2LCU.
+No more expansions possible.
+<suppressed ~412 debug messages>
+
+8.19. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module own_posit8_0_mul:
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$847 ($add).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/posit_core.v:54$845 ($mul).
+  creating $macc model for $flatten\u.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892 ($add).
+  creating $macc model for $flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885 ($neg).
+  creating $macc model for $flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+  creating $macc model for $flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+  creating $macc model for $flatten\u.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892 ($add).
+  creating $macc model for $flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885 ($neg).
+  creating $macc model for $flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890 ($neg).
+  creating $macc model for $flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889 ($sub).
+  creating $macc model for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$872 ($add).
+  creating $macc model for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$876 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$846 ($add).
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$846 into $flatten\u.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$847.
+  creating $alu model for $macc $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$876.
+  creating $alu model for $macc $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$872.
+  creating $alu model for $macc $flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889.
+  creating $alu model for $macc $flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890.
+  creating $alu model for $macc $flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885.
+  creating $alu model for $macc $flatten\u.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892.
+  creating $alu model for $macc $flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889.
+  creating $alu model for $macc $flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890.
+  creating $alu model for $macc $flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885.
+  creating $alu model for $macc $flatten\u.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892.
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/posit_core.v:54$845: $auto$alumacc.cc:365:replace_macc$2604
+  creating $macc cell for $flatten\u.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$847: $auto$alumacc.cc:365:replace_macc$2605
+  creating $alu cell for $flatten\u.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892: $auto$alumacc.cc:485:replace_alu$2606
+  creating $alu cell for $flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885: $auto$alumacc.cc:485:replace_alu$2609
+  creating $alu cell for $flatten\u.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890: $auto$alumacc.cc:485:replace_alu$2612
+  creating $alu cell for $flatten\u.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889: $auto$alumacc.cc:485:replace_alu$2615
+  creating $alu cell for $flatten\u.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$892: $auto$alumacc.cc:485:replace_alu$2618
+  creating $alu cell for $flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$885: $auto$alumacc.cc:485:replace_alu$2621
+  creating $alu cell for $flatten\u.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$890: $auto$alumacc.cc:485:replace_alu$2624
+  creating $alu cell for $flatten\u.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$889: $auto$alumacc.cc:485:replace_alu$2627
+  creating $alu cell for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$872: $auto$alumacc.cc:485:replace_alu$2630
+  creating $alu cell for $flatten\u.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$876: $auto$alumacc.cc:485:replace_alu$2633
+  created 10 $alu and 2 $macc cells.
+
+8.20. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module own_posit8_0_mul that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$866 ($shr):
+    Found 1 activation_patterns using ctrl signal { $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$850_Y $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$851_Y \u.enc.k [5] $techmap2603$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$858.genblk1.CO $techmap2595$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$857.genblk1.CO }.
+    Found 1 candidates: $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$864
+    Analyzing resource sharing with $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$864 ($shr):
+      Found 1 activation_patterns using ctrl signal { $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$850_Y $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$851_Y \u.enc.k [5] $techmap2603$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$858.genblk1.CO $techmap2595$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$857.genblk1.CO }.
+      Activation pattern for cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$866: { $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$850_Y $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$851_Y \u.enc.k [5] $techmap2603$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$858.genblk1.CO $techmap2595$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$857.genblk1.CO } = 5'00100
+      Activation pattern for cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$864: { $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$850_Y $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$851_Y \u.enc.k [5] $techmap2603$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$858.genblk1.CO $techmap2595$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$857.genblk1.CO } = 5'00000
+      Size of SAT problem: 0 cells, 429 variables, 1070 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$866: $auto$share.cc:977:make_cell_activation_logic$2636
+      New cell: $auto$share.cc:667:make_supercell$2643 ($shr)
+  Analyzing resource sharing options for $auto$share.cc:667:make_supercell$2643 ($shr):
+    Found 1 activation_patterns using ctrl signal { $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$850_Y $flatten\u.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$851_Y $techmap2603$flatten\u.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$858.genblk1.CO $techmap2595$flatten\u.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$857.genblk1.CO }.
+    No candidates found.
+Removing 2 cells in module own_posit8_0_mul:
+  Removing cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$864 ($shr).
+  Removing cell $flatten\u.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$866 ($shr).
+
+8.21. Executing OPT pass (performing simple optimizations).
+
+8.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+<suppressed ~45 debug messages>
+
+8.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+8.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 0 changes.
+
+8.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.21.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+Removed 1 unused cells and 187 unused wires.
+<suppressed ~3 debug messages>
+
+8.21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.21.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.21.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 0 changes.
+
+8.21.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.21.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.21.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.21.16. Finished OPT passes. (There is nothing left to do.)
+
+8.22. Executing MEMORY pass.
+
+8.22.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.22.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.22.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.22.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.22.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.22.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.22.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.22.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.22.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.23. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.24. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+8.25. Executing TECHMAP pass (map to technology primitives).
+
+8.25.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/lutrams_xc5v_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/lutrams_xc5v_map.v' to AST representation.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_SP_'.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_DP_'.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_QP_'.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_OP_'.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_SDP_'.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_64X8SW_'.
+Generating RTLIL representation for module `\$__XILINX_LUTRAM_32X16DR8_'.
+Successfully finished Verilog frontend.
+
+8.25.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~9 debug messages>
+
+8.26. Executing TECHMAP pass (map to technology primitives).
+
+8.26.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/brams_xc6v_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/brams_xc6v_map.v' to AST representation.
+Generating RTLIL representation for module `\$__XILINX_BLOCKRAM_TDP_'.
+Generating RTLIL representation for module `\$__XILINX_BLOCKRAM_SDP_'.
+Successfully finished Verilog frontend.
+
+8.26.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+8.27. Executing OPT pass (performing simple optimizations).
+
+8.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+<suppressed ~12 debug messages>
+
+8.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.27.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.27.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+8.27.5. Finished fast OPT passes.
+
+8.28. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.29. Executing OPT pass (performing simple optimizations).
+
+8.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+    Consolidated identical input bits for $mux cell $auto$share.cc:660:make_supercell$2640:
+      Old ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$2993 8'11111111 }, B={ \u.enc.pat [20:19] \u.enc.frac 8'00000000 }, Y=$auto$share.cc:657:make_supercell$2638
+      New ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$2993 1'1 }, B={ \u.enc.pat [20:19] \u.enc.frac 1'0 }, Y={ $auto$share.cc:657:make_supercell$2638 [20:8] $auto$share.cc:657:make_supercell$2638 [0] }
+      New connections: $auto$share.cc:657:make_supercell$2638 [7:1] = { $auto$share.cc:657:make_supercell$2638 [0] $auto$share.cc:657:make_supercell$2638 [0] $auto$share.cc:657:make_supercell$2638 [0] $auto$share.cc:657:make_supercell$2638 [0] $auto$share.cc:657:make_supercell$2638 [0] $auto$share.cc:657:make_supercell$2638 [0] $auto$share.cc:657:make_supercell$2638 [0] }
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 1 changes.
+
+8.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.29.6. Executing OPT_SHARE pass.
+
+8.29.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.29.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.29.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.29.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.29.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.29.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mul.
+Performed a total of 0 changes.
+
+8.29.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+Removed a total of 0 cells.
+
+8.29.14. Executing OPT_SHARE pass.
+
+8.29.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.29.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+
+8.29.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.29.18. Finished OPT passes. (There is nothing left to do.)
+
+8.30. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+8.31. Executing TECHMAP pass (map to technology primitives).
+
+8.31.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.31.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/arith_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_xilinx_lcu'.
+Generating RTLIL representation for module `\_80_xilinx_alu'.
+Successfully finished Verilog frontend.
+
+8.31.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu\WIDTH=s32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:03ed7008f1222025f0efe803f566a92ce96e02cb$paramod$5fa95b5b6f94a2a4315c984725ebe5514d13311a\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using extmapper maccmap for cells of type $macc.
+  add { 1'1 \u.da.rest [6:2] } * { 1'1 \u.db.rest [6:2] } (6x6 bits, unsigned)
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$2e6fa573ec247c71d1c073ac74c0c20475cdfbce\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$985c174e1ad5a4b712f52e2789683c38886b83c3\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$2763a5a9ec1e8423a0c42a10276e1bb59c96a13e\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$d33e2521fc6d0f4de9371f5a2601b21afff02837\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$e4ab35c0432df659d85c10ebacd1335fe3926286\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$fd9ea7f6da1033980aaca8bb5d33f1d3b02158fd\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$constmap:25617e70c4cb641dfa85de72f9eb156c1aab3e7d$paramod$15e5ff7298650142476991683c26a0dbdde833b9\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $xor.
+  add \u.ea (6 bits, signed)
+  add { 1'0 \u.P [11] } (2 bits, signed)
+  add \u.eb (6 bits, signed)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod$01fe19f9dda8b9e9d09f18ddb916cc3285499526\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$7bd2c590f2fab76146f1798464365cb73bea0956\_80_xilinx_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~1160 debug messages>
+
+8.32. Executing OPT pass (performing simple optimizations).
+
+8.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+<suppressed ~384 debug messages>
+
+8.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mul'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+8.32.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.32.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mul..
+Removed 33 unused cells and 326 unused wires.
+<suppressed ~34 debug messages>
+
+8.32.5. Finished fast OPT passes.
+
+8.33. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+Mapping port own_posit8_0_mul.x using IBUF.
+Mapping port own_posit8_0_mul.y using OBUF.
+
+8.34. Executing TECHMAP pass (map to technology primitives).
+
+8.34.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.34.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/cells_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$__SHREG_'.
+Generating RTLIL representation for module `\$__XILINX_SHREG_'.
+Generating RTLIL representation for module `\$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+8.34.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~76 debug messages>
+Removed 0 unused cells and 2 unused wires.
+
+8.35. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+8.36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mul.
+
+8.37. Executing ABC pass (technology mapping using ABC).
+
+8.37.1. Extracting gate netlist of module `\own_posit8_0_mul' to `<abc-temp-dir>/input.blif'..
+Extracted 600 gates and 693 wires to a netlist network with 91 inputs and 80 outputs.
+
+8.37.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.37.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      209
+ABC RESULTS:        internal signals:      522
+ABC RESULTS:           input signals:       91
+ABC RESULTS:          output signals:       80
+Removing temp directory.
+Removed 0 unused cells and 323 unused wires.
+
+8.38. Executing TECHMAP pass (map to technology primitives).
+
+8.38.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_DFFSRE_NPPP_'.
+Generating RTLIL representation for module `\$_DFFSRE_PPPP_'.
+Generating RTLIL representation for module `\$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `\$_DLATCH_NP0_'.
+Generating RTLIL representation for module `\$_DLATCH_PP0_'.
+Generating RTLIL representation for module `\$_DLATCH_NP1_'.
+Generating RTLIL representation for module `\$_DLATCH_PP1_'.
+Generating RTLIL representation for module `\$_DLATCH_NPP_'.
+Generating RTLIL representation for module `\$_DLATCH_PPP_'.
+Successfully finished Verilog frontend.
+
+8.38.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~18 debug messages>
+
+8.39. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+8.40. Executing TECHMAP pass (map to technology primitives).
+
+8.40.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/lut_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/lut_map.v' to AST representation.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+8.40.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/cells_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$__SHREG_'.
+Generating RTLIL representation for module `\$__XILINX_SHREG_'.
+Generating RTLIL representation for module `\$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+8.40.3. Continuing TECHMAP pass.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$bf0916c6d7935eef0257c8c924841f67bcefce14\$lut for cells of type $lut.
+Using template $paramod$12ef31446fd6f1fa9ed73d48ce76ac19cf9ea31d\$lut for cells of type $lut.
+Using template $paramod$678885a1d3aa36863a0001f8710dad067f0115a1\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010011 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00011000 for cells of type $lut.
+Using template $paramod$7cdde768f7d228d151074eb7390eb4b0ade2d809\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$8e34e782f9ef59eee1c50ab93ef54fb5ebb3e307\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod$038983dc1ce2c3b14dbfb888818631934deaacce\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$044e8b1893c94f717651c5cd428e71c892566f52\$lut for cells of type $lut.
+Using template $paramod$ea4af401b3e88df16c9bc91ab446d333325f99ae\$lut for cells of type $lut.
+Using template $paramod$2fa475e5e4e6bc866e9aa610ab74b31c628f9d0d\$lut for cells of type $lut.
+Using template $paramod$cc5087f29e6fe94949c964f278755f755c0abe85\$lut for cells of type $lut.
+Using template $paramod$9550fadcca85896b673984f0d404069bc498e5da\$lut for cells of type $lut.
+Using template $paramod$8d0377cfe395fc01b49832873d30dce10f29e2ea\$lut for cells of type $lut.
+Using template $paramod$eeed37ce45abdda29d3e180f2d1dfc0c4c376530\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
+Using template $paramod$57dd1fbcb54701c29533dc199ef20a1ac27283fd\$lut for cells of type $lut.
+Using template $paramod$5a9973bc41def5ddf5b821420b2173a81b5efedb\$lut for cells of type $lut.
+Using template $paramod$345e594e3e86fb5714f53304e99d8ef40a9499ad\$lut for cells of type $lut.
+Using template $paramod$ff5e9cfb83f838c529bf8cd65b2319bd83c00705\$lut for cells of type $lut.
+Using template $paramod$d29ed6d1b402d5b181c5f6f130527bac5ccb1da5\$lut for cells of type $lut.
+Using template $paramod$afeb602aba240ab2f4914bf86bbffa8f06e18478\$lut for cells of type $lut.
+Using template $paramod$0a14d5e896aa3d4771d458c7bcc847abb47d8244\$lut for cells of type $lut.
+Using template $paramod$90edad2b6a4dec5adef9ce6a532f7a1edb48db32\$lut for cells of type $lut.
+Using template $paramod$53ba7c6d1178efb1d8f2964af1ad52e074bec55c\$lut for cells of type $lut.
+Using template $paramod$4282def8dbd6df3d1248ad282c629bee684502c2\$lut for cells of type $lut.
+Using template $paramod$deba17538f4cd4af4a7f03bc51507e8ef8b1d7d8\$lut for cells of type $lut.
+Using template $paramod$65f4085bf757f8c1855f623717dd9a1e772323f1\$lut for cells of type $lut.
+Using template $paramod$8b57faafbba87cad697c2a6093f16b8a3ca08d41\$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9\$lut for cells of type $lut.
+Using template $paramod$8ac5b9c4d4b4eaef537ed1dd03e76eff6d261ad3\$lut for cells of type $lut.
+Using template $paramod$d9647c1de2872e22c4b63da27fb02ac05e5082ef\$lut for cells of type $lut.
+Using template $paramod$df8eee6fa2af5d8fe6735fa96ef08872d9a907de\$lut for cells of type $lut.
+Using template $paramod$ac1c31cb546a008dd775d4689744ccbaa24afb94\$lut for cells of type $lut.
+Using template $paramod$c95ed5f43e6e5b1d9252f5165dc2b278e3e23fae\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01111000 for cells of type $lut.
+Using template $paramod$0b73206e56474ff0706e2b8f7122ead5d7367b0e\$lut for cells of type $lut.
+Using template $paramod$e2c3888fc6838eb31f8abdde6925231c4029735d\$lut for cells of type $lut.
+Using template $paramod$fe4be41ca99978dcdb8f8c64fa471e60bfede3a5\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110001 for cells of type $lut.
+Using template $paramod$f2246be0e1670b2c230e6ac3351112595108c5fc\$lut for cells of type $lut.
+Using template $paramod$9ce3cb48532e1935dedb6055756fefa71d90eef1\$lut for cells of type $lut.
+Using template $paramod$3ef319efded008eed5f930491a82ee1762b3c0df\$lut for cells of type $lut.
+Using template $paramod$8eb835ea9fbd8036b68ca9f26674e090bf052fa6\$lut for cells of type $lut.
+Using template $paramod$ccc93f2c387b7dd87654c9ed8e6de9499d7caa94\$lut for cells of type $lut.
+Using template $paramod$ce333a539ca40b0ff21e22ce87cfea785f68a6f1\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$c262259a1592cb9c43e3c00c5e6f5ef911958488\$lut for cells of type $lut.
+Using template $paramod$1f83f49d3f649287c2b03e51b2ee447e3a3b8a31\$lut for cells of type $lut.
+Using template $paramod$5200b8a1d1d79d63528b505f4daf383fc4cfe4d3\$lut for cells of type $lut.
+Using template $paramod$6a34cd5b50e324824168b4186d0b04ba5e83b039\$lut for cells of type $lut.
+Using template $paramod$cb92beff9eab733e7181d891fbc8c3950b9abc0a\$lut for cells of type $lut.
+Using template $paramod$ad412a9a5bef5b035e31f115dad1123520259820\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01101001 for cells of type $lut.
+Using template $paramod$8b0aaaeb853cc45a3ea7f6d26a279670e8244416\$lut for cells of type $lut.
+Using template $paramod$e322ac6b495f387f1d09caf5685ac163b1432d78\$lut for cells of type $lut.
+Using template $paramod$ec2b7f98b26c322fc25c4c530de2b3ad4272e236\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$6894ff9a60003d20bc724df1e7247eb5b09acd3f\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11000101 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$7c7a71fa5837027b1cccb613fecd982e836a2a37\$lut for cells of type $lut.
+Using template $paramod$4ec5173b99ef809531c8813e8d76a0fd2d419ddf\$lut for cells of type $lut.
+Using template $paramod$7c1e55c617bf317c7fe4f9661c4bdea611c21262\$lut for cells of type $lut.
+Using template $paramod$7bb6a37e65823eeb4b38c370fec30ab082759a14\$lut for cells of type $lut.
+Using template $paramod$e9a2a1ec9a649e53b1686b8e313af2d2ec73aa4b\$lut for cells of type $lut.
+Using template $paramod$a9ee9524606d47769a02efd4f1f39eb2ccd6def7\$lut for cells of type $lut.
+Using template $paramod$d2c8634de89cbab10aa2c5c0e8d7031bfb2479f2\$lut for cells of type $lut.
+Using template $paramod$c0dc9d84357d03a2533dc693d155cb0047b5cac0\$lut for cells of type $lut.
+Using template $paramod$6300d632a962d3603253a148440cbe7fd5ec9812\$lut for cells of type $lut.
+Using template $paramod$2c1630fae7fee9ac86cfd6ffc091e463a7780ffa\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001111 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$e49f6e3576ef1a6d2f58c54414dbb786af8cc869\$lut for cells of type $lut.
+Using template $paramod$ab8bb87959c5d7cfa27886cee1355b38e054a61a\$lut for cells of type $lut.
+Using template $paramod$2101d9f67b2c6d88bf22fa10fb966131e7d5fea2\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$4da6fe9957da309dc16b8f31a6b80b19c05c808d\$lut for cells of type $lut.
+Using template $paramod$e3b490a9ab8a1881f47c0a753dc6e52eaa9cfb99\$lut for cells of type $lut.
+Using template $paramod$256897e937bfc03445b1f56ecf708d162886b31e\$lut for cells of type $lut.
+Using template $paramod$a467af6c637568fabfe2ef281df8af4718b2176c\$lut for cells of type $lut.
+Using template $paramod$66deccfbfa1cfad265dad52a639f47d70d569383\$lut for cells of type $lut.
+Using template $paramod$876ebd071b0d7e1a5c66e43687a8d89f9d924d5b\$lut for cells of type $lut.
+Using template $paramod$749230af576820b1ac69dabb364d0e45d4b373d6\$lut for cells of type $lut.
+Using template $paramod$3d58841e2c82138879c55c9d41ec707c6fa66c0e\$lut for cells of type $lut.
+Using template $paramod$a0f549e4961572d062a99ddfa2ff397ea0559234\$lut for cells of type $lut.
+Using template $paramod$5f9247c7162498a5674dea87ffbcf9eca735ed86\$lut for cells of type $lut.
+Using template $paramod$2e6f746926c12a7cb1b4e5714410886ed39b8dd7\$lut for cells of type $lut.
+Using template $paramod$bdbca9bb9941853cce5c2e083ac22384fcafb5f8\$lut for cells of type $lut.
+Using template $paramod$692927e279b3d5c42ee4aacb287247c0b34943ed\$lut for cells of type $lut.
+Using template $paramod$6080106461cc2ed10ec6405011f50d4a2a9c7af9\$lut for cells of type $lut.
+Using template $paramod$53c3db453d45ecdd59a94ae08ccb7f0a3e1034de\$lut for cells of type $lut.
+Using template $paramod$15a36640e62db6c854d25823fe841a6c53b15d56\$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1518 debug messages>
+
+8.41. Executing XILINX_DFFOPT pass (optimize FF control signal usage).
+Optimizing FFs in own_posit8_0_mul.
+
+8.42. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in own_posit8_0_mul.
+  Optimizing lut $abc$4634$auto$blifparse.cc:525:parse_blif$4647.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
+  Optimizing lut $abc$4634$auto$blifparse.cc:525:parse_blif$4646.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
+  Optimizing lut $abc$4634$auto$blifparse.cc:525:parse_blif$4748.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+
+8.43. Executing CLKBUFMAP pass (inserting clock buffers).
+Removed 0 unused cells and 527 unused wires.
+
+8.44. Executing HIERARCHY pass (managing design hierarchy).
+
+8.44.1. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+
+8.44.2. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mul
+Removed 0 unused modules.
+
+8.45. Printing statistics.
+
+=== own_posit8_0_mul ===
+
+   Number of wires:                183
+   Number of wire bits:            961
+   Number of public wires:          67
+   Number of public wire bits:     333
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                267
+     CARRY4                         21
+     IBUF                           16
+     INV                            21
+     LUT2                           23
+     LUT3                           59
+     LUT4                           26
+     LUT5                           18
+     LUT6                           67
+     MUXF7                           8
+     OBUF                            8
+
+   Estimated number of LCs:        170
+
+8.46. Executing CHECK pass (checking for obvious problems).
+Checking module own_posit8_0_mul...
+Found and reported 0 problems.

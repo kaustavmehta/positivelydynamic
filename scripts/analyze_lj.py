@@ -56,7 +56,7 @@ if __name__ == '__main__':
     g0 = np.mean(gref, 0); Dref = np.array([r['D'] for r in refs])
     for r in rows:
         f = os.path.join(SER, r['name'] + '.npz')
-        if os.path.exists(f) and 'g' in np.load(f):
+        if os.path.exists(f) and 'g' in np.load(f) and '__s1__' in r['name']:   # same initial state as the reference replicas
             r['rdf_rmsdev'] = float(np.sqrt(np.mean((np.load(f)['g'] - g0) ** 2)))
             r['D_reldev'] = float((r['D'] - Dref.mean()) / Dref.mean())
     summ = dict(n_ref=len(refs), D_ref_mean=float(Dref.mean()), D_ref_std=float(Dref.std(ddof=1)),

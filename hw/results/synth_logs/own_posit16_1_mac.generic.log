@@ -1,0 +1,1546 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/rtl/common.v /home/user/mdposit/hw/rtl/quire.v /home/user/mdposit/hw/rtl/mx_int.v /home/user/mdposit/hw/rtl/posit_core.v /home/user/mdposit/hw/build/pacogen/pa_posit_add.v /home/user/mdposit/hw/build/wrap/own_posit16_1_mac.v; hierarchy -check -top own_posit16_1_mac; synth -flatten -top own_posit16_1_mac; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/own_posit16_1_mac.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/own_posit16_1_mac.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/own_posit16_1_mac.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/common.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/common.v' to AST representation.
+Generating RTLIL representation for module `\add_tree'.
+Generating RTLIL representation for module `\posit_encode'.
+Generating RTLIL representation for module `\posit_dec_pg'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/quire.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/quire.v' to AST representation.
+Generating RTLIL representation for module `\quire_mac_posit'.
+Generating RTLIL representation for module `\quire_to_posit'.
+Generating RTLIL representation for module `\kulisch_mac_fp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/mx_int.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/mx_int.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32'.
+Generating RTLIL representation for module `\mxfp8_dot32'.
+Generating RTLIL representation for module `\int8_mul_core'.
+Generating RTLIL representation for module `\int8_mac32_core'.
+Generating RTLIL representation for module `\fix_add32'.
+Generating RTLIL representation for module `\fix_add64'.
+Generating RTLIL representation for module `\fix_mul32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/posit_core.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/posit_core.v' to AST representation.
+Generating RTLIL representation for module `\posit_dec'.
+Generating RTLIL representation for module `\posit_mul_own'.
+Generating RTLIL representation for module `\posit_add_own'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pa_posit_add.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pa_posit_add.v' to AST representation.
+Generating RTLIL representation for module `\pa_posit_add'.
+Generating RTLIL representation for module `\pa_data_extract_v1'.
+Generating RTLIL representation for module `\pa_sub_N'.
+Generating RTLIL representation for module `\pa_add_N'.
+Generating RTLIL representation for module `\pa_sub_N_in'.
+Generating RTLIL representation for module `\pa_add_N_in'.
+Generating RTLIL representation for module `\pa_add_sub_N'.
+Generating RTLIL representation for module `\pa_add_1'.
+Generating RTLIL representation for module `\pa_abs_regime'.
+Generating RTLIL representation for module `\pa_conv_2c'.
+Generating RTLIL representation for module `\pa_reg_exp_op'.
+Generating RTLIL representation for module `\pa_DSR_left_N_S'.
+Generating RTLIL representation for module `\pa_DSR_right_N_S'.
+Generating RTLIL representation for module `\pa_LOD_N'.
+Generating RTLIL representation for module `\pa_LOD'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/own_posit16_1_mac.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/own_posit16_1_mac.v' to AST representation.
+Generating RTLIL representation for module `\own_posit16_1_mac'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     \posit_add_own
+Used module:         \posit_encode
+Used module:         \pa_LOD_N
+Used module:             \pa_LOD
+Used module:         \posit_dec
+Used module:     \posit_mul_own
+Parameter \N = 64
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 64
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Parameter \N = 16
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010000'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 23
+Parameter \SCW = 9
+
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 23
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$758c58b50937daf0bd2cd7a1e2d6f0211f7b08be\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 16
+Parameter \SCW = 9
+
+7.6. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 16
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$827a98ec5c032bf0474da4b2daf062aab6634c4f\posit_encode'.
+Parameter \N = 17
+
+7.7. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 17
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010001'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter 1 (\N) = 32
+
+7.8. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 32
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 16
+Parameter \ES = 1
+
+7.9. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_add_own'.
+Parameter \N = 16
+Parameter \ES = 1
+Generating RTLIL representation for module `$paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own'.
+Parameter \N = 16
+Parameter \ES = 1
+
+7.10. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_mul_own'.
+Parameter \N = 16
+Parameter \ES = 1
+Generating RTLIL representation for module `$paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own'.
+
+7.11. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         \posit_encode
+Used module:         \pa_LOD_N
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:         \posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 16
+
+7.12. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \FW = 17
+Parameter \SCW = 8
+
+7.13. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \FW = 17
+Parameter \SCW = 8
+Generating RTLIL representation for module `$paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode'.
+Parameter \N = 18
+
+7.14. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 18
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010010'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \SCW = 8
+
+7.15. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \SCW = 8
+Generating RTLIL representation for module `$paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \SCW = 8
+Found cached RTLIL representation for module `$paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \FW = 25
+Parameter \SCW = 8
+
+7.16. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \FW = 25
+Parameter \SCW = 8
+Generating RTLIL representation for module `$paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \SCW = 8
+Found cached RTLIL representation for module `$paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 1
+Parameter \SCW = 8
+Found cached RTLIL representation for module `$paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec'.
+
+7.17. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             \pa_LOD
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             \pa_LOD_N
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+Parameter 1 (\N) = 8
+
+7.18. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 8
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter 1 (\N) = 8
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter \N = 18
+
+7.19. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 18
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010010'.
+Parameter \N = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010000'.
+
+7.20. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000010010
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+Parameter 1 (\N) = 4
+
+7.21. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 4
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 4
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+
+7.22. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000010010
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 \pa_LOD
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+Parameter 1 (\N) = 2
+
+7.23. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 2
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+Parameter 1 (\N) = 2
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+
+7.24. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000010010
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+
+7.25. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000010010
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+Removing unused module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010001'.
+Removing unused module `$paramod$827a98ec5c032bf0474da4b2daf062aab6634c4f\posit_encode'.
+Removing unused module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Removing unused module `$paramod$758c58b50937daf0bd2cd7a1e2d6f0211f7b08be\posit_encode'.
+Removing unused module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Removing unused module `\pa_LOD'.
+Removing unused module `\pa_LOD_N'.
+Removing unused module `\pa_DSR_right_N_S'.
+Removing unused module `\pa_DSR_left_N_S'.
+Removing unused module `\pa_reg_exp_op'.
+Removing unused module `\pa_conv_2c'.
+Removing unused module `\pa_abs_regime'.
+Removing unused module `\pa_add_1'.
+Removing unused module `\pa_add_sub_N'.
+Removing unused module `\pa_add_N_in'.
+Removing unused module `\pa_sub_N_in'.
+Removing unused module `\pa_add_N'.
+Removing unused module `\pa_sub_N'.
+Removing unused module `\pa_data_extract_v1'.
+Removing unused module `\pa_posit_add'.
+Removing unused module `\posit_add_own'.
+Removing unused module `\posit_mul_own'.
+Removing unused module `\posit_dec'.
+Removing unused module `\fix_mul32'.
+Removing unused module `\fix_add64'.
+Removing unused module `\fix_add32'.
+Removing unused module `\int8_mac32_core'.
+Removing unused module `\int8_mul_core'.
+Removing unused module `\mxfp8_dot32'.
+Removing unused module `\mxint8_dot32'.
+Removing unused module `\kulisch_mac_fp'.
+Removing unused module `\quire_to_posit'.
+Removing unused module `\quire_mac_posit'.
+Removing unused module `\posit_dec_pg'.
+Removing unused module `\posit_encode'.
+Removing unused module `\add_tree'.
+Removed 36 unused modules.
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000100000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000100000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010010.genblk1.genblk1.pa_LOD ($paramod\pa_LOD\N=s32'00000000000000000000000000100000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000.l1 ($paramod\pa_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010.l1 ($paramod\pa_LOD\N=s32'00000000000000000000000000010010).
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000010010
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own
+Used module:         $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000010010
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own
+Used module:         $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000010000.
+Optimizing module $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own.
+Optimizing module $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000100000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000010010.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Optimizing module $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000.
+Optimizing module $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode.
+<suppressed ~4 debug messages>
+Optimizing module own_posit16_1_mac.
+Optimizing module $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010.
+Optimizing module $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode.
+<suppressed ~4 debug messages>
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000010000.
+Deleting now unused module $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_mul_own.
+Deleting now unused module $paramod$99534f75a680ca1493a4634ad8c534f49a47f2f3\posit_add_own.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000010010.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000.
+Deleting now unused module $paramod$9d5654036aa305ecf6f7dc6155d9897ba0069c8d\posit_encode.
+Deleting now unused module $paramod$e631fa27399171a8650e9cdb37c96a32720369c9\posit_dec.
+Deleting now unused module $paramod\pa_LOD_N\N=s32'00000000000000000000000000010010.
+Deleting now unused module $paramod$240a99f4219180a653325cbeaef1263d89764dae\posit_encode.
+<suppressed ~21 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+<suppressed ~54 debug messages>
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 4 unused cells and 274 unused wires.
+<suppressed ~9 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module own_posit16_1_mac...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \ua.a -> { 1'0 \ua.a [14:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \ua.da.xin [14:0] -> { 1'0 \ua.da.xin [13:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \x [15:0] -> { 1'0 \x [14:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \ua.db.xin [14:0] -> { 1'0 \ua.db.xin [13:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$915: { \ua.enc.k [7] \ua.enc.k [7] \ua.enc.k [5:0] } -> { 2'00 \ua.enc.k [5:0] }
+      Replacing known input bits on port A of cell $flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \x [47:32] -> { 1'0 \x [46:32] }
+      Replacing known input bits on port A of cell $flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \um.da.xin [14:0] -> { 1'0 \um.da.xin [13:0] }
+      Replacing known input bits on port A of cell $flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \x [31:16] -> { 1'0 \x [30:16] }
+      Replacing known input bits on port A of cell $flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \um.db.xin [14:0] -> { 1'0 \um.db.xin [13:0] }
+      Replacing known input bits on port A of cell $flatten\um.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$955: { \um.enc.scale [7] \um.enc.scale [7:1] } -> { 2'00 \um.enc.scale [6:1] }
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\ua.\lod.\l1.\genblk1.genblk1.pa_LOD.\genblk1.genblk1.l.\genblk1.genblk1.h.$ternary$/home/user/mdposit/hw/build/pacogen/pa_posit_add.v:386$974.
+    dead port 2/2 on $mux $flatten\ua.\lod.\l1.\genblk1.genblk1.pa_LOD.\genblk1.genblk1.l.\genblk1.genblk1.h.\genblk1.genblk1.h.$ternary$/home/user/mdposit/hw/build/pacogen/pa_posit_add.v:386$978.
+Removed 2 multiplexer ports.
+<suppressed ~35 debug messages>
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~4 debug messages>
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+8.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 0 changes.
+
+8.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.7.16. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.9.9. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 26 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\um.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$951 ($lt).
+Removed top 1 bits (of 8) from port A of cell own_posit16_1_mac.$flatten\um.\enc.$not$/home/user/mdposit/hw/rtl/common.v:45$954 ($not).
+Removed top 1 bits (of 16) from port A of cell own_posit16_1_mac.$flatten\um.\enc.$not$/home/user/mdposit/hw/rtl/common.v:66$968 ($not).
+Removed top 1 bits (of 16) from mux cell own_posit16_1_mac.$flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 6) from port Y of cell own_posit16_1_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 25 bits (of 32) from mux cell own_posit16_1_mac.$flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 6 bits (of 8) from port B of cell own_posit16_1_mac.$flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+Removed top 1 bits (of 16) from mux cell own_posit16_1_mac.$flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 6) from port Y of cell own_posit16_1_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 25 bits (of 32) from mux cell own_posit16_1_mac.$flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 6 bits (of 8) from port B of cell own_posit16_1_mac.$flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+Removed top 26 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\um.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$950 ($gt).
+Removed top 6 bits (of 8) from port B of cell own_posit16_1_mac.$flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900 ($add).
+Removed top 26 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$911 ($lt).
+Removed top 1 bits (of 8) from port A of cell own_posit16_1_mac.$flatten\ua.\enc.$not$/home/user/mdposit/hw/rtl/common.v:45$914 ($not).
+Removed top 1 bits (of 16) from port A of cell own_posit16_1_mac.$flatten\ua.\enc.$not$/home/user/mdposit/hw/rtl/common.v:66$928 ($not).
+Removed top 3 bits (of 4) from mux cell own_posit16_1_mac.$flatten\ua.\lod.\l1.\genblk1.genblk1.pa_LOD.\genblk1.genblk1.l.$ternary$/home/user/mdposit/hw/build/pacogen/pa_posit_add.v:386$909 ($mux).
+Removed top 1 bits (of 16) from mux cell own_posit16_1_mac.$flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 6) from port Y of cell own_posit16_1_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 25 bits (of 32) from mux cell own_posit16_1_mac.$flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 6 bits (of 8) from port B of cell own_posit16_1_mac.$flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+Removed top 1 bits (of 16) from mux cell own_posit16_1_mac.$flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 6) from port Y of cell own_posit16_1_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 27 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 25 bits (of 32) from mux cell own_posit16_1_mac.$flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 1 bits (of 5) from port A of cell own_posit16_1_mac.$flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 6 bits (of 8) from port B of cell own_posit16_1_mac.$flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+Removed top 26 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$910 ($gt).
+Removed top 26 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 24 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 24 bits (of 32) from port A of cell own_posit16_1_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+Removed top 24 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+Removed top 1 bits (of 18) from port Y of cell own_posit16_1_mac.$flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl).
+Removed top 1 bits (of 18) from port A of cell own_posit16_1_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886 ($add).
+Removed top 1 bits (of 18) from port B of cell own_posit16_1_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886 ($add).
+Removed top 1 bits (of 18) from port A of cell own_posit16_1_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885 ($sub).
+Removed top 1 bits (of 18) from port B of cell own_posit16_1_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885 ($sub).
+Removed top 26 bits (of 32) from mux cell own_posit16_1_mac.$flatten\ua.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:85$882 ($mux).
+Removed top 27 bits (of 32) from port B of cell own_posit16_1_mac.$flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880 ($gt).
+Removed top 1 bits (of 13) from mux cell own_posit16_1_mac.$flatten\ua.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:81$876 ($mux).
+Removed top 1 bits (of 13) from mux cell own_posit16_1_mac.$flatten\ua.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:81$875 ($mux).
+Removed top 1 bits (of 16) from port Y of cell own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 16) from port A of cell own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 25 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 16) from port Y of cell own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 16) from port A of cell own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 25 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 16) from port Y of cell own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 16) from port A of cell own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 25 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 16) from port Y of cell own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 16) from port A of cell own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 25 bits (of 32) from port Y of cell own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 24 bits (of 32) from wire own_posit16_1_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891_Y.
+Removed top 1 bits (of 16) from wire own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 25 bits (of 32) from wire own_posit16_1_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+Removed top 1 bits (of 16) from wire own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 25 bits (of 32) from wire own_posit16_1_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+Removed top 1 bits (of 16) from wire own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 25 bits (of 32) from wire own_posit16_1_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+Removed top 25 bits (of 32) from wire own_posit16_1_mac.$flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945_Y.
+Removed top 1 bits (of 16) from wire own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 25 bits (of 32) from wire own_posit16_1_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+Removed top 25 bits (of 32) from wire own_posit16_1_mac.$flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945_Y.
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module own_posit16_1_mac:
+  creating $macc model for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886 ($add).
+  creating $macc model for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+  creating $macc model for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:84$879 ($sub).
+  creating $macc model for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885 ($sub).
+  creating $macc model for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+  creating $macc model for $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+  creating $macc model for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+  creating $macc model for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$925 ($add).
+  creating $macc model for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$929 ($add).
+  creating $macc model for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$899 ($add).
+  creating $macc model for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900 ($add).
+  creating $macc model for $flatten\um.$mul$/home/user/mdposit/hw/rtl/posit_core.v:54$898 ($mul).
+  creating $macc model for $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+  creating $macc model for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+  creating $macc model for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$965 ($add).
+  creating $macc model for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$969 ($add).
+  merging $macc model for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$899 into $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900.
+  merging $macc model for $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 into $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900.
+  merging $macc model for $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 into $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900.
+  merging $macc model for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 into $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892.
+  creating $alu model for $macc $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$965.
+  creating $alu model for $macc $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$929.
+  creating $alu model for $macc $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$925.
+  creating $alu model for $macc $flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949.
+  creating $alu model for $macc $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949.
+  creating $alu model for $macc $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885.
+  creating $alu model for $macc $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:84$879.
+  creating $alu model for $macc $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$969.
+  creating $alu model for $macc $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886.
+  creating $macc cell for $flatten\um.$mul$/home/user/mdposit/hw/rtl/posit_core.v:54$898: $auto$alumacc.cc:365:replace_macc$994
+  creating $macc cell for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892: $auto$alumacc.cc:365:replace_macc$995
+  creating $macc cell for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900: $auto$alumacc.cc:365:replace_macc$996
+  creating $alu model for $flatten\ua.$ge$/home/user/mdposit/hw/rtl/posit_core.v:79$870 ($ge): new $alu
+  creating $alu model for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:79$868 ($gt): new $alu
+  creating $alu model for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880 ($gt): new $alu
+  creating $alu model for $flatten\ua.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$910 ($gt): new $alu
+  creating $alu model for $flatten\ua.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$911 ($lt): new $alu
+  creating $alu model for $flatten\um.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$950 ($gt): new $alu
+  creating $alu model for $flatten\um.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$951 ($lt): new $alu
+  creating $alu model for $flatten\ua.$eq$/home/user/mdposit/hw/rtl/posit_core.v:79$869 ($eq): merged with $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:79$868.
+  creating $alu cell for $flatten\um.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$951: $auto$alumacc.cc:485:replace_alu$1004
+  creating $alu cell for $flatten\um.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$950: $auto$alumacc.cc:485:replace_alu$1017
+  creating $alu cell for $flatten\ua.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$911: $auto$alumacc.cc:485:replace_alu$1024
+  creating $alu cell for $flatten\ua.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$910: $auto$alumacc.cc:485:replace_alu$1037
+  creating $alu cell for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880: $auto$alumacc.cc:485:replace_alu$1044
+  creating $alu cell for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:79$868, $flatten\ua.$eq$/home/user/mdposit/hw/rtl/posit_core.v:79$869: $auto$alumacc.cc:485:replace_alu$1049
+  creating $alu cell for $flatten\ua.$ge$/home/user/mdposit/hw/rtl/posit_core.v:79$870: $auto$alumacc.cc:485:replace_alu$1062
+  creating $alu cell for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886: $auto$alumacc.cc:485:replace_alu$1075
+  creating $alu cell for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$969: $auto$alumacc.cc:485:replace_alu$1078
+  creating $alu cell for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:84$879: $auto$alumacc.cc:485:replace_alu$1081
+  creating $alu cell for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885: $auto$alumacc.cc:485:replace_alu$1084
+  creating $alu cell for $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1087
+  creating $alu cell for $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949: $auto$alumacc.cc:485:replace_alu$1090
+  creating $alu cell for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1093
+  creating $alu cell for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1096
+  creating $alu cell for $flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1099
+  creating $alu cell for $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1102
+  creating $alu cell for $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949: $auto$alumacc.cc:485:replace_alu$1105
+  creating $alu cell for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1108
+  creating $alu cell for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1111
+  creating $alu cell for $flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1114
+  creating $alu cell for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$925: $auto$alumacc.cc:485:replace_alu$1117
+  creating $alu cell for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$929: $auto$alumacc.cc:485:replace_alu$1120
+  creating $alu cell for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1123
+  creating $alu cell for $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1126
+  creating $alu cell for $flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1129
+  creating $alu cell for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1132
+  creating $alu cell for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1135
+  creating $alu cell for $flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1138
+  creating $alu cell for $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1141
+  creating $alu cell for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$965: $auto$alumacc.cc:485:replace_alu$1144
+  creating $alu cell for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1147
+  created 32 $alu and 3 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+Found 10 cells in module own_posit16_1_mac that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$959 ($shr):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y \um.enc.scale [7] }.
+    Found 4 candidates: $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957 $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957 ($shr):
+      Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y \um.enc.scale [7] }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] }
+      Activation pattern for cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$959: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y \um.enc.scale [7] } = 5'00001
+      Activation pattern for cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y \um.enc.scale [7] } = 5'00000
+      Size of SAT problem: 0 cells, 440 variables, 1119 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$959: $auto$share.cc:977:make_cell_activation_logic$1150
+      New cell: $auto$share.cc:667:make_supercell$1157 ($shr)
+  Analyzing resource sharing options for $auto$share.cc:667:make_supercell$1157 ($shr):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y }.
+    Found 3 candidates: $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 ($shr):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] }.
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1157: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919: { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] } = 7'0010001
+      Size of SAT problem: 0 cells, 6456 variables, 16982 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 11'00001000100
+    Analyzing resource sharing with $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 ($shr):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] }.
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1157: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917: { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] } = 7'0010000
+      Size of SAT problem: 0 cells, 6457 variables, 16985 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 11'00001000000
+    Analyzing resource sharing with $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883 ($shr):
+      Found 16 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.scale [7] }
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1157: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 } = 4'0000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Size of SAT problem: 0 cells, 2564 variables, 6569 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 9'000000100
+  Analyzing resource sharing options for $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+    Found cell that is never activated: $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$899
+    Found cell that is never activated: $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949
+    Found 3 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y }.
+    Found 4 candidates: $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890
+    Analyzing resource sharing with $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+      Found cell that is never activated: $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949
+      Found 3 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Size of SAT problem: 0 cells, 429 variables, 1080 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0100
+    Analyzing resource sharing with $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+      Found cell that is never activated: $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891
+      Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 3'000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 } = 2'00
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: \ua.zb = 1'0
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 3'000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1048 } = 2'00
+      Size of SAT problem: 0 cells, 5876 variables, 15455 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 8'01010100
+    Analyzing resource sharing with $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+      Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 3'000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 } = 2'00
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: \ua.zb = 1'0
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 3'000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1048 } = 2'00
+      Size of SAT problem: 0 cells, 5876 variables, 15455 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 8'01010100
+    Analyzing resource sharing with $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 3'000
+      Size of SAT problem: 0 cells, 805 variables, 2057 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 7'0010000
+  Analyzing resource sharing options for $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+    Found 3 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y }.
+    Found 3 candidates: $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890
+    Analyzing resource sharing with $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+      Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 3'000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 } = 2'00
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: \ua.zb = 1'0
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 3'000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1048 } = 2'00
+      Size of SAT problem: 0 cells, 5876 variables, 15455 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 8'01010100
+    Analyzing resource sharing with $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+      Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 3'000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 } = 2'00
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: \ua.zb = 1'0
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 3'000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.zb $auto$rtlil.cc:2401:Not$1048 } = 2'00
+      Size of SAT problem: 0 cells, 5876 variables, 15455 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 8'01010100
+    Analyzing resource sharing with $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 }.
+      Forbidden control signals for this pair of cells: { \ua.a [15] \ua.za \ua.a_ge \ua.sub $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.body [14] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] \um.P [25] \um.enc.under \um.enc.scale [7] \um.enc.over }
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 2'00
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 3'000
+      Activation pattern for cell $flatten\um.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890: { \ua.zb $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 3'000
+      Size of SAT problem: 0 cells, 805 variables, 2057 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb $auto$rtlil.cc:2401:Not$1016 $auto$rtlil.cc:2433:Xor$1023 $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y } = 7'0010000
+  Analyzing resource sharing options for $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 ($shr):
+    Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] }.
+    Found 2 candidates: $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 ($shr):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] }.
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919: { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] } = 7'0010001
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917: { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.enc.scale [7] } = 7'0010000
+      Size of SAT problem: 0 cells, 6462 variables, 17006 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919: $auto$share.cc:977:make_cell_activation_logic$1160
+      New cell: $auto$share.cc:667:make_supercell$1167 ($shr)
+  Analyzing resource sharing options for $auto$share.cc:667:make_supercell$1167 ($shr):
+    Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 }.
+    Found 1 candidates: $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883 ($shr):
+      Found 16 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.scale [7] }
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1167: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 } = 4'0000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Size of SAT problem: 0 cells, 2563 variables, 6565 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+  Analyzing resource sharing options for $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+    Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+    Found 2 candidates: $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890
+    Analyzing resource sharing with $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+      Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+      Forbidden control signals for this pair of cells: { \ua.a_ge $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] }
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 } = 4'0000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 5'00000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 5'00000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Size of SAT problem: 0 cells, 5897 variables, 15519 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000100
+    Analyzing resource sharing with $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 }.
+      Forbidden control signals for this pair of cells: { \ua.a_ge $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] }
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 } = 4'0000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 5'00000
+      Activation pattern for cell $flatten\ua.\db.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Size of SAT problem: 0 cells, 5915 variables, 15593 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000000
+  Analyzing resource sharing options for $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947 ($shl):
+    Found 32 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+    Found 1 candidates: $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890
+    Analyzing resource sharing with $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl):
+      Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 }.
+      Forbidden control signals for this pair of cells: { \ua.a_ge $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.enc.under \ua.enc.over \ua.enc.sign \ua.enc.scale [7] }
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 } = 4'0000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 5'00000
+      Activation pattern for cell $flatten\ua.\da.$shl$/home/user/mdposit/hw/rtl/posit_core.v:29$947: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1048 } = 4'0000
+      Activation pattern for cell $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 } = 5'00000
+      Size of SAT problem: 0 cells, 5915 variables, 15593 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.za \ua.zb $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 $auto$rtlil.cc:2401:Not$1048 } = 6'000000
+  Analyzing resource sharing options for $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883 ($shr):
+    Found 16 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh }.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl):
+    Found 1 activation_patterns using ctrl signal { \ua.za \ua.zb $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2401:Not$1036 $auto$rtlil.cc:2433:Xor$1043 }.
+    No candidates found.
+Removing 8 cells in module own_posit16_1_mac:
+  Removing cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 ($shr).
+  Removing cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 ($shr).
+  Removing cell $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+  Removing cell $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+  Removing cell $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:33$949 ($add).
+  Removing cell $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$899 ($add).
+  Removing cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957 ($shr).
+  Removing cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$959 ($shr).
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+<suppressed ~5 debug messages>
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 0 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 1 unused cells and 17 unused wires.
+<suppressed ~4 debug messages>
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 0 changes.
+
+8.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.15.16. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+<suppressed ~49 debug messages>
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~3 debug messages>
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+    Consolidated identical input bits for $mux cell $auto$share.cc:660:make_supercell$1154:
+      Old ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1172 16'1111111111111111 }, B={ \um.enc.pat [43:42] \um.enc.scale [0] \um.enc.frac 16'0000000000000000 }, Y=$auto$share.cc:657:make_supercell$1152
+      New ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1172 1'1 }, B={ \um.enc.pat [43:42] \um.enc.scale [0] \um.enc.frac 1'0 }, Y={ $auto$share.cc:657:make_supercell$1152 [43:16] $auto$share.cc:657:make_supercell$1152 [0] }
+      New connections: $auto$share.cc:657:make_supercell$1152 [15:1] = { $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] $auto$share.cc:657:make_supercell$1152 [0] }
+    Consolidated identical input bits for $mux cell $auto$share.cc:660:make_supercell$1164:
+      Old ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1180 16'1111111111111111 }, B={ \ua.enc.pat [35:34] \ua.enc.scale [0] \ua.enc.frac 16'0000000000000000 }, Y=$auto$share.cc:657:make_supercell$1162
+      New ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1180 1'1 }, B={ \ua.enc.pat [35:34] \ua.enc.scale [0] \ua.enc.frac 1'0 }, Y={ $auto$share.cc:657:make_supercell$1162 [35:16] $auto$share.cc:657:make_supercell$1162 [0] }
+      New connections: $auto$share.cc:657:make_supercell$1162 [15:1] = { $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] $auto$share.cc:657:make_supercell$1162 [0] }
+    Consolidated identical input bits for $mux cell $flatten\ua.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$915:
+      Old ports: A={ 2'00 \ua.enc.scale [6:1] }, B={ $auto$opt_expr.cc:205:group_cell_inputs$1184 [6] $auto$opt_expr.cc:205:group_cell_inputs$1184 }, Y=\ua.enc.r
+      New ports: A={ 1'0 \ua.enc.scale [6:1] }, B=$auto$opt_expr.cc:205:group_cell_inputs$1184, Y=\ua.enc.r [6:0]
+      New connections: \ua.enc.r [7] = \ua.enc.r [6]
+    Consolidated identical input bits for $mux cell $flatten\um.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$955:
+      Old ports: A={ 2'00 \um.enc.scale [6:1] }, B={ $auto$opt_expr.cc:205:group_cell_inputs$1170 [6] $auto$opt_expr.cc:205:group_cell_inputs$1170 }, Y=\um.enc.r
+      New ports: A={ 1'0 \um.enc.scale [6:1] }, B=$auto$opt_expr.cc:205:group_cell_inputs$1170, Y=\um.enc.r [6:0]
+      New connections: \um.enc.r [7] = \um.enc.r [6]
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 4 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit16_1_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit16_1_mac.
+Performed a total of 0 changes.
+
+8.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+Removed a total of 0 cells.
+
+8.20.14. Executing OPT_SHARE pass.
+
+8.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+
+8.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+
+8.20.18. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc.
+  add { 1'1 \um.da.rest [13:2] } * { 1'1 \um.db.rest [13:2] } (13x13 bits, unsigned)
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$950d5ad88a92ba1b0f2927380ff578c401e6c5fb\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$aa43f2dbffadf36a7e9a5a6a61a7417f2989191d\_90_alu for cells of type $alu.
+Using template $paramod$08c2d337fba0d8fba53e35b89be96dd105931d9e\_90_alu for cells of type $alu.
+Using template $paramod$943564b9366bbc392bf4bbc801aa0a2d7742a4e0\_90_alu for cells of type $alu.
+Using template $paramod$3b7577489eb4433b1d5620cab7f3794743dee5ea\_90_alu for cells of type $alu.
+Using template $paramod$constmap:635a500f95c53b4adbee12c3d2a5fedd33bed5c4$paramod$78cecfb916f57536e80e225e7622dd699862690f\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$031a60310436532db058b3104a5b591992a1e880\_90_alu for cells of type $alu.
+Using template $paramod$dde52db7035cb02b3cc5e73865788532339e3bcb\_90_alu for cells of type $alu.
+  add \ua.eL (8 bits, signed)
+  sub { 1'0 \ua.lz } (6 bits, signed)
+  add 8'00000001 (8 bits, unsigned)
+Using template $paramod$constmap:a8fbc50672c579ef29fb959af1b86e2e80c355b7$paramod$b67367d91acbd7c28b32c71f3fa4d4f8a6c8348e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$constmap:c0eb7fd84ff0078be7f0b0ea2a5f1bbb260b8e01$paramod$74ac8342b16d42dd133b765a9f24e331a87faa3e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$cc48387a3f2cae79a81035f3d5a9b4758cb77854\_90_alu for cells of type $alu.
+  add { \um.da.k [6:0] 1'0 } (8 bits, signed)
+  add { 1'0 \um.P [25] } (2 bits, signed)
+  add { \um.db.k [6:0] 1'0 } (8 bits, signed)
+  add { 1'0 \um.da.rest [14] } (2 bits, signed)
+  add { 1'0 \um.db.rest [14] } (2 bits, signed)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$constmap:ab277dddf041722f6bda7b50c87eea158f008162$paramod$4a4e7f857e04b75ee174bfd112aa85e13febb45e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$constmap:3bab3e79c6d64115a99b9e0bd4254edd0ce064db$paramod$60d6d22dadf38d663368c3446c48157ba2c87b2a\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$4ce4a1faeffe5690bb1819c6520eb4b4e75ebebd\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$25aeefb6172cd43f7c14fc369b11deadcc2a1e84\_90_alu for cells of type $alu.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod$7af98a8d3d01ff58dee4212ab52569c379e064a1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5804 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+<suppressed ~2599 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+<suppressed ~792 debug messages>
+Removed a total of 264 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 218 unused cells and 1634 unused wires.
+<suppressed ~219 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing ABC pass (technology mapping using ABC).
+
+8.23.1. Extracting gate netlist of module `\own_posit16_1_mac' to `<abc-temp-dir>/input.blif'..
+Extracted 4251 gates and 4301 wires to a netlist network with 48 inputs and 16 outputs.
+
+8.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       48
+ABC RESULTS:              XNOR cells:      228
+ABC RESULTS:               NOR cells:      233
+ABC RESULTS:               NOT cells:      132
+ABC RESULTS:             ORNOT cells:      215
+ABC RESULTS:               XOR cells:      539
+ABC RESULTS:            ANDNOT cells:      806
+ABC RESULTS:                OR cells:      502
+ABC RESULTS:               MUX cells:      894
+ABC RESULTS:              NAND cells:       81
+ABC RESULTS:        internal signals:     4237
+ABC RESULTS:           input signals:       48
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+8.24. Executing OPT pass (performing simple optimizations).
+
+8.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit16_1_mac.
+<suppressed ~131 debug messages>
+
+8.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit16_1_mac'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+8.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 0 unused cells and 1184 unused wires.
+<suppressed ~419 debug messages>
+
+8.24.5. Finished fast OPT passes.
+
+8.25. Executing HIERARCHY pass (managing design hierarchy).
+
+8.25.1. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+
+8.25.2. Analyzing design hierarchy..
+Top module:  \own_posit16_1_mac
+Removed 0 unused modules.
+
+8.26. Printing statistics.
+
+=== own_posit16_1_mac ===
+
+   Number of wires:               3833
+   Number of wire bits:           4872
+   Number of public wires:         191
+   Number of public wire bits:    1230
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3658
+     $_ANDNOT_                     793
+     $_AND_                         47
+     $_MUX_                        894
+     $_NAND_                        81
+     $_NOR_                        233
+     $_NOT_                        132
+     $_ORNOT_                      215
+     $_OR_                         499
+     $_XNOR_                       228
+     $_XOR_                        536
+
+8.27. Executing CHECK pass (checking for obvious problems).
+Checking module own_posit16_1_mac...
+Found and reported 0 problems.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\own_posit16_1_mac' to `<abc-temp-dir>/input.blif'..
+Extracted 3658 gates and 3706 wires to a netlist network with 48 inputs and 16 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       61
+ABC RESULTS:               NOR cells:       59
+ABC RESULTS:               XOR cells:      397
+ABC RESULTS:            ANDNOT cells:      150
+ABC RESULTS:              XNOR cells:      216
+ABC RESULTS:             ORNOT cells:      112
+ABC RESULTS:               AND cells:      581
+ABC RESULTS:               MUX cells:      547
+ABC RESULTS:                OR cells:      155
+ABC RESULTS:              NAND cells:      760
+ABC RESULTS:        internal signals:     3642
+ABC RESULTS:           input signals:       48
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit16_1_mac..
+Removed 0 unused cells and 3706 unused wires.
+<suppressed ~1 debug messages>
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\own_posit16_1_mac'.
+

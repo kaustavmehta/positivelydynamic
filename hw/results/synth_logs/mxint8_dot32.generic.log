@@ -1,0 +1,967 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/rtl/common.v /home/user/mdposit/hw/rtl/quire.v /home/user/mdposit/hw/rtl/mx_int.v /home/user/mdposit/hw/rtl/posit_core.v /home/user/mdposit/hw/build/pacogen/pa_posit_add.v /home/user/mdposit/hw/build/wrap/mxint8_dot32.v; hierarchy -check -top mxint8_dot32_w; synth -flatten -top mxint8_dot32_w; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/mxint8_dot32.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/mxint8_dot32.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/mxint8_dot32.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/common.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/common.v' to AST representation.
+Generating RTLIL representation for module `\add_tree'.
+Generating RTLIL representation for module `\posit_encode'.
+Generating RTLIL representation for module `\posit_dec_pg'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/quire.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/quire.v' to AST representation.
+Generating RTLIL representation for module `\quire_mac_posit'.
+Generating RTLIL representation for module `\quire_to_posit'.
+Generating RTLIL representation for module `\kulisch_mac_fp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/mx_int.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/mx_int.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32'.
+Generating RTLIL representation for module `\mxfp8_dot32'.
+Generating RTLIL representation for module `\int8_mul_core'.
+Generating RTLIL representation for module `\int8_mac32_core'.
+Generating RTLIL representation for module `\fix_add32'.
+Generating RTLIL representation for module `\fix_add64'.
+Generating RTLIL representation for module `\fix_mul32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/posit_core.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/posit_core.v' to AST representation.
+Generating RTLIL representation for module `\posit_dec'.
+Generating RTLIL representation for module `\posit_mul_own'.
+Generating RTLIL representation for module `\posit_add_own'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pa_posit_add.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pa_posit_add.v' to AST representation.
+Generating RTLIL representation for module `\pa_posit_add'.
+Generating RTLIL representation for module `\pa_data_extract_v1'.
+Generating RTLIL representation for module `\pa_sub_N'.
+Generating RTLIL representation for module `\pa_add_N'.
+Generating RTLIL representation for module `\pa_sub_N_in'.
+Generating RTLIL representation for module `\pa_add_N_in'.
+Generating RTLIL representation for module `\pa_add_sub_N'.
+Generating RTLIL representation for module `\pa_add_1'.
+Generating RTLIL representation for module `\pa_abs_regime'.
+Generating RTLIL representation for module `\pa_conv_2c'.
+Generating RTLIL representation for module `\pa_reg_exp_op'.
+Generating RTLIL representation for module `\pa_DSR_left_N_S'.
+Generating RTLIL representation for module `\pa_DSR_right_N_S'.
+Generating RTLIL representation for module `\pa_LOD_N'.
+Generating RTLIL representation for module `\pa_LOD'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/mxint8_dot32.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/mxint8_dot32.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32_w'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         \add_tree
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+Generating RTLIL representation for module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+Found cached RTLIL representation for module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+Parameter \N = 32
+Parameter \W = 16
+Parameter \LOGN = 5
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 32
+Parameter \W = 16
+Parameter \LOGN = 5
+Generating RTLIL representation for module `$paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree'.
+
+7.4. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             \add_tree
+Used module:                 $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Parameter \N = 8
+Parameter \W = 16
+Parameter \LOGN = 3
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 8
+Parameter \W = 16
+Parameter \LOGN = 3
+Generating RTLIL representation for module `$paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree'.
+Parameter \N = 8
+Parameter \W = 16
+Parameter \LOGN = 3
+Found cached RTLIL representation for module `$paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree'.
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+Found cached RTLIL representation for module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+Found cached RTLIL representation for module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+
+7.6. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     \add_tree
+Parameter \N = 4
+Parameter \W = 16
+Parameter \LOGN = 2
+
+7.7. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 4
+Parameter \W = 16
+Parameter \LOGN = 2
+Generating RTLIL representation for module `$paramod$af1086207060389285a7010743698717d0743611\add_tree'.
+Parameter \N = 4
+Parameter \W = 16
+Parameter \LOGN = 2
+Found cached RTLIL representation for module `$paramod$af1086207060389285a7010743698717d0743611\add_tree'.
+
+7.8. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                         \add_tree
+Parameter \N = 2
+Parameter \W = 16
+Parameter \LOGN = 1
+
+7.9. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 2
+Parameter \W = 16
+Parameter \LOGN = 1
+Generating RTLIL representation for module `$paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree'.
+Parameter \N = 2
+Parameter \W = 16
+Parameter \LOGN = 1
+Found cached RTLIL representation for module `$paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree'.
+
+7.10. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                         $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Used module:                             \add_tree
+Parameter \N = 1
+Parameter \W = 16
+Parameter \LOGN = 0
+
+7.11. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 1
+Parameter \W = 16
+Parameter \LOGN = 0
+Generating RTLIL representation for module `$paramod$1bb1449f8078603333232897292367929680bb88\add_tree'.
+Parameter \N = 1
+Parameter \W = 16
+Parameter \LOGN = 0
+Found cached RTLIL representation for module `$paramod$1bb1449f8078603333232897292367929680bb88\add_tree'.
+
+7.12. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                         $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Used module:                             $paramod$1bb1449f8078603333232897292367929680bb88\add_tree
+
+7.13. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                         $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Used module:                             $paramod$1bb1449f8078603333232897292367929680bb88\add_tree
+Removing unused module `\pa_LOD'.
+Removing unused module `\pa_LOD_N'.
+Removing unused module `\pa_DSR_right_N_S'.
+Removing unused module `\pa_DSR_left_N_S'.
+Removing unused module `\pa_reg_exp_op'.
+Removing unused module `\pa_conv_2c'.
+Removing unused module `\pa_abs_regime'.
+Removing unused module `\pa_add_1'.
+Removing unused module `\pa_add_sub_N'.
+Removing unused module `\pa_add_N_in'.
+Removing unused module `\pa_sub_N_in'.
+Removing unused module `\pa_add_N'.
+Removing unused module `\pa_sub_N'.
+Removing unused module `\pa_data_extract_v1'.
+Removing unused module `\pa_posit_add'.
+Removing unused module `\posit_add_own'.
+Removing unused module `\posit_mul_own'.
+Removing unused module `\posit_dec'.
+Removing unused module `\fix_mul32'.
+Removing unused module `\fix_add64'.
+Removing unused module `\fix_add32'.
+Removing unused module `\int8_mac32_core'.
+Removing unused module `\int8_mul_core'.
+Removing unused module `\mxfp8_dot32'.
+Removing unused module `\kulisch_mac_fp'.
+Removing unused module `\quire_to_posit'.
+Removing unused module `\quire_mac_posit'.
+Removing unused module `\posit_dec_pg'.
+Removing unused module `\posit_encode'.
+Removing unused module `\add_tree'.
+Removed 30 unused modules.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                         $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Used module:                             $paramod$1bb1449f8078603333232897292367929680bb88\add_tree
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Used module:     \mxint8_dot32
+Used module:         $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree
+Used module:             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                         $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Used module:                             $paramod$1bb1449f8078603333232897292367929680bb88\add_tree
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$af1086207060389285a7010743698717d0743611\add_tree.
+Optimizing module mxint8_dot32.
+Optimizing module $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree.
+Optimizing module $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree.
+Optimizing module $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree.
+Optimizing module mxint8_dot32_w.
+Optimizing module $paramod$1bb1449f8078603333232897292367929680bb88\add_tree.
+Optimizing module $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree.
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$af1086207060389285a7010743698717d0743611\add_tree.
+Deleting now unused module mxint8_dot32.
+Deleting now unused module $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree.
+Deleting now unused module $paramod$5f4758ab24c98dd104cdd23c53f82f722d1f8129\add_tree.
+Deleting now unused module $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree.
+Deleting now unused module $paramod$1bb1449f8078603333232897292367929680bb88\add_tree.
+Deleting now unused module $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree.
+<suppressed ~12 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+Removed 0 unused cells and 65 unused wires.
+<suppressed ~1 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module mxint8_dot32_w...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxint8_dot32_w..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxint8_dot32_w.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.7.9. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxint8_dot32_w..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxint8_dot32_w.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.9.9. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module mxint8_dot32_w:
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:31$85 ($add).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$100 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$101 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$102 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$103 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$104 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$105 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$106 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$107 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$108 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$109 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$110 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$111 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$112 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$113 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$114 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$115 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$116 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$117 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$118 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$119 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$120 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$89 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$90 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$91 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$92 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$93 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$94 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$95 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$96 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$97 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$98 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$99 ($mul).
+  creating $macc model for $flatten\u.\tree.$add$/home/user/mdposit/hw/rtl/common.v:17$800 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$799 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$801 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$801 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$799 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$801 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$801 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803 ($add).
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$801.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$801.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$799.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$801.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$801.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$799.
+  creating $alu model for $macc $flatten\u.\tree.$add$/home/user/mdposit/hw/rtl/common.v:17$800.
+  creating $alu model for $macc $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:31$85.
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$98: $auto$alumacc.cc:365:replace_macc$804
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$97: $auto$alumacc.cc:365:replace_macc$805
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$96: $auto$alumacc.cc:365:replace_macc$806
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$95: $auto$alumacc.cc:365:replace_macc$807
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$94: $auto$alumacc.cc:365:replace_macc$808
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$93: $auto$alumacc.cc:365:replace_macc$809
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$92: $auto$alumacc.cc:365:replace_macc$810
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$91: $auto$alumacc.cc:365:replace_macc$811
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$90: $auto$alumacc.cc:365:replace_macc$812
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$89: $auto$alumacc.cc:365:replace_macc$813
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$120: $auto$alumacc.cc:365:replace_macc$814
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$119: $auto$alumacc.cc:365:replace_macc$815
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$118: $auto$alumacc.cc:365:replace_macc$816
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$117: $auto$alumacc.cc:365:replace_macc$817
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$116: $auto$alumacc.cc:365:replace_macc$818
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$115: $auto$alumacc.cc:365:replace_macc$819
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$114: $auto$alumacc.cc:365:replace_macc$820
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$113: $auto$alumacc.cc:365:replace_macc$821
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$112: $auto$alumacc.cc:365:replace_macc$822
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$111: $auto$alumacc.cc:365:replace_macc$823
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$110: $auto$alumacc.cc:365:replace_macc$824
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$109: $auto$alumacc.cc:365:replace_macc$825
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$108: $auto$alumacc.cc:365:replace_macc$826
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$107: $auto$alumacc.cc:365:replace_macc$827
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$106: $auto$alumacc.cc:365:replace_macc$828
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$105: $auto$alumacc.cc:365:replace_macc$829
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$104: $auto$alumacc.cc:365:replace_macc$830
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$103: $auto$alumacc.cc:365:replace_macc$831
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$102: $auto$alumacc.cc:365:replace_macc$832
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$101: $auto$alumacc.cc:365:replace_macc$833
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$100: $auto$alumacc.cc:365:replace_macc$834
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:25$99: $auto$alumacc.cc:365:replace_macc$835
+  creating $alu cell for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:31$85: $auto$alumacc.cc:485:replace_alu$836
+  creating $alu cell for $flatten\u.\tree.$add$/home/user/mdposit/hw/rtl/common.v:17$800: $auto$alumacc.cc:485:replace_alu$839
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$799: $auto$alumacc.cc:485:replace_alu$842
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$801: $auto$alumacc.cc:485:replace_alu$845
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$848
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$851
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$854
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$857
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$860
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$863
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$801: $auto$alumacc.cc:485:replace_alu$866
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$869
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$872
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$875
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$878
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$881
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$884
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$799: $auto$alumacc.cc:485:replace_alu$887
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$801: $auto$alumacc.cc:485:replace_alu$890
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$893
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$896
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$899
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$902
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$905
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$908
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$801: $auto$alumacc.cc:485:replace_alu$911
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$914
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$917
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$920
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$923
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$926
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$803: $auto$alumacc.cc:485:replace_alu$929
+  created 32 $alu and 32 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxint8_dot32_w..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxint8_dot32_w.
+Performed a total of 0 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.15.9. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxint8_dot32_w..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxint8_dot32_w.
+Performed a total of 0 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.20.10. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using template $paramod$4e6ee5eb737cf7428f8e246e911ae1dac9ae2979\_90_alu for cells of type $alu.
+Using template $paramod$6fc37af1c109ae54e8aed83fcd995c12d378ce93\_90_alu for cells of type $alu.
+Using template $paramod$950cc9f9d9b07c09d0ee4a231126f2c8a3c4f78a\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper maccmap for cells of type $macc.
+  add \x [511:504] * \x [255:248] (8x8 bits, signed)
+  add \x [263:256] * \x [7:0] (8x8 bits, signed)
+  add \x [271:264] * \x [15:8] (8x8 bits, signed)
+  add \x [279:272] * \x [23:16] (8x8 bits, signed)
+  add \x [287:280] * \x [31:24] (8x8 bits, signed)
+  add \x [295:288] * \x [39:32] (8x8 bits, signed)
+  add \x [303:296] * \x [47:40] (8x8 bits, signed)
+  add \x [311:304] * \x [55:48] (8x8 bits, signed)
+  add \x [319:312] * \x [63:56] (8x8 bits, signed)
+  add \x [327:320] * \x [71:64] (8x8 bits, signed)
+Using template $paramod$4ccbe221165818e15f326ddee3d1183c7924e12f\_90_alu for cells of type $alu.
+  add \x [343:336] * \x [87:80] (8x8 bits, signed)
+  add \x [351:344] * \x [95:88] (8x8 bits, signed)
+  add \x [359:352] * \x [103:96] (8x8 bits, signed)
+  add \x [367:360] * \x [111:104] (8x8 bits, signed)
+  add \x [375:368] * \x [119:112] (8x8 bits, signed)
+  add \x [383:376] * \x [127:120] (8x8 bits, signed)
+  add \x [391:384] * \x [135:128] (8x8 bits, signed)
+  add \x [399:392] * \x [143:136] (8x8 bits, signed)
+  add \x [407:400] * \x [151:144] (8x8 bits, signed)
+  add \x [415:408] * \x [159:152] (8x8 bits, signed)
+  add \x [423:416] * \x [167:160] (8x8 bits, signed)
+  add \x [431:424] * \x [175:168] (8x8 bits, signed)
+  add \x [439:432] * \x [183:176] (8x8 bits, signed)
+  add \x [447:440] * \x [191:184] (8x8 bits, signed)
+  add \x [455:448] * \x [199:192] (8x8 bits, signed)
+  add \x [463:456] * \x [207:200] (8x8 bits, signed)
+  add \x [471:464] * \x [215:208] (8x8 bits, signed)
+  add \x [479:472] * \x [223:216] (8x8 bits, signed)
+  add \x [487:480] * \x [231:224] (8x8 bits, signed)
+  add \x [495:488] * \x [239:232] (8x8 bits, signed)
+  add \x [503:496] * \x [247:240] (8x8 bits, signed)
+  add \x [335:328] * \x [79:72] (8x8 bits, signed)
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~7617 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+<suppressed ~9204 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+<suppressed ~9870 debug messages>
+Removed a total of 3290 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+Removed 1729 unused cells and 4659 unused wires.
+<suppressed ~1730 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing ABC pass (technology mapping using ABC).
+
+8.23.1. Extracting gate netlist of module `\mxint8_dot32_w' to `<abc-temp-dir>/input.blif'..
+Extracted 17832 gates and 18360 wires to a netlist network with 528 inputs and 31 outputs.
+
+8.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       13
+ABC RESULTS:               AND cells:     1475
+ABC RESULTS:               NOT cells:      550
+ABC RESULTS:              NAND cells:      995
+ABC RESULTS:             ORNOT cells:      517
+ABC RESULTS:              XNOR cells:     1849
+ABC RESULTS:                OR cells:     2346
+ABC RESULTS:               NOR cells:     1039
+ABC RESULTS:            ANDNOT cells:     5378
+ABC RESULTS:               XOR cells:     3970
+ABC RESULTS:        internal signals:    17801
+ABC RESULTS:           input signals:      528
+ABC RESULTS:          output signals:       31
+Removing temp directory.
+
+8.24. Executing OPT pass (performing simple optimizations).
+
+8.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxint8_dot32_w.
+
+8.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxint8_dot32_w'.
+Removed a total of 0 cells.
+
+8.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+Removed 0 unused cells and 4764 unused wires.
+<suppressed ~221 debug messages>
+
+8.24.5. Finished fast OPT passes.
+
+8.25. Executing HIERARCHY pass (managing design hierarchy).
+
+8.25.1. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+
+8.25.2. Analyzing design hierarchy..
+Top module:  \mxint8_dot32_w
+Removed 0 unused modules.
+
+8.26. Printing statistics.
+
+=== mxint8_dot32_w ===
+
+   Number of wires:              18177
+   Number of wire bits:          20311
+   Number of public wires:          76
+   Number of public wire bits:    2210
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              18132
+     $_ANDNOT_                    5378
+     $_AND_                       1475
+     $_MUX_                         13
+     $_NAND_                       995
+     $_NOR_                       1039
+     $_NOT_                        550
+     $_ORNOT_                      517
+     $_OR_                        2346
+     $_XNOR_                      1849
+     $_XOR_                       3970
+
+8.27. Executing CHECK pass (checking for obvious problems).
+Checking module mxint8_dot32_w...
+Found and reported 0 problems.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\mxint8_dot32_w' to `<abc-temp-dir>/input.blif'..
+Extracted 18132 gates and 18660 wires to a netlist network with 528 inputs and 31 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:               NOR cells:       15
+ABC RESULTS:            ANDNOT cells:      246
+ABC RESULTS:             ORNOT cells:       98
+ABC RESULTS:               MUX cells:       35
+ABC RESULTS:                OR cells:       57
+ABC RESULTS:               AND cells:     2631
+ABC RESULTS:               XOR cells:     5130
+ABC RESULTS:              NAND cells:     7210
+ABC RESULTS:              XNOR cells:      471
+ABC RESULTS:        internal signals:    18101
+ABC RESULTS:           input signals:      528
+ABC RESULTS:          output signals:       31
+Removing temp directory.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxint8_dot32_w..
+Removed 0 unused cells and 18660 unused wires.
+<suppressed ~1 debug messages>
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\mxint8_dot32_w'.
+

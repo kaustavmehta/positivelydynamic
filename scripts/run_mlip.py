@@ -40,6 +40,21 @@ def grid_jobs():
         J.append(job('f64', 'f64', 'native', perturb=(1e-7, k)))
     return J
 
+def rep_jobs():
+    """replicas (initial positions perturbed by 1e-3 A, decorrelated within ~1 ps) for the H3 schemes"""
+    J = []
+    for k in range(1, 5):
+        J.append(job('f64', 'f64', 'native', perturb=(1e-3, 100 + k)))
+        for nn in ['int8', 'mxint8', 'mxfp8', 'fp8', 'p8e1', 'p8e2', 'p8e1s', 'p8e2s', 'fp16', 'bf16']:
+            if nn in ('fp16', 'bf16'): J.append(job('f64', nn=nn, nnacc='native', perturb=(1e-3, 100 + k)))
+            else: J.append(job('f64', nn=nn, nnacc='exact', perturb=(1e-3, 100 + k)))
+    return J
+
+def rep_full_jobs():
+    """short (5 ps) replicas of the whole-pipeline 16-bit runs, for energy-diffusion statistics (H2 on the MLIP)"""
+    return [job('f64', c, a, steps=2500, tag='repfull', perturb=(1e-3, 200 + k))
+            for k in (1, 2, 3) for c in ('p16e2', 'p16e1', 'fp16') for a in ('native', 'quire')]
+
 def rev_jobs():
     J = []
     for n in [100, 500]:
@@ -51,18 +66,21 @@ def rev_jobs():
                   job(pos, nn='p8e2s', steps=n, every=n, tag='rev', reverse=True)]
     return J
 
-def long_jobs(steps=25000, every=25):
+def long_jobs(steps=15000, every=25):
     return [job('f64', 'f64', 'native', steps=steps, every=every, tag='long'),
             job('f32', 'f32', 'native', steps=steps, every=every, tag='long'),
             job('fix64', 'p16e2', 'quire', steps=steps, every=every, tag='long'),
             job('fix64', 'p16e2', 'native', steps=steps, every=every, tag='long'),
             job('f64', nn='int8', steps=steps, every=every, tag='long'),
-            job('f64', nn='p8e0s', steps=steps, every=every, tag='long')]
+            job('f64', nn='p8e1s', steps=steps, every=every, tag='long'),
+            job('f64', nn='mxint8', steps=steps, every=every, tag='long')]
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
     J = []
     if what in ('grid', 'all'): J += grid_jobs()
+    if what in ('rep', 'all'): J += rep_jobs()
+    if what in ('repfull', 'all'): J += rep_full_jobs()
     if what in ('rev', 'all'): J += rev_jobs()
     if what in ('long', 'all'): J += long_jobs()
     print(len(J), 'jobs'); run_jobs(J)

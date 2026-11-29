@@ -1,0 +1,1354 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/rtl/common.v /home/user/mdposit/hw/rtl/quire.v /home/user/mdposit/hw/rtl/mx_int.v /home/user/mdposit/hw/rtl/posit_core.v /home/user/mdposit/hw/build/pacogen/pa_posit_add.v /home/user/mdposit/hw/build/wrap/own_posit8_0_mac.v; hierarchy -check -top own_posit8_0_mac; synth -flatten -top own_posit8_0_mac; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/own_posit8_0_mac.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/own_posit8_0_mac.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/own_posit8_0_mac.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/common.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/common.v' to AST representation.
+Generating RTLIL representation for module `\add_tree'.
+Generating RTLIL representation for module `\posit_encode'.
+Generating RTLIL representation for module `\posit_dec_pg'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/quire.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/quire.v' to AST representation.
+Generating RTLIL representation for module `\quire_mac_posit'.
+Generating RTLIL representation for module `\quire_to_posit'.
+Generating RTLIL representation for module `\kulisch_mac_fp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/mx_int.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/mx_int.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32'.
+Generating RTLIL representation for module `\mxfp8_dot32'.
+Generating RTLIL representation for module `\int8_mul_core'.
+Generating RTLIL representation for module `\int8_mac32_core'.
+Generating RTLIL representation for module `\fix_add32'.
+Generating RTLIL representation for module `\fix_add64'.
+Generating RTLIL representation for module `\fix_mul32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/posit_core.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/posit_core.v' to AST representation.
+Generating RTLIL representation for module `\posit_dec'.
+Generating RTLIL representation for module `\posit_mul_own'.
+Generating RTLIL representation for module `\posit_add_own'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pa_posit_add.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pa_posit_add.v' to AST representation.
+Generating RTLIL representation for module `\pa_posit_add'.
+Generating RTLIL representation for module `\pa_data_extract_v1'.
+Generating RTLIL representation for module `\pa_sub_N'.
+Generating RTLIL representation for module `\pa_add_N'.
+Generating RTLIL representation for module `\pa_sub_N_in'.
+Generating RTLIL representation for module `\pa_add_N_in'.
+Generating RTLIL representation for module `\pa_add_sub_N'.
+Generating RTLIL representation for module `\pa_add_1'.
+Generating RTLIL representation for module `\pa_abs_regime'.
+Generating RTLIL representation for module `\pa_conv_2c'.
+Generating RTLIL representation for module `\pa_reg_exp_op'.
+Generating RTLIL representation for module `\pa_DSR_left_N_S'.
+Generating RTLIL representation for module `\pa_DSR_right_N_S'.
+Generating RTLIL representation for module `\pa_LOD_N'.
+Generating RTLIL representation for module `\pa_LOD'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/own_posit8_0_mac.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/own_posit8_0_mac.v' to AST representation.
+Generating RTLIL representation for module `\own_posit8_0_mac'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     \posit_add_own
+Used module:         \posit_encode
+Used module:         \pa_LOD_N
+Used module:             \pa_LOD
+Used module:         \posit_dec
+Used module:     \posit_mul_own
+Parameter \N = 64
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 64
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Parameter \N = 16
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010000'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 23
+Parameter \SCW = 9
+
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 23
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$758c58b50937daf0bd2cd7a1e2d6f0211f7b08be\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 16
+Parameter \SCW = 9
+
+7.6. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \FW = 16
+Parameter \SCW = 9
+Generating RTLIL representation for module `$paramod$827a98ec5c032bf0474da4b2daf062aab6634c4f\posit_encode'.
+Parameter \N = 17
+
+7.7. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 17
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010001'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter \N = 16
+Parameter \ES = 2
+Parameter \SCW = 9
+Found cached RTLIL representation for module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Parameter 1 (\N) = 32
+
+7.8. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 32
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 8
+Parameter \ES = 0
+
+7.9. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_add_own'.
+Parameter \N = 8
+Parameter \ES = 0
+Generating RTLIL representation for module `$paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own'.
+Parameter \N = 8
+Parameter \ES = 0
+
+7.10. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_mul_own'.
+Parameter \N = 8
+Parameter \ES = 0
+Generating RTLIL representation for module `$paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own'.
+
+7.11. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         \posit_encode
+Used module:         \pa_LOD_N
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:         \posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000010000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter 1 (\N) = 32
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Parameter \N = 16
+
+7.12. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \FW = 10
+Parameter \SCW = 6
+
+7.13. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \FW = 10
+Parameter \SCW = 6
+Generating RTLIL representation for module `$paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode'.
+Parameter \N = 11
+
+7.14. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 11
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000001011'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+
+7.15. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_dec'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+Generating RTLIL representation for module `$paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+Found cached RTLIL representation for module `$paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \FW = 11
+Parameter \SCW = 6
+
+7.16. Executing AST frontend in derive mode using pre-parsed AST for module `\posit_encode'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \FW = 11
+Parameter \SCW = 6
+Generating RTLIL representation for module `$paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+Found cached RTLIL representation for module `$paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec'.
+Parameter \N = 8
+Parameter \ES = 0
+Parameter \SCW = 6
+Found cached RTLIL representation for module `$paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec'.
+
+7.17. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             \pa_LOD
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             \pa_LOD_N
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000001000000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Parameter 1 (\N) = 8
+
+7.18. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 8
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter 1 (\N) = 8
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+Parameter \N = 11
+
+7.19. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter \N = 11
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001011'.
+Parameter \N = 8
+
+7.20. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD_N'.
+Parameter \N = 8
+Generating RTLIL representation for module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000001000'.
+
+7.21. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000001011
+Used module:                 \pa_LOD
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Parameter 1 (\N) = 4
+
+7.22. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 4
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 4
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000100'.
+Parameter 1 (\N) = 16
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000010000'.
+Parameter \N = 8
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000001000'.
+
+7.23. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000001011
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                             \pa_LOD
+Used module:                                 $paramod\pa_LOD\N=s32'00000000000000000000000000100000
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Parameter 1 (\N) = 2
+
+7.24. Executing AST frontend in derive mode using pre-parsed AST for module `\pa_LOD'.
+Parameter 1 (\N) = 2
+Generating RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+Parameter 1 (\N) = 2
+Found cached RTLIL representation for module `$paramod\pa_LOD\N=s32'00000000000000000000000000000010'.
+
+7.25. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000001011
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+
+7.26. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000001011
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Removing unused module `$paramod\pa_LOD\N=s32'00000000000000000000000000100000'.
+Removing unused module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010001'.
+Removing unused module `$paramod$827a98ec5c032bf0474da4b2daf062aab6634c4f\posit_encode'.
+Removing unused module `$paramod$72dd84b9fcb54f01d782d800ee3251012ec05e2e\posit_dec'.
+Removing unused module `$paramod$758c58b50937daf0bd2cd7a1e2d6f0211f7b08be\posit_encode'.
+Removing unused module `$paramod\pa_LOD_N\N=s32'00000000000000000000000000010000'.
+Removing unused module `$paramod\pa_LOD\N=s32'00000000000000000000000001000000'.
+Removing unused module `\pa_LOD'.
+Removing unused module `\pa_LOD_N'.
+Removing unused module `\pa_DSR_right_N_S'.
+Removing unused module `\pa_DSR_left_N_S'.
+Removing unused module `\pa_reg_exp_op'.
+Removing unused module `\pa_conv_2c'.
+Removing unused module `\pa_abs_regime'.
+Removing unused module `\pa_add_1'.
+Removing unused module `\pa_add_sub_N'.
+Removing unused module `\pa_add_N_in'.
+Removing unused module `\pa_sub_N_in'.
+Removing unused module `\pa_add_N'.
+Removing unused module `\pa_sub_N'.
+Removing unused module `\pa_data_extract_v1'.
+Removing unused module `\pa_posit_add'.
+Removing unused module `\posit_add_own'.
+Removing unused module `\posit_mul_own'.
+Removing unused module `\posit_dec'.
+Removing unused module `\fix_mul32'.
+Removing unused module `\fix_add64'.
+Removing unused module `\fix_add32'.
+Removing unused module `\int8_mac32_core'.
+Removing unused module `\int8_mul_core'.
+Removing unused module `\mxfp8_dot32'.
+Removing unused module `\mxint8_dot32'.
+Removing unused module `\kulisch_mac_fp'.
+Removing unused module `\quire_to_posit'.
+Removing unused module `\quire_mac_posit'.
+Removing unused module `\posit_dec_pg'.
+Removing unused module `\posit_encode'.
+Removing unused module `\add_tree'.
+Removed 38 unused modules.
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000000100.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000010).
+Mapping positional arguments of cell $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000.l1 ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001011.genblk1.genblk1.pa_LOD ($paramod\pa_LOD\N=s32'00000000000000000000000000010000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000001000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000000100).
+Mapping positional arguments of cell $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011.l1 ($paramod\pa_LOD\N=s32'00000000000000000000000000001011).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.h ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+Mapping positional arguments of cell $paramod\pa_LOD\N=s32'00000000000000000000000000010000.genblk1.genblk1.l ($paramod\pa_LOD\N=s32'00000000000000000000000000001000).
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000001011
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own
+Used module:         $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode
+Used module:         $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011
+Used module:             $paramod\pa_LOD\N=s32'00000000000000000000000000001011
+Used module:                 $paramod\pa_LOD\N=s32'00000000000000000000000000010000
+Used module:                     $paramod\pa_LOD\N=s32'00000000000000000000000000001000
+Used module:                         $paramod\pa_LOD\N=s32'00000000000000000000000000000100
+Used module:                             $paramod\pa_LOD\N=s32'00000000000000000000000000000010
+Used module:         $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec
+Used module:             $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000
+Used module:     $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own
+Used module:         $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Optimizing module $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000001011.
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Optimizing module $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec.
+Optimizing module own_posit8_0_mac.
+Optimizing module $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011.
+Optimizing module $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode.
+<suppressed ~4 debug messages>
+Optimizing module $paramod\pa_LOD\N=s32'00000000000000000000000000010000.
+Optimizing module $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own.
+Optimizing module $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own.
+<suppressed ~1 debug messages>
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod\pa_LOD_N\N=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000001011.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod$389287d1874e427f1931a22340c2051b93896abe\posit_encode.
+Deleting now unused module $paramod$77b75c377ab73df32ab3169dd6c9a93cec34799c\posit_dec.
+Deleting now unused module $paramod\pa_LOD_N\N=s32'00000000000000000000000000001011.
+Deleting now unused module $paramod$3f5514d16a7e19dc3db5d2cb94cdd91bdd1ce70c\posit_encode.
+Deleting now unused module $paramod\pa_LOD\N=s32'00000000000000000000000000010000.
+Deleting now unused module $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_mul_own.
+Deleting now unused module $paramod$3e840496fcbe0aefe4b8b073a75e4e353270de7d\posit_add_own.
+<suppressed ~19 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+<suppressed ~29 debug messages>
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 5 unused cells and 166 unused wires.
+<suppressed ~10 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module own_posit8_0_mac...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \ua.a -> { 1'0 \ua.a [6:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \ua.da.xin [6:0] -> { 1'0 \ua.da.xin [5:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \x [7:0] -> { 1'0 \x [6:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \ua.db.xin [6:0] -> { 1'0 \ua.db.xin [5:0] }
+      Replacing known input bits on port A of cell $flatten\ua.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$915: \ua.enc.k -> { 1'0 \ua.enc.k [4:0] }
+      Replacing known input bits on port A of cell $flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \x [23:16] -> { 1'0 \x [22:16] }
+      Replacing known input bits on port A of cell $flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \um.da.xin [6:0] -> { 1'0 \um.da.xin [5:0] }
+      Replacing known input bits on port A of cell $flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940: \x [15:8] -> { 1'0 \x [14:8] }
+      Replacing known input bits on port A of cell $flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:25$942: \um.db.xin [6:0] -> { 1'0 \um.db.xin [5:0] }
+      Replacing known input bits on port A of cell $flatten\um.\enc.$ternary$/home/user/mdposit/hw/rtl/common.v:45$953: \um.enc.k -> { 1'0 \um.enc.k [4:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~4 debug messages>
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+8.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 0 changes.
+
+8.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.7.16. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.9.9. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 6) from port B of cell own_posit8_0_mac.$flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900 ($add).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\um.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$948 ($gt).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 26 bits (of 32) from mux cell own_posit8_0_mac.$flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit8_0_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port Y of cell own_posit8_0_mac.$flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 8) from mux cell own_posit8_0_mac.$flatten\um.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 1 bits (of 8) from port Y of cell own_posit8_0_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mac.$flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 26 bits (of 32) from mux cell own_posit8_0_mac.$flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port Y of cell own_posit8_0_mac.$flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 8) from mux cell own_posit8_0_mac.$flatten\um.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 1 bits (of 8) from port Y of cell own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mac.$flatten\um.\enc.$not$/home/user/mdposit/hw/rtl/common.v:66$966 ($not).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\um.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$949 ($lt).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$911 ($lt).
+Removed top 1 bits (of 8) from mux cell own_posit8_0_mac.$flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 1 bits (of 8) from port Y of cell own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mac.$flatten\ua.\enc.$not$/home/user/mdposit/hw/rtl/common.v:66$928 ($not).
+Removed top 1 bits (of 3) from mux cell own_posit8_0_mac.$flatten\ua.\lod.\l1.\genblk1.genblk1.pa_LOD.\genblk1.genblk1.l.$ternary$/home/user/mdposit/hw/build/pacogen/pa_posit_add.v:386$972 ($mux).
+Removed top 1 bits (of 6) from mux cell own_posit8_0_mac.$flatten\ua.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:81$875 ($mux).
+Removed top 1 bits (of 6) from mux cell own_posit8_0_mac.$flatten\ua.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:81$876 ($mux).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880 ($gt).
+Removed top 27 bits (of 32) from mux cell own_posit8_0_mac.$flatten\ua.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:85$882 ($mux).
+Removed top 1 bits (of 11) from port A of cell own_posit8_0_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885 ($sub).
+Removed top 1 bits (of 11) from port B of cell own_posit8_0_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885 ($sub).
+Removed top 1 bits (of 11) from port A of cell own_posit8_0_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886 ($add).
+Removed top 1 bits (of 11) from port B of cell own_posit8_0_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886 ($add).
+Removed top 1 bits (of 11) from port Y of cell own_posit8_0_mac.$flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+Removed top 25 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+Removed top 25 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 27 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 1 bits (of 7) from port A of cell own_posit8_0_mac.$flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+Removed top 28 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$910 ($gt).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 26 bits (of 32) from mux cell own_posit8_0_mac.$flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port Y of cell own_posit8_0_mac.$flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 8) from mux cell own_posit8_0_mac.$flatten\ua.\da.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:22$940 ($mux).
+Removed top 1 bits (of 8) from port Y of cell own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 8) from port A of cell own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+Removed top 26 bits (of 32) from mux cell own_posit8_0_mac.$flatten\ua.\db.$ternary$/home/user/mdposit/hw/rtl/posit_core.v:28$945 ($mux).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Converting cell own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg) from signed to unsigned.
+Removed top 26 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+Removed top 28 bits (of 32) from port A of cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 30 bits (of 32) from port B of cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Converting cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 4) from port A of cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 2) from port B of cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 5) from port Y of cell own_posit8_0_mac.$flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+Removed top 1 bits (of 7) from port Y of cell own_posit8_0_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+Removed top 26 bits (of 32) from wire own_posit8_0_mac.$flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891_Y.
+Removed top 1 bits (of 8) from wire own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 26 bits (of 32) from wire own_posit8_0_mac.$flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+Removed top 1 bits (of 8) from wire own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 26 bits (of 32) from wire own_posit8_0_mac.$flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+Removed top 1 bits (of 8) from wire own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939_Y.
+Removed top 26 bits (of 32) from wire own_posit8_0_mac.$flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944_Y.
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module own_posit8_0_mac:
+  creating $macc model for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886 ($add).
+  creating $macc model for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 ($add).
+  creating $macc model for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:84$879 ($sub).
+  creating $macc model for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885 ($sub).
+  creating $macc model for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892 ($sub).
+  creating $macc model for $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$925 ($add).
+  creating $macc model for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$929 ($add).
+  creating $macc model for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$899 ($add).
+  creating $macc model for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900 ($add).
+  creating $macc model for $flatten\um.$mul$/home/user/mdposit/hw/rtl/posit_core.v:54$898 ($mul).
+  creating $macc model for $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946 ($add).
+  creating $macc model for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939 ($neg).
+  creating $macc model for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944 ($neg).
+  creating $macc model for $flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943 ($sub).
+  creating $macc model for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$963 ($add).
+  creating $macc model for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$967 ($add).
+  merging $macc model for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$899 into $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900.
+  merging $macc model for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:96$891 into $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892.
+  creating $alu model for $macc $flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$963.
+  creating $alu model for $macc $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$929.
+  creating $alu model for $macc $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$925.
+  creating $alu model for $macc $flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943.
+  creating $alu model for $macc $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944.
+  creating $alu model for $macc $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939.
+  creating $alu model for $macc $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946.
+  creating $alu model for $macc $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885.
+  creating $alu model for $macc $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:84$879.
+  creating $alu model for $macc $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$967.
+  creating $alu model for $macc $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886.
+  creating $macc cell for $flatten\um.$mul$/home/user/mdposit/hw/rtl/posit_core.v:54$898: $auto$alumacc.cc:365:replace_macc$989
+  creating $macc cell for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:96$892: $auto$alumacc.cc:365:replace_macc$990
+  creating $macc cell for $flatten\um.$add$/home/user/mdposit/hw/rtl/posit_core.v:56$900: $auto$alumacc.cc:365:replace_macc$991
+  creating $alu model for $flatten\ua.$ge$/home/user/mdposit/hw/rtl/posit_core.v:79$870 ($ge): new $alu
+  creating $alu model for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:79$868 ($gt): new $alu
+  creating $alu model for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880 ($gt): new $alu
+  creating $alu model for $flatten\ua.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$910 ($gt): new $alu
+  creating $alu model for $flatten\ua.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$911 ($lt): new $alu
+  creating $alu model for $flatten\um.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$948 ($gt): new $alu
+  creating $alu model for $flatten\um.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$949 ($lt): new $alu
+  creating $alu model for $flatten\ua.$eq$/home/user/mdposit/hw/rtl/posit_core.v:79$869 ($eq): merged with $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:79$868.
+  creating $alu cell for $flatten\um.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$949: $auto$alumacc.cc:485:replace_alu$999
+  creating $alu cell for $flatten\um.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$948: $auto$alumacc.cc:485:replace_alu$1012
+  creating $alu cell for $flatten\ua.\enc.$lt$/home/user/mdposit/hw/rtl/common.v:40$911: $auto$alumacc.cc:485:replace_alu$1019
+  creating $alu cell for $flatten\ua.\enc.$gt$/home/user/mdposit/hw/rtl/common.v:39$910: $auto$alumacc.cc:485:replace_alu$1032
+  creating $alu cell for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880: $auto$alumacc.cc:485:replace_alu$1039
+  creating $alu cell for $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:79$868, $flatten\ua.$eq$/home/user/mdposit/hw/rtl/posit_core.v:79$869: $auto$alumacc.cc:485:replace_alu$1044
+  creating $alu cell for $flatten\ua.$ge$/home/user/mdposit/hw/rtl/posit_core.v:79$870: $auto$alumacc.cc:485:replace_alu$1053
+  creating $alu cell for $flatten\ua.$add$/home/user/mdposit/hw/rtl/posit_core.v:91$886: $auto$alumacc.cc:485:replace_alu$1066
+  creating $alu cell for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$967: $auto$alumacc.cc:485:replace_alu$1069
+  creating $alu cell for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:84$879: $auto$alumacc.cc:485:replace_alu$1072
+  creating $alu cell for $flatten\ua.$sub$/home/user/mdposit/hw/rtl/posit_core.v:91$885: $auto$alumacc.cc:485:replace_alu$1075
+  creating $alu cell for $flatten\ua.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1078
+  creating $alu cell for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1081
+  creating $alu cell for $flatten\ua.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1084
+  creating $alu cell for $flatten\ua.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1087
+  creating $alu cell for $flatten\ua.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1090
+  creating $alu cell for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1093
+  creating $alu cell for $flatten\ua.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1096
+  creating $alu cell for $flatten\ua.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1099
+  creating $alu cell for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$925: $auto$alumacc.cc:485:replace_alu$1102
+  creating $alu cell for $flatten\ua.\enc.$add$/home/user/mdposit/hw/rtl/common.v:66$929: $auto$alumacc.cc:485:replace_alu$1105
+  creating $alu cell for $flatten\um.\enc.$add$/home/user/mdposit/hw/rtl/common.v:61$963: $auto$alumacc.cc:485:replace_alu$1108
+  creating $alu cell for $flatten\um.\da.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1111
+  creating $alu cell for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1114
+  creating $alu cell for $flatten\um.\da.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1117
+  creating $alu cell for $flatten\um.\da.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1120
+  creating $alu cell for $flatten\um.\db.$add$/home/user/mdposit/hw/rtl/posit_core.v:29$946: $auto$alumacc.cc:485:replace_alu$1123
+  creating $alu cell for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:22$939: $auto$alumacc.cc:485:replace_alu$1126
+  creating $alu cell for $flatten\um.\db.$neg$/home/user/mdposit/hw/rtl/posit_core.v:28$944: $auto$alumacc.cc:485:replace_alu$1129
+  creating $alu cell for $flatten\um.\db.$sub$/home/user/mdposit/hw/rtl/posit_core.v:28$943: $auto$alumacc.cc:485:replace_alu$1132
+  created 30 $alu and 3 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+Found 6 cells in module own_posit8_0_mac that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957 ($shr):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y \um.enc.k [5] }.
+    Found 4 candidates: $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$955 $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$955 ($shr):
+      Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y \um.enc.k [5] }.
+      Forbidden control signals for this pair of cells: { \ua.a_ge \ua.a [7] \ua.za $flatten\ua.$gt$/home/user/mdposit/hw/rtl/posit_core.v:85$880_Y \ua.sub $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.sign \ua.enc.over \ua.enc.under \ua.enc.k [5] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.da.body [6] \ua.da.lod.l1.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.da.lod.l1.genblk1.genblk1.h.genblk1.genblk1.out_vh }
+      Activation pattern for cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957: { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y \um.enc.k [5] } = 5'00001
+      Activation pattern for cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$955: { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y \um.enc.k [5] } = 5'00000
+      Size of SAT problem: 0 cells, 349 variables, 902 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957: $auto$share.cc:977:make_cell_activation_logic$1135
+      New cell: $auto$share.cc:667:make_supercell$1142 ($shr)
+  Analyzing resource sharing options for $auto$share.cc:667:make_supercell$1142 ($shr):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y }.
+    Found 3 candidates: $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 ($shr):
+      Found 1 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1142: { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919: { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 7'0010100
+      Size of SAT problem: 0 cells, 3499 variables, 9190 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb \ua.za $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 11'00001000100
+    Analyzing resource sharing with $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 ($shr):
+      Found 1 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1142: { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917: { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 7'0010000
+      Size of SAT problem: 0 cells, 3500 variables, 9193 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb \ua.za $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 11'00001000000
+    Analyzing resource sharing with $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883 ($shr):
+      Found 10 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+      Forbidden control signals for this pair of cells: { $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.enc.over \ua.enc.under \ua.enc.k [5] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh }
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1142: { $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y } = 4'0000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 5'00000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 } = 4'0000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Size of SAT problem: 0 cells, 1507 variables, 3877 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb \ua.za $auto$rtlil.cc:2433:Xor$1018 $auto$rtlil.cc:2401:Not$1011 $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$904_Y $flatten\um.$or$/home/user/mdposit/hw/rtl/posit_core.v:60$903_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 9'000000010
+  Analyzing resource sharing options for $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 ($shr):
+    Found 1 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+    Found 2 candidates: $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 ($shr):
+      Found 1 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919: { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 7'0010100
+      Activation pattern for cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917: { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.enc.k [5] $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 7'0010000
+      Size of SAT problem: 0 cells, 3505 variables, 9214 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919: $auto$share.cc:977:make_cell_activation_logic$1145
+      New cell: $auto$share.cc:667:make_supercell$1152 ($shr)
+  Analyzing resource sharing options for $auto$share.cc:667:make_supercell$1152 ($shr):
+    Found 1 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+    Found 1 candidates: $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883
+    Analyzing resource sharing with $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883 ($shr):
+      Found 10 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+      Forbidden control signals for this pair of cells: { $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y \ua.enc.over \ua.enc.under \ua.enc.k [5] \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.h.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh }
+      Activation pattern for cell $auto$share.cc:667:make_supercell$1152: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 5'00000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 5'00000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 } = 4'0000
+      Activation pattern for cell $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y } = 3'000
+      Size of SAT problem: 0 cells, 1506 variables, 3873 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \ua.zb \ua.za $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 } = 5'00000
+  Analyzing resource sharing options for $flatten\ua.$shr$/home/user/mdposit/hw/rtl/posit_core.v:86$883 ($shr):
+    Found 10 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.l.genblk1.genblk1.out_vh \ua.lod.l1.genblk1.genblk1.pa_LOD.genblk1.genblk1.h.genblk1.genblk1.out_vh $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\ua.$shl$/home/user/mdposit/hw/rtl/posit_core.v:95$890 ($shl):
+    Found 1 activation_patterns using ctrl signal { \ua.zb \ua.za $flatten\ua.$reduce_or$/home/user/mdposit/hw/rtl/posit_core.v:92$888_Y $flatten\ua.$or$/home/user/mdposit/hw/rtl/posit_core.v:99$893_Y $auto$rtlil.cc:2433:Xor$1038 $auto$rtlil.cc:2401:Not$1031 }.
+    No candidates found.
+Removing 4 cells in module own_posit8_0_mac:
+  Removing cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$917 ($shr).
+  Removing cell $flatten\ua.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$919 ($shr).
+  Removing cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$955 ($shr).
+  Removing cell $flatten\um.\enc.$shr$/home/user/mdposit/hw/rtl/common.v:55$957 ($shr).
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+<suppressed ~5 debug messages>
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 0 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 3 unused cells and 17 unused wires.
+<suppressed ~6 debug messages>
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 0 changes.
+
+8.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.15.16. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+<suppressed ~27 debug messages>
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 2 unused cells and 10 unused wires.
+<suppressed ~3 debug messages>
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+    Consolidated identical input bits for $mux cell $auto$share.cc:660:make_supercell$1139:
+      Old ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1155 [1:0] $auto$opt_expr.cc:205:group_cell_inputs$1155 [12:2] 8'11111111 }, B={ \um.enc.pat [20:19] \um.enc.frac 8'00000000 }, Y=$auto$share.cc:657:make_supercell$1137
+      New ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1155 [1:0] $auto$opt_expr.cc:205:group_cell_inputs$1155 [12:2] 1'1 }, B={ \um.enc.pat [20:19] \um.enc.frac 1'0 }, Y={ $auto$share.cc:657:make_supercell$1137 [20:8] $auto$share.cc:657:make_supercell$1137 [0] }
+      New connections: $auto$share.cc:657:make_supercell$1137 [7:1] = { $auto$share.cc:657:make_supercell$1137 [0] $auto$share.cc:657:make_supercell$1137 [0] $auto$share.cc:657:make_supercell$1137 [0] $auto$share.cc:657:make_supercell$1137 [0] $auto$share.cc:657:make_supercell$1137 [0] $auto$share.cc:657:make_supercell$1137 [0] $auto$share.cc:657:make_supercell$1137 [0] }
+    Consolidated identical input bits for $mux cell $auto$share.cc:660:make_supercell$1149:
+      Old ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1167 [1:0] $auto$opt_expr.cc:205:group_cell_inputs$1167 [11:2] 8'11111111 }, B={ \ua.enc.pat [19:18] \ua.enc.frac 8'00000000 }, Y=$auto$share.cc:657:make_supercell$1147
+      New ports: A={ $auto$opt_expr.cc:205:group_cell_inputs$1167 [1:0] $auto$opt_expr.cc:205:group_cell_inputs$1167 [11:2] 1'1 }, B={ \ua.enc.pat [19:18] \ua.enc.frac 1'0 }, Y={ $auto$share.cc:657:make_supercell$1147 [19:8] $auto$share.cc:657:make_supercell$1147 [0] }
+      New connections: $auto$share.cc:657:make_supercell$1147 [7:1] = { $auto$share.cc:657:make_supercell$1147 [0] $auto$share.cc:657:make_supercell$1147 [0] $auto$share.cc:657:make_supercell$1147 [0] $auto$share.cc:657:make_supercell$1147 [0] $auto$share.cc:657:make_supercell$1147 [0] $auto$share.cc:657:make_supercell$1147 [0] $auto$share.cc:657:make_supercell$1147 [0] }
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 2 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \own_posit8_0_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+8.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \own_posit8_0_mac.
+Performed a total of 0 changes.
+
+8.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+Removed a total of 0 cells.
+
+8.20.14. Executing OPT_SHARE pass.
+
+8.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+
+8.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+
+8.20.18. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper maccmap for cells of type $macc.
+  add { 1'1 \um.da.rest [6:2] } * { 1'1 \um.db.rest [6:2] } (6x6 bits, unsigned)
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$dc5dcc8083262ac7ee0e411482976b610b26674c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:03ed7008f1222025f0efe803f566a92ce96e02cb$paramod$5fa95b5b6f94a2a4315c984725ebe5514d13311a\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+  add \ua.eL (6 bits, signed)
+  sub { 1'0 \ua.lz } (5 bits, signed)
+  add 6'000001 (6 bits, unsigned)
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$bfceb922395790c0ce92e9f9b5b428d4fc72cc30\_90_alu for cells of type $alu.
+Using template $paramod$constmap:25617e70c4cb641dfa85de72f9eb156c1aab3e7d$paramod$15e5ff7298650142476991683c26a0dbdde833b9\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$38e8498ccdc425801fe5312e427e3cf0d9089c58\_90_alu for cells of type $alu.
+Using template $paramod$1a9b2adc0e90ccf2d22dba8d72430d10741e65ed\_90_alu for cells of type $alu.
+Using template $paramod$363c27b4598082f5740ca890e0519b76c1937d95\_90_alu for cells of type $alu.
+Using template $paramod$030af2d453228ec4a0bf9aab9aacebf7dbcaada7\_90_alu for cells of type $alu.
+Using template $paramod$constmap:734cf4d6c1079232b6078cb561cda753dcebb481$paramod$579003b603658b29f48448aa9d64b50a87d5c71e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod$constmap:ac18d4edda96f096e5d2c5ead9b97f64afa479af$paramod$831fd00d74899286e0db638b355900abe2f3a158\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$12f939b61a2dcd484d76a40e620bc076ddd034fe\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$5de5fbe7c1e0726c07e3a4cebe563a6a1315b736\_90_alu for cells of type $alu.
+Using template $paramod$constmap:233c9b6109a4dd86dcc338365e8b38c666d9b549$paramod$6f574306cdeb8c74277f73b4822c49b62c98c81e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+  add \um.ea (6 bits, signed)
+  add { 1'0 \um.P [11] } (2 bits, signed)
+  add \um.eb (6 bits, signed)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod$ee3d784672cdb1cb32d9a801a3af776716f16b74\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3702 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+<suppressed ~1292 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+<suppressed ~381 debug messages>
+Removed a total of 127 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 126 unused cells and 1327 unused wires.
+<suppressed ~127 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing ABC pass (technology mapping using ABC).
+
+8.23.1. Extracting gate netlist of module `\own_posit8_0_mac' to `<abc-temp-dir>/input.blif'..
+Extracted 1720 gates and 1746 wires to a netlist network with 24 inputs and 8 outputs.
+
+8.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:               NOR cells:       79
+ABC RESULTS:               NOT cells:       73
+ABC RESULTS:              XNOR cells:       85
+ABC RESULTS:             ORNOT cells:       86
+ABC RESULTS:               XOR cells:      184
+ABC RESULTS:            ANDNOT cells:      289
+ABC RESULTS:                OR cells:      205
+ABC RESULTS:               MUX cells:      375
+ABC RESULTS:              NAND cells:       27
+ABC RESULTS:        internal signals:     1714
+ABC RESULTS:           input signals:       24
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+8.24. Executing OPT pass (performing simple optimizations).
+
+8.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module own_posit8_0_mac.
+<suppressed ~55 debug messages>
+
+8.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\own_posit8_0_mac'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+8.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 0 unused cells and 658 unused wires.
+<suppressed ~237 debug messages>
+
+8.24.5. Finished fast OPT passes.
+
+8.25. Executing HIERARCHY pass (managing design hierarchy).
+
+8.25.1. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+
+8.25.2. Analyzing design hierarchy..
+Top module:  \own_posit8_0_mac
+Removed 0 unused modules.
+
+8.26. Printing statistics.
+
+=== own_posit8_0_mac ===
+
+   Number of wires:               1533
+   Number of wire bits:           2002
+   Number of public wires:         129
+   Number of public wire bits:     598
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1412
+     $_ANDNOT_                     285
+     $_AND_                         16
+     $_MUX_                        375
+     $_NAND_                        27
+     $_NOR_                         79
+     $_NOT_                         73
+     $_ORNOT_                       85
+     $_OR_                         205
+     $_XNOR_                        84
+     $_XOR_                        183
+
+8.27. Executing CHECK pass (checking for obvious problems).
+Checking module own_posit8_0_mac...
+Found and reported 0 problems.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\own_posit8_0_mac' to `<abc-temp-dir>/input.blif'..
+Extracted 1412 gates and 1436 wires to a netlist network with 24 inputs and 8 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:               XOR cells:       75
+ABC RESULTS:             ORNOT cells:       46
+ABC RESULTS:               NOT cells:       35
+ABC RESULTS:               NOR cells:       30
+ABC RESULTS:              XNOR cells:      100
+ABC RESULTS:                OR cells:       92
+ABC RESULTS:               AND cells:      218
+ABC RESULTS:            ANDNOT cells:       56
+ABC RESULTS:               MUX cells:      175
+ABC RESULTS:              NAND cells:      246
+ABC RESULTS:        internal signals:     1404
+ABC RESULTS:           input signals:       24
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \own_posit8_0_mac..
+Removed 0 unused cells and 1436 unused wires.
+<suppressed ~1 debug messages>
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\own_posit8_0_mac'.
+

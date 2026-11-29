@@ -1,0 +1,35 @@
+| pos | force format | acc | rel. RMSE | max |ΔF| (ε/σ) |
+|---|---|---|---|---|
+| f64 | f64 | native | 3.63e-15 | 6.3e-13 |
+| f64 | f64 | fix64 | 3.64e-11 | 2.0e-09 |
+| f64 | f32 | native | 6.77e-07 | 8.7e-05 |
+| f64 | f32 | quire | 6.63e-07 | 8.7e-05 |
+| f64 | f32 | fix64 | 6.63e-07 | 8.7e-05 |
+| f64 | bf16 | native | 4.36e-02 | 4.2e+00 |
+| f64 | bf16 | quire | 4.28e-02 | 4.2e+00 |
+| f64 | bf16 | fix64 | 4.28e-02 | 4.2e+00 |
+| f64 | fp16 | native | 5.70e-03 | 6.4e-01 |
+| f64 | fp16 | quire | 5.62e-03 | 7.0e-01 |
+| f64 | fp16 | fix64 | 5.62e-03 | 7.0e-01 |
+| f64 | p32e2 | native | 4.62e-08 | 4.8e-06 |
+| f64 | p32e2 | quire | 4.33e-08 | 5.0e-06 |
+| f64 | p32e2 | fix64 | 4.33e-08 | 5.0e-06 |
+| f64 | p16e2 | native | 2.93e-03 | 2.8e-01 |
+| f64 | p16e2 | quire | 2.78e-03 | 2.7e-01 |
+| f64 | p16e2 | fix64 | 2.78e-03 | 2.7e-01 |
+| f64 | p16e1 | native | 1.87e-03 | 3.4e-01 |
+| f64 | p16e1 | quire | 1.56e-03 | 2.2e-01 |
+| f64 | p16e1 | fix64 | 1.56e-03 | 2.2e-01 |
+| f64 | p8e2 | native | 7.96e-01 | 8.3e+01 |
+| f64 | p8e2 | quire | 7.89e-01 | 6.3e+01 |
+| f64 | p8e2 | fix64 | 7.89e-01 | 6.3e+01 |
+| f64 | p8e1 | native | 3.73e-01 | 7.0e+01 |
+| f64 | p8e1 | quire | 3.61e-01 | 4.9e+01 |
+| f64 | p8e1 | fix64 | 3.61e-01 | 4.9e+01 |
+| f64 | p8e0 | native | 6.99e-01 | 9.3e+01 |
+| f64 | p8e0 | quire | 6.81e-01 | 9.3e+01 |
+| f64 | p8e0 | fix64 | 6.81e-01 | 9.3e+01 |
+| f64 | fp16_storeonly | native | 3.20e-03 | 3.3e-01 |
+| f64 | bf16_storeonly | native | 2.51e-02 | 2.4e+00 |
+| f64 | p16e2_storeonly | native | 1.59e-03 | 1.6e-01 |
+| f64 | p8e2_storeonly | native | 4.26e-01 | 5.2e+01 |

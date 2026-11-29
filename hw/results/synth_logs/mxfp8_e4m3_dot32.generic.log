@@ -1,0 +1,1604 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+
+
+-- Running command `read_verilog  /home/user/mdposit/hw/rtl/common.v /home/user/mdposit/hw/rtl/quire.v /home/user/mdposit/hw/rtl/mx_int.v /home/user/mdposit/hw/rtl/posit_core.v /home/user/mdposit/hw/build/pacogen/pa_posit_add.v /home/user/mdposit/hw/build/wrap/mxfp8_e4m3_dot32.v; hierarchy -check -top mxfp8_e4m3_dot32_w; synth -flatten -top mxfp8_e4m3_dot32_w; abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX; opt_clean; tee -q -o /home/user/mdposit/hw/build/sim/mxfp8_e4m3_dot32.gstat.txt stat; tee -q -o /home/user/mdposit/hw/build/sim/mxfp8_e4m3_dot32.ltp.txt ltp -noff; write_verilog -noattr /home/user/mdposit/hw/build/net/mxfp8_e4m3_dot32.gates.v' --
+
+1. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/common.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/common.v' to AST representation.
+Generating RTLIL representation for module `\add_tree'.
+Generating RTLIL representation for module `\posit_encode'.
+Generating RTLIL representation for module `\posit_dec_pg'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/quire.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/quire.v' to AST representation.
+Generating RTLIL representation for module `\quire_mac_posit'.
+Generating RTLIL representation for module `\quire_to_posit'.
+Generating RTLIL representation for module `\kulisch_mac_fp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/mx_int.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/mx_int.v' to AST representation.
+Generating RTLIL representation for module `\mxint8_dot32'.
+Generating RTLIL representation for module `\mxfp8_dot32'.
+Generating RTLIL representation for module `\int8_mul_core'.
+Generating RTLIL representation for module `\int8_mac32_core'.
+Generating RTLIL representation for module `\fix_add32'.
+Generating RTLIL representation for module `\fix_add64'.
+Generating RTLIL representation for module `\fix_mul32'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/user/mdposit/hw/rtl/posit_core.v
+Parsing Verilog input from `/home/user/mdposit/hw/rtl/posit_core.v' to AST representation.
+Generating RTLIL representation for module `\posit_dec'.
+Generating RTLIL representation for module `\posit_mul_own'.
+Generating RTLIL representation for module `\posit_add_own'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/pacogen/pa_posit_add.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/pacogen/pa_posit_add.v' to AST representation.
+Generating RTLIL representation for module `\pa_posit_add'.
+Generating RTLIL representation for module `\pa_data_extract_v1'.
+Generating RTLIL representation for module `\pa_sub_N'.
+Generating RTLIL representation for module `\pa_add_N'.
+Generating RTLIL representation for module `\pa_sub_N_in'.
+Generating RTLIL representation for module `\pa_add_N_in'.
+Generating RTLIL representation for module `\pa_add_sub_N'.
+Generating RTLIL representation for module `\pa_add_1'.
+Generating RTLIL representation for module `\pa_abs_regime'.
+Generating RTLIL representation for module `\pa_conv_2c'.
+Generating RTLIL representation for module `\pa_reg_exp_op'.
+Generating RTLIL representation for module `\pa_DSR_left_N_S'.
+Generating RTLIL representation for module `\pa_DSR_right_N_S'.
+Generating RTLIL representation for module `\pa_LOD_N'.
+Generating RTLIL representation for module `\pa_LOD'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/user/mdposit/hw/build/wrap/mxfp8_e4m3_dot32.v
+Parsing Verilog input from `/home/user/mdposit/hw/build/wrap/mxfp8_e4m3_dot32.v' to AST representation.
+Generating RTLIL representation for module `\mxfp8_e4m3_dot32_w'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         \add_tree
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+Generating RTLIL representation for module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+Parameter \N = 16
+Parameter \W = 16
+Parameter \LOGN = 4
+Found cached RTLIL representation for module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+Parameter \N = 32
+Parameter \W = 37
+Parameter \LOGN = 5
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 32
+Parameter \W = 37
+Parameter \LOGN = 5
+Generating RTLIL representation for module `$paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree'.
+
+7.4. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             \add_tree
+Used module:                 $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Parameter \N = 8
+Parameter \W = 16
+Parameter \LOGN = 3
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 8
+Parameter \W = 16
+Parameter \LOGN = 3
+Generating RTLIL representation for module `$paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree'.
+Parameter \N = 8
+Parameter \W = 16
+Parameter \LOGN = 3
+Found cached RTLIL representation for module `$paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree'.
+Parameter \N = 16
+Parameter \W = 37
+Parameter \LOGN = 4
+
+7.6. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 16
+Parameter \W = 37
+Parameter \LOGN = 4
+Generating RTLIL representation for module `$paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree'.
+Parameter \N = 16
+Parameter \W = 37
+Parameter \LOGN = 4
+Found cached RTLIL representation for module `$paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree'.
+
+7.7. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 \add_tree
+Used module:                     $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                         $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Parameter \N = 4
+Parameter \W = 16
+Parameter \LOGN = 2
+
+7.8. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 4
+Parameter \W = 16
+Parameter \LOGN = 2
+Generating RTLIL representation for module `$paramod$af1086207060389285a7010743698717d0743611\add_tree'.
+Parameter \N = 4
+Parameter \W = 16
+Parameter \LOGN = 2
+Found cached RTLIL representation for module `$paramod$af1086207060389285a7010743698717d0743611\add_tree'.
+Parameter \N = 8
+Parameter \W = 37
+Parameter \LOGN = 3
+
+7.9. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 8
+Parameter \W = 37
+Parameter \LOGN = 3
+Generating RTLIL representation for module `$paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree'.
+Parameter \N = 8
+Parameter \W = 37
+Parameter \LOGN = 3
+Found cached RTLIL representation for module `$paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree'.
+
+7.10. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     \add_tree
+Used module:                         $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                             $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                                 $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Parameter \N = 2
+Parameter \W = 16
+Parameter \LOGN = 1
+
+7.11. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 2
+Parameter \W = 16
+Parameter \LOGN = 1
+Generating RTLIL representation for module `$paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree'.
+Parameter \N = 2
+Parameter \W = 16
+Parameter \LOGN = 1
+Found cached RTLIL representation for module `$paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree'.
+Parameter \N = 4
+Parameter \W = 37
+Parameter \LOGN = 2
+
+7.12. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 4
+Parameter \W = 37
+Parameter \LOGN = 2
+Generating RTLIL representation for module `$paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree'.
+Parameter \N = 4
+Parameter \W = 37
+Parameter \LOGN = 2
+Found cached RTLIL representation for module `$paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree'.
+
+7.13. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree
+Used module:                         \add_tree
+Used module:                             $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                                 $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                                     $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                                         $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Parameter \N = 1
+Parameter \W = 16
+Parameter \LOGN = 0
+
+7.14. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 1
+Parameter \W = 16
+Parameter \LOGN = 0
+Generating RTLIL representation for module `$paramod$1bb1449f8078603333232897292367929680bb88\add_tree'.
+Parameter \N = 1
+Parameter \W = 16
+Parameter \LOGN = 0
+Found cached RTLIL representation for module `$paramod$1bb1449f8078603333232897292367929680bb88\add_tree'.
+Parameter \N = 2
+Parameter \W = 37
+Parameter \LOGN = 1
+
+7.15. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 2
+Parameter \W = 37
+Parameter \LOGN = 1
+Generating RTLIL representation for module `$paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree'.
+Parameter \N = 2
+Parameter \W = 37
+Parameter \LOGN = 1
+Found cached RTLIL representation for module `$paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree'.
+
+7.16. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree
+Used module:                         $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree
+Used module:                             \add_tree
+Used module:                                 $paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree
+Used module:                                     $paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree
+Used module:                                         $paramod$af1086207060389285a7010743698717d0743611\add_tree
+Used module:                                             $paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree
+Used module:                                                 $paramod$1bb1449f8078603333232897292367929680bb88\add_tree
+Parameter \N = 1
+Parameter \W = 37
+Parameter \LOGN = 0
+
+7.17. Executing AST frontend in derive mode using pre-parsed AST for module `\add_tree'.
+Parameter \N = 1
+Parameter \W = 37
+Parameter \LOGN = 0
+Generating RTLIL representation for module `$paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree'.
+Parameter \N = 1
+Parameter \W = 37
+Parameter \LOGN = 0
+Found cached RTLIL representation for module `$paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree'.
+
+7.18. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree
+Used module:                         $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree
+Used module:                             $paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree
+
+7.19. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree
+Used module:                         $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree
+Used module:                             $paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree
+Removing unused module `$paramod$1bb1449f8078603333232897292367929680bb88\add_tree'.
+Removing unused module `$paramod$7cbc76996c1a125a2ffa4828106c24254f1aa6d1\add_tree'.
+Removing unused module `$paramod$af1086207060389285a7010743698717d0743611\add_tree'.
+Removing unused module `$paramod$c197cb617cec9c527514d6d5fb26332f923e016f\add_tree'.
+Removing unused module `$paramod$95a20d4cb2dbd01d550b150fe9cf957d8de1ad04\add_tree'.
+Removing unused module `\pa_LOD'.
+Removing unused module `\pa_LOD_N'.
+Removing unused module `\pa_DSR_right_N_S'.
+Removing unused module `\pa_DSR_left_N_S'.
+Removing unused module `\pa_reg_exp_op'.
+Removing unused module `\pa_conv_2c'.
+Removing unused module `\pa_abs_regime'.
+Removing unused module `\pa_add_1'.
+Removing unused module `\pa_add_sub_N'.
+Removing unused module `\pa_add_N_in'.
+Removing unused module `\pa_sub_N_in'.
+Removing unused module `\pa_add_N'.
+Removing unused module `\pa_sub_N'.
+Removing unused module `\pa_data_extract_v1'.
+Removing unused module `\pa_posit_add'.
+Removing unused module `\posit_add_own'.
+Removing unused module `\posit_mul_own'.
+Removing unused module `\posit_dec'.
+Removing unused module `\fix_mul32'.
+Removing unused module `\fix_add64'.
+Removing unused module `\fix_add32'.
+Removing unused module `\int8_mac32_core'.
+Removing unused module `\int8_mul_core'.
+Removing unused module `\mxint8_dot32'.
+Removing unused module `\kulisch_mac_fp'.
+Removing unused module `\quire_to_posit'.
+Removing unused module `\quire_mac_posit'.
+Removing unused module `\posit_dec_pg'.
+Removing unused module `\posit_encode'.
+Removing unused module `\add_tree'.
+Removed 35 unused modules.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree
+Used module:                         $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree
+Used module:                             $paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Used module:     \mxfp8_dot32
+Used module:         $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree
+Used module:             $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree
+Used module:                 $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree
+Used module:                     $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree
+Used module:                         $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree
+Used module:                             $paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_dot32.
+Optimizing module $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree.
+Optimizing module $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree.
+Optimizing module $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree.
+Optimizing module $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree.
+Optimizing module mxfp8_e4m3_dot32_w.
+Optimizing module $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree.
+Optimizing module $paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree.
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module mxfp8_dot32.
+Deleting now unused module $paramod$e5436d5eff553557b9aed2d8e5923b936af081df\add_tree.
+Deleting now unused module $paramod$dc7f36e50711a9987279fe35aa4a2d484658e1de\add_tree.
+Deleting now unused module $paramod$6b2e6416d3ff19df2e3556faf578ac74f7ca4dc2\add_tree.
+Deleting now unused module $paramod$e8a74810153e79ec8e0c384bf93b60b3704e63f5\add_tree.
+Deleting now unused module $paramod$c5d58af265591b44a56a5142527a852a0ea7791b\add_tree.
+Deleting now unused module $paramod$9e68b8a69ae37645f8ec3c7a457dec55b2cd3c33\add_tree.
+<suppressed ~12 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+Removed 0 unused cells and 353 unused wires.
+<suppressed ~1 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module mxfp8_e4m3_dot32_w...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+<suppressed ~192 debug messages>
+Removed a total of 64 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxfp8_e4m3_dot32_w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxfp8_e4m3_dot32_w.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+Removed 0 unused cells and 64 unused wires.
+<suppressed ~1 debug messages>
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxfp8_e4m3_dot32_w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxfp8_e4m3_dot32_w.
+Performed a total of 0 changes.
+
+8.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.7.16. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxfp8_e4m3_dot32_w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxfp8_e4m3_dot32_w.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.9.9. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$634 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$632 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$631 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$618 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$616 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$615 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$602 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$600 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$599 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$586 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$584 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$583 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$570 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$568 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$567 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$554 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$552 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$551 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$538 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$536 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$535 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$522 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$520 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$519 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$506 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$504 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$503 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$490 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$488 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$487 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$474 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$472 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$471 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$458 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$456 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$455 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$442 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$440 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$439 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$426 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$424 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$423 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$410 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$408 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$407 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$394 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$392 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$391 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$378 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$376 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$375 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$362 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$360 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$359 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$346 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$344 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$343 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$330 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$328 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$327 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$314 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$312 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$311 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$298 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$296 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$295 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$282 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$280 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$279 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$266 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$264 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$263 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$250 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$248 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$247 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$234 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$232 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$231 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$218 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$216 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$215 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$202 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$200 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$199 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$186 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$184 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$183 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$170 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$168 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$167 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$154 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$152 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$151 ($sub).
+Removed top 1 bits (of 37) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$138 ($neg).
+Removed top 28 bits (of 36) from port A of cell mxfp8_e4m3_dot32_w.$flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$136 ($shl).
+Removed top 3 bits (of 5) from port B of cell mxfp8_e4m3_dot32_w.$flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$135 ($sub).
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module mxfp8_e4m3_dot32_w:
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$134 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$150 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$166 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$182 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$198 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$214 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$230 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$246 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$262 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$278 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$294 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$310 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$326 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$342 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$358 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$374 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$390 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$406 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$422 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$438 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$454 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$470 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$486 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$502 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$518 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$534 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$550 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$566 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$582 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$598 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$614 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$630 ($add).
+  creating $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:75$121 ($add).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$133 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$149 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$165 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$181 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$197 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$213 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$229 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$245 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$261 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$277 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$293 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$309 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$325 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$341 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$357 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$373 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$389 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$405 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$421 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$437 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$453 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$469 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$485 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$501 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$517 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$533 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$549 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$565 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$581 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$597 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$613 ($mul).
+  creating $macc model for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$629 ($mul).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$138 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$154 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$170 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$186 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$202 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$218 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$234 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$250 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$266 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$282 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$298 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$314 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$330 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$346 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$362 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$378 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$394 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$410 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$426 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$442 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$458 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$474 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$490 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$506 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$522 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$538 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$554 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$570 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$586 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$602 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$618 ($neg).
+  creating $macc model for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$634 ($neg).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$135 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$151 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$167 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$183 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$199 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$215 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$231 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$247 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$263 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$279 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$295 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$311 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$327 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$343 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$359 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$375 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$391 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$407 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$423 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$439 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$455 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$471 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$487 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$503 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$519 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$535 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$551 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$567 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$583 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$599 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$615 ($sub).
+  creating $macc model for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$631 ($sub).
+  creating $macc model for $flatten\u.\tree.$add$/home/user/mdposit/hw/rtl/common.v:17$800 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$804 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$804 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$804 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$804 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  creating $macc model for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807 ($add).
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$630 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$631.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$614 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$615.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$598 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$599.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$582 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$583.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$566 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$567.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$550 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$551.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$534 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$535.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$518 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$519.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$502 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$503.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$486 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$487.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$470 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$471.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$454 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$455.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$438 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$439.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$422 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$423.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$406 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$407.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$390 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$391.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$374 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$375.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$358 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$359.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$342 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$343.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$326 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$327.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$310 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$311.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$294 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$295.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$278 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$279.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$262 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$263.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$246 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$247.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$230 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$231.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$214 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$215.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$198 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$199.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$182 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$183.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$166 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$167.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$150 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$151.
+  merging $macc model for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:66$134 into $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$135.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$634.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$618.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$602.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$586.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$570.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$554.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$538.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$522.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$506.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$490.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$474.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$458.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$442.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$426.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$410.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$394.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$378.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$362.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$346.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$330.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$314.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$298.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$282.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$266.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$250.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$234.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$218.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$202.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$186.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$170.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$154.
+  creating $alu model for $macc $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$138.
+  creating $alu model for $macc $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:75$121.
+  creating $alu model for $macc $flatten\u.\tree.$add$/home/user/mdposit/hw/rtl/common.v:17$800.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$804.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$804.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$804.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$804.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $alu model for $macc $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807.
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$613: $auto$alumacc.cc:365:replace_macc$808
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$597: $auto$alumacc.cc:365:replace_macc$809
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$581: $auto$alumacc.cc:365:replace_macc$810
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$565: $auto$alumacc.cc:365:replace_macc$811
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$549: $auto$alumacc.cc:365:replace_macc$812
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$533: $auto$alumacc.cc:365:replace_macc$813
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$517: $auto$alumacc.cc:365:replace_macc$814
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$501: $auto$alumacc.cc:365:replace_macc$815
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$485: $auto$alumacc.cc:365:replace_macc$816
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$469: $auto$alumacc.cc:365:replace_macc$817
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$453: $auto$alumacc.cc:365:replace_macc$818
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$437: $auto$alumacc.cc:365:replace_macc$819
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$421: $auto$alumacc.cc:365:replace_macc$820
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$405: $auto$alumacc.cc:365:replace_macc$821
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$389: $auto$alumacc.cc:365:replace_macc$822
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$373: $auto$alumacc.cc:365:replace_macc$823
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$357: $auto$alumacc.cc:365:replace_macc$824
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$341: $auto$alumacc.cc:365:replace_macc$825
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$325: $auto$alumacc.cc:365:replace_macc$826
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$309: $auto$alumacc.cc:365:replace_macc$827
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$293: $auto$alumacc.cc:365:replace_macc$828
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$277: $auto$alumacc.cc:365:replace_macc$829
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$261: $auto$alumacc.cc:365:replace_macc$830
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$245: $auto$alumacc.cc:365:replace_macc$831
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$229: $auto$alumacc.cc:365:replace_macc$832
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$213: $auto$alumacc.cc:365:replace_macc$833
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$197: $auto$alumacc.cc:365:replace_macc$834
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$181: $auto$alumacc.cc:365:replace_macc$835
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$165: $auto$alumacc.cc:365:replace_macc$836
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$149: $auto$alumacc.cc:365:replace_macc$837
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$133: $auto$alumacc.cc:365:replace_macc$838
+  creating $macc cell for $flatten\u.$mul$/home/user/mdposit/hw/rtl/mx_int.v:65$629: $auto$alumacc.cc:365:replace_macc$839
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$631: $auto$alumacc.cc:365:replace_macc$840
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$135: $auto$alumacc.cc:365:replace_macc$841
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$151: $auto$alumacc.cc:365:replace_macc$842
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$167: $auto$alumacc.cc:365:replace_macc$843
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$183: $auto$alumacc.cc:365:replace_macc$844
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$199: $auto$alumacc.cc:365:replace_macc$845
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$215: $auto$alumacc.cc:365:replace_macc$846
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$231: $auto$alumacc.cc:365:replace_macc$847
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$247: $auto$alumacc.cc:365:replace_macc$848
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$263: $auto$alumacc.cc:365:replace_macc$849
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$279: $auto$alumacc.cc:365:replace_macc$850
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$295: $auto$alumacc.cc:365:replace_macc$851
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$311: $auto$alumacc.cc:365:replace_macc$852
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$327: $auto$alumacc.cc:365:replace_macc$853
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$343: $auto$alumacc.cc:365:replace_macc$854
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$359: $auto$alumacc.cc:365:replace_macc$855
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$375: $auto$alumacc.cc:365:replace_macc$856
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$391: $auto$alumacc.cc:365:replace_macc$857
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$407: $auto$alumacc.cc:365:replace_macc$858
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$423: $auto$alumacc.cc:365:replace_macc$859
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$439: $auto$alumacc.cc:365:replace_macc$860
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$455: $auto$alumacc.cc:365:replace_macc$861
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$471: $auto$alumacc.cc:365:replace_macc$862
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$487: $auto$alumacc.cc:365:replace_macc$863
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$503: $auto$alumacc.cc:365:replace_macc$864
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$519: $auto$alumacc.cc:365:replace_macc$865
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$535: $auto$alumacc.cc:365:replace_macc$866
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$551: $auto$alumacc.cc:365:replace_macc$867
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$567: $auto$alumacc.cc:365:replace_macc$868
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$583: $auto$alumacc.cc:365:replace_macc$869
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$599: $auto$alumacc.cc:365:replace_macc$870
+  creating $macc cell for $flatten\u.$sub$/home/user/mdposit/hw/rtl/mx_int.v:66$615: $auto$alumacc.cc:365:replace_macc$871
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$872
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$875
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$878
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$881
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$884
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$887
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$804: $auto$alumacc.cc:485:replace_alu$890
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$893
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$896
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$899
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$902
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$905
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$908
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$804: $auto$alumacc.cc:485:replace_alu$911
+  creating $alu cell for $flatten\u.\tree.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$914
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$917
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$920
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$923
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$926
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$929
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$932
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$804: $auto$alumacc.cc:485:replace_alu$935
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$938
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$941
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$944
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_lo.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$947
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$807: $auto$alumacc.cc:485:replace_alu$950
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$806: $auto$alumacc.cc:485:replace_alu$953
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$804: $auto$alumacc.cc:485:replace_alu$956
+  creating $alu cell for $flatten\u.\tree.\node.t_hi.$add$/home/user/mdposit/hw/rtl/common.v:17$802: $auto$alumacc.cc:485:replace_alu$959
+  creating $alu cell for $flatten\u.\tree.$add$/home/user/mdposit/hw/rtl/common.v:17$800: $auto$alumacc.cc:485:replace_alu$962
+  creating $alu cell for $flatten\u.$add$/home/user/mdposit/hw/rtl/mx_int.v:75$121: $auto$alumacc.cc:485:replace_alu$965
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$138: $auto$alumacc.cc:485:replace_alu$968
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$154: $auto$alumacc.cc:485:replace_alu$971
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$170: $auto$alumacc.cc:485:replace_alu$974
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$186: $auto$alumacc.cc:485:replace_alu$977
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$202: $auto$alumacc.cc:485:replace_alu$980
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$218: $auto$alumacc.cc:485:replace_alu$983
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$234: $auto$alumacc.cc:485:replace_alu$986
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$250: $auto$alumacc.cc:485:replace_alu$989
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$266: $auto$alumacc.cc:485:replace_alu$992
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$282: $auto$alumacc.cc:485:replace_alu$995
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$298: $auto$alumacc.cc:485:replace_alu$998
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$314: $auto$alumacc.cc:485:replace_alu$1001
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$330: $auto$alumacc.cc:485:replace_alu$1004
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$346: $auto$alumacc.cc:485:replace_alu$1007
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$362: $auto$alumacc.cc:485:replace_alu$1010
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$378: $auto$alumacc.cc:485:replace_alu$1013
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$394: $auto$alumacc.cc:485:replace_alu$1016
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$410: $auto$alumacc.cc:485:replace_alu$1019
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$426: $auto$alumacc.cc:485:replace_alu$1022
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$442: $auto$alumacc.cc:485:replace_alu$1025
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$458: $auto$alumacc.cc:485:replace_alu$1028
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$474: $auto$alumacc.cc:485:replace_alu$1031
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$490: $auto$alumacc.cc:485:replace_alu$1034
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$506: $auto$alumacc.cc:485:replace_alu$1037
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$522: $auto$alumacc.cc:485:replace_alu$1040
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$538: $auto$alumacc.cc:485:replace_alu$1043
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$554: $auto$alumacc.cc:485:replace_alu$1046
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$570: $auto$alumacc.cc:485:replace_alu$1049
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$586: $auto$alumacc.cc:485:replace_alu$1052
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$602: $auto$alumacc.cc:485:replace_alu$1055
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$618: $auto$alumacc.cc:485:replace_alu$1058
+  creating $alu cell for $flatten\u.$neg$/home/user/mdposit/hw/rtl/mx_int.v:69$634: $auto$alumacc.cc:485:replace_alu$1061
+  created 64 $alu and 64 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+Found 32 cells in module mxfp8_e4m3_dot32_w that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$632 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$616 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$600 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$584 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$568 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$552 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$536 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$520 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$504 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$488 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$472 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$456 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$440 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$424 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$408 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$392 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$376 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$360 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$344 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$328 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$312 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$296 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$280 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$264 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$248 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$232 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$216 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$200 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$184 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$168 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$152 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+  Analyzing resource sharing options for $flatten\u.$shl$/home/user/mdposit/hw/rtl/mx_int.v:67$136 ($shl):
+    Cell is always active. Therefore no sharing is possible.
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxfp8_e4m3_dot32_w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxfp8_e4m3_dot32_w.
+Performed a total of 0 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+Removed 32 unused cells and 32 unused wires.
+<suppressed ~33 debug messages>
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxfp8_e4m3_dot32_w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxfp8_e4m3_dot32_w.
+Performed a total of 0 changes.
+
+8.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.15.16. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mxfp8_e4m3_dot32_w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mxfp8_e4m3_dot32_w.
+Performed a total of 0 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+
+8.20.10. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc.
+  add { \u.el[30].ma [3] \x [498:496] } * { \u.el[30].mb [3] \x [242:240] } (4x4 bits, unsigned)
+Using template $paramod$c7f685413b22256ea2bbbfc71a16a94e0ecdf3fb\_90_alu for cells of type $alu.
+Using template $paramod$4ccbe221165818e15f326ddee3d1183c7924e12f\_90_alu for cells of type $alu.
+Using template $paramod$9c7d13c1edbd4d27a85edb6208279a64037aa7b0\_90_alu for cells of type $alu.
+Using template $paramod$445c63d4194be6438b67f4f941870a6ab959ba80\_90_alu for cells of type $alu.
+Using template $paramod$35a69cb9a70c12a16833c695168dfe15d5378044\_90_alu for cells of type $alu.
+Using template $paramod$7ad0a2715cbe7438acc372ec84186a7c022b6ee1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$constmap:7bca3ba18891fa57f55ac39d9d95200b13417c54$paramod$e49369be0a7dd17741fadcfabffb084d4bccda6b\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+  add \u.el[0].Ea (4 bits, unsigned)
+  add \u.el[0].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add \u.el[31].Ea (4 bits, unsigned)
+  add \u.el[31].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$a85374605873d85454ebf55103d928387ea68300\_90_alu for cells of type $alu.
+  add { \u.el[29].ma [3] \x [490:488] } * { \u.el[29].mb [3] \x [234:232] } (4x4 bits, unsigned)
+  add \u.el[30].Ea (4 bits, unsigned)
+  add \u.el[30].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[28].ma [3] \x [482:480] } * { \u.el[28].mb [3] \x [226:224] } (4x4 bits, unsigned)
+  add \u.el[29].Ea (4 bits, unsigned)
+  add \u.el[29].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[27].ma [3] \x [474:472] } * { \u.el[27].mb [3] \x [218:216] } (4x4 bits, unsigned)
+  add \u.el[28].Ea (4 bits, unsigned)
+  add \u.el[28].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[26].ma [3] \x [466:464] } * { \u.el[26].mb [3] \x [210:208] } (4x4 bits, unsigned)
+  add \u.el[27].Ea (4 bits, unsigned)
+  add \u.el[27].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[25].ma [3] \x [458:456] } * { \u.el[25].mb [3] \x [202:200] } (4x4 bits, unsigned)
+  add \u.el[26].Ea (4 bits, unsigned)
+  add \u.el[26].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[24].ma [3] \x [450:448] } * { \u.el[24].mb [3] \x [194:192] } (4x4 bits, unsigned)
+  add \u.el[25].Ea (4 bits, unsigned)
+  add \u.el[25].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[23].ma [3] \x [442:440] } * { \u.el[23].mb [3] \x [186:184] } (4x4 bits, unsigned)
+  add \u.el[24].Ea (4 bits, unsigned)
+  add \u.el[24].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[22].ma [3] \x [434:432] } * { \u.el[22].mb [3] \x [178:176] } (4x4 bits, unsigned)
+  add \u.el[23].Ea (4 bits, unsigned)
+  add \u.el[23].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[21].ma [3] \x [426:424] } * { \u.el[21].mb [3] \x [170:168] } (4x4 bits, unsigned)
+  add \u.el[22].Ea (4 bits, unsigned)
+  add \u.el[22].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[20].ma [3] \x [418:416] } * { \u.el[20].mb [3] \x [162:160] } (4x4 bits, unsigned)
+  add \u.el[21].Ea (4 bits, unsigned)
+  add \u.el[21].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[19].ma [3] \x [410:408] } * { \u.el[19].mb [3] \x [154:152] } (4x4 bits, unsigned)
+  add \u.el[20].Ea (4 bits, unsigned)
+  add \u.el[20].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[18].ma [3] \x [402:400] } * { \u.el[18].mb [3] \x [146:144] } (4x4 bits, unsigned)
+  add \u.el[19].Ea (4 bits, unsigned)
+  add \u.el[19].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[17].ma [3] \x [394:392] } * { \u.el[17].mb [3] \x [138:136] } (4x4 bits, unsigned)
+  add \u.el[18].Ea (4 bits, unsigned)
+  add \u.el[18].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[16].ma [3] \x [386:384] } * { \u.el[16].mb [3] \x [130:128] } (4x4 bits, unsigned)
+  add \u.el[17].Ea (4 bits, unsigned)
+  add \u.el[17].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[15].ma [3] \x [378:376] } * { \u.el[15].mb [3] \x [122:120] } (4x4 bits, unsigned)
+  add \u.el[16].Ea (4 bits, unsigned)
+  add \u.el[16].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[14].ma [3] \x [370:368] } * { \u.el[14].mb [3] \x [114:112] } (4x4 bits, unsigned)
+  add \u.el[15].Ea (4 bits, unsigned)
+  add \u.el[15].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[13].ma [3] \x [362:360] } * { \u.el[13].mb [3] \x [106:104] } (4x4 bits, unsigned)
+  add \u.el[14].Ea (4 bits, unsigned)
+  add \u.el[14].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[12].ma [3] \x [354:352] } * { \u.el[12].mb [3] \x [98:96] } (4x4 bits, unsigned)
+  add \u.el[13].Ea (4 bits, unsigned)
+  add \u.el[13].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[11].ma [3] \x [346:344] } * { \u.el[11].mb [3] \x [90:88] } (4x4 bits, unsigned)
+  add \u.el[12].Ea (4 bits, unsigned)
+  add \u.el[12].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[10].ma [3] \x [338:336] } * { \u.el[10].mb [3] \x [82:80] } (4x4 bits, unsigned)
+  add \u.el[11].Ea (4 bits, unsigned)
+  add \u.el[11].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[9].ma [3] \x [330:328] } * { \u.el[9].mb [3] \x [74:72] } (4x4 bits, unsigned)
+  add \u.el[10].Ea (4 bits, unsigned)
+  add \u.el[10].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[8].ma [3] \x [322:320] } * { \u.el[8].mb [3] \x [66:64] } (4x4 bits, unsigned)
+  add \u.el[9].Ea (4 bits, unsigned)
+  add \u.el[9].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[7].ma [3] \x [314:312] } * { \u.el[7].mb [3] \x [58:56] } (4x4 bits, unsigned)
+  add \u.el[8].Ea (4 bits, unsigned)
+  add \u.el[8].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[6].ma [3] \x [306:304] } * { \u.el[6].mb [3] \x [50:48] } (4x4 bits, unsigned)
+  add \u.el[7].Ea (4 bits, unsigned)
+  add \u.el[7].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[5].ma [3] \x [298:296] } * { \u.el[5].mb [3] \x [42:40] } (4x4 bits, unsigned)
+  add \u.el[6].Ea (4 bits, unsigned)
+  add \u.el[6].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[4].ma [3] \x [290:288] } * { \u.el[4].mb [3] \x [34:32] } (4x4 bits, unsigned)
+  add \u.el[5].Ea (4 bits, unsigned)
+  add \u.el[5].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[3].ma [3] \x [282:280] } * { \u.el[3].mb [3] \x [26:24] } (4x4 bits, unsigned)
+  add \u.el[4].Ea (4 bits, unsigned)
+  add \u.el[4].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[2].ma [3] \x [274:272] } * { \u.el[2].mb [3] \x [18:16] } (4x4 bits, unsigned)
+  add \u.el[3].Ea (4 bits, unsigned)
+  add \u.el[3].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[1].ma [3] \x [266:264] } * { \u.el[1].mb [3] \x [10:8] } (4x4 bits, unsigned)
+  add \u.el[2].Ea (4 bits, unsigned)
+  add \u.el[2].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[0].ma [3] \x [258:256] } * { \u.el[0].mb [3] \x [2:0] } (4x4 bits, unsigned)
+  add \u.el[1].Ea (4 bits, unsigned)
+  add \u.el[1].Eb (4 bits, unsigned)
+  add 5'11110 (5 bits, unsigned)
+  add { \u.el[31].ma [3] \x [506:504] } * { \u.el[31].mb [3] \x [250:248] } (4x4 bits, unsigned)
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100110 for cells of type $lcu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000101010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~15870 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+<suppressed ~12655 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+<suppressed ~423 debug messages>
+Removed a total of 141 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+Removed 1670 unused cells and 8406 unused wires.
+<suppressed ~1671 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing ABC pass (technology mapping using ABC).
+
+8.23.1. Extracting gate netlist of module `\mxfp8_e4m3_dot32_w' to `<abc-temp-dir>/input.blif'..
+Extracted 21228 gates and 21758 wires to a netlist network with 528 inputs and 52 outputs.
+
+8.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      598
+ABC RESULTS:               MUX cells:     2240
+ABC RESULTS:              NAND cells:      516
+ABC RESULTS:             ORNOT cells:      631
+ABC RESULTS:               NOT cells:     1855
+ABC RESULTS:              XNOR cells:     1501
+ABC RESULTS:                OR cells:     3809
+ABC RESULTS:               NOR cells:     2186
+ABC RESULTS:            ANDNOT cells:     5357
+ABC RESULTS:               XOR cells:     2984
+ABC RESULTS:        internal signals:    21178
+ABC RESULTS:           input signals:      528
+ABC RESULTS:          output signals:       52
+Removing temp directory.
+
+8.24. Executing OPT pass (performing simple optimizations).
+
+8.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mxfp8_e4m3_dot32_w.
+<suppressed ~832 debug messages>
+
+8.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mxfp8_e4m3_dot32_w'.
+Removed a total of 0 cells.
+
+8.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+Removed 64 unused cells and 7627 unused wires.
+<suppressed ~446 debug messages>
+
+8.24.5. Finished fast OPT passes.
+
+8.25. Executing HIERARCHY pass (managing design hierarchy).
+
+8.25.1. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+
+8.25.2. Analyzing design hierarchy..
+Top module:  \mxfp8_e4m3_dot32_w
+Removed 0 unused modules.
+
+8.26. Printing statistics.
+
+=== mxfp8_e4m3_dot32_w ===
+
+   Number of wires:              21765
+   Number of wire bits:          24367
+   Number of public wires:         204
+   Number of public wire bits:    2806
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              21613
+     $_ANDNOT_                    5357
+     $_AND_                        598
+     $_MUX_                       2240
+     $_NAND_                       516
+     $_NOR_                       2186
+     $_NOT_                       1791
+     $_ORNOT_                      631
+     $_OR_                        3809
+     $_XNOR_                      1501
+     $_XOR_                       2984
+
+8.27. Executing CHECK pass (checking for obvious problems).
+Checking module mxfp8_e4m3_dot32_w...
+Found and reported 0 problems.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\mxfp8_e4m3_dot32_w' to `<abc-temp-dir>/input.blif'..
+Extracted 21613 gates and 22141 wires to a netlist network with 528 inputs and 52 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:      130
+ABC RESULTS:               NOT cells:      257
+ABC RESULTS:               MUX cells:     1056
+ABC RESULTS:             ORNOT cells:      928
+ABC RESULTS:            ANDNOT cells:      959
+ABC RESULTS:                OR cells:      340
+ABC RESULTS:               AND cells:     3503
+ABC RESULTS:               XOR cells:     2891
+ABC RESULTS:              XNOR cells:     1386
+ABC RESULTS:              NAND cells:     5402
+ABC RESULTS:        internal signals:    21561
+ABC RESULTS:           input signals:      528
+ABC RESULTS:          output signals:       52
+Removing temp directory.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mxfp8_e4m3_dot32_w..
+Removed 0 unused cells and 22141 unused wires.
+<suppressed ~1 debug messages>
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\mxfp8_e4m3_dot32_w'.
+

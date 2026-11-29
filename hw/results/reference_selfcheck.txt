@@ -1,0 +1,11 @@
+reference self-check (numref vs Universal / numpy / ml_dtypes)
+posit<8,0> decode: 256 values (exhaustive), 0 mismatches; add: 20000 random pairs, 0 mismatches; mul: 20000 random pairs, 0 mismatches
+posit<8,2> decode: 256 values (exhaustive), 0 mismatches; add: 20000 random pairs, 0 mismatches; mul: 20000 random pairs, 0 mismatches
+posit<16,1> decode: 65536 values (exhaustive), 0 mismatches; add: 20000 random pairs, 0 mismatches; mul: 20000 random pairs, 0 mismatches
+posit<16,2> decode: 65536 values (exhaustive), 0 mismatches; add: 20000 random pairs, 0 mismatches; mul: 20000 random pairs, 0 mismatches
+posit<32,2> decode: 50000 values (random), 0 mismatches; add: 20000 random pairs, 0 mismatches; mul: 20000 random pairs, 0 mismatches
+fp16 vs float16: 20000 random pairs, mismatches decode=0 add=0 mul=0 (numpy: float64 op then cast)
+bf16 vs bfloat16: 20000 random pairs, mismatches decode=0 add=0 mul=0 (numpy: float64 op then cast)
+fp8e4m3 vs float8_e4m3: 20000 random pairs, mismatches decode=0 add=0 mul=0 (numpy: float64 op then cast)
+fp8e4m3fn vs float8_e4m3fn: 20000 random pairs, mismatches decode=0 add=0 mul=0 (numpy: float64 op then cast)
+fp32 vs float32: 20000 random pairs, mismatches decode=0 add=0 mul=0 (numpy: float64 op then cast)
