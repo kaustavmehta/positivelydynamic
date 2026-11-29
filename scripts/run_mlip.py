@@ -55,6 +55,15 @@ def rep_full_jobs():
     return [job('f64', c, a, steps=2500, tag='repfull', perturb=(1e-3, 200 + k))
             for k in (1, 2, 3) for c in ('p16e2', 'p16e1', 'fp16') for a in ('native', 'quire')]
 
+def probe_jobs(n=60):
+    """fusion-rate probe: many cheap 10 ps runs from perturbed starts (1e-3 A), float64 vs int8 vs MXINT8 networks"""
+    J = []
+    for k in range(n):
+        J.append(job('f64', 'f64', 'native', tag='probe', perturb=(1e-3, 300 + k)))
+        J.append(job('f64', nn='int8', nnacc='exact', tag='probe', perturb=(1e-3, 300 + k)))
+        J.append(job('f64', nn='mxint8', nnacc='exact', tag='probe', perturb=(1e-3, 300 + k)))
+    return J
+
 def rev_jobs():
     J = []
     for n in [100, 500]:
@@ -81,6 +90,7 @@ if __name__ == '__main__':
     if what in ('grid', 'all'): J += grid_jobs()
     if what in ('rep', 'all'): J += rep_jobs()
     if what in ('repfull', 'all'): J += rep_full_jobs()
+    if what in ('probe', 'all'): J += probe_jobs()
     if what in ('rev', 'all'): J += rev_jobs()
     if what in ('long', 'all'): J += long_jobs()
     print(len(J), 'jobs'); run_jobs(J)

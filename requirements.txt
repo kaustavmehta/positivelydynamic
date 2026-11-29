@@ -5,3 +5,4 @@ ase==3.30.0
 ml_dtypes==0.7.0
 softposit==0.3.4.4
 # torch CPU wheel: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+markdown==3.7

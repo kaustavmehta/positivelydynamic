@@ -153,8 +153,8 @@ def fig_h2():
             for r in ML:
                 if r['reverse'] or r.get('mode') != 'full' or r['pos'] != 'f64' or r['compute'] != c or r['acc'] != a: continue
                 if not (r['name'].startswith('grid__') or r['name'].startswith('repfull__')): continue
-                s_ = series('mlip', r['name'])
-                if s_ is not None and r['t_instab'] is None: des.append(energy_walk(s_['t'], s_['E'], 108)[3])
+                d_ = de_trunc('mlip', r, 108)
+                if np.isfinite(d_): des.append(d_)
             if not des: continue
             des = np.array(des); m, fill = ACC_MARK[a]
             ax.plot([k + dx] * len(des), des, marker=m, ms=5, color=FMT_COLOR[c], mfc=FMT_COLOR[c] if fill == 'full' else 'white', mew=1.4, ls='none', alpha=0.85)
@@ -316,7 +316,8 @@ def fig_long():
         s = series('lj', r['name']);
         if s is None: continue
         _, pos, comp, acc = r['name'].split('__')[:4]
-        axes[0].plot(s['t'], (s['E'] - s['E'][0]) / 256, color=FMT_COLOR[comp], ls='-' if acc == 'quire' else (0, (3, 1.5)), lw=1.4,
+        ls = (0, (1, 1.2)) if pos == 'fix32' else ('-' if (acc == 'quire' or comp in ('f64', 'f32')) else (0, (3, 1.5)))
+        axes[0].plot(s['t'], (s['E'] - s['E'][0]) / 256, color=FMT_COLOR[comp], ls=ls, lw=1.4 if comp not in ('f64', 'f32') else 2.0,
                      label=f'{POS_LABEL[pos]} · {FMT_LABEL[comp]} · {acc}')
     axes[0].set_xlabel('time (τ)'); axes[0].set_ylabel('(E − E₀)/N (ε)'); axes[0].set_title('LJ long runs (250 τ)'); axes[0].legend(fontsize=6)
     for r in ML:
@@ -324,9 +325,14 @@ def fig_long():
         s = series('mlip', r['name'])
         if s is None: continue
         parts = r['name'].split('__')
-        if r['mode'] == 'quant': lab, col, ls = f"{POS_LABEL[r['pos']]} · NN {r['nn']}", C['yellow'] if r['nn'] == 'int8' else C['red'], '-'
-        else: lab, col, ls = f"{POS_LABEL[r['pos']]} · {FMT_LABEL[r['compute']]} · {r['acc']}", FMT_COLOR[r['compute']], '-' if r['acc'] == 'quire' else (0, (3, 1.5))
-        axes[1].plot(s['t'], (s['E'] - s['E'][0]) / 108, color=col, ls=ls, lw=1.4, label=lab)
+        NNC = {'int8': C['yellow'], 'mxint8': C['orange'], 'p8e1s': C['violet']}
+        if r['mode'] == 'quant': lab, col, ls = f"{POS_LABEL[r['pos']]} · network {r['nn']}", NNC.get(r['nn'], C['red']), '-'
+        else: lab, col, ls = (f"{POS_LABEL[r['pos']]} · {FMT_LABEL[r['compute']]} · {r['acc']}", FMT_COLOR[r['compute']],
+                              '-' if (r['acc'] == 'quire' or r['compute'] in ('f64', 'f32')) else (0, (3, 1.5)))
+        if r.get('t_fuse') is not None: lab += f"  (atoms fused at {r['t_fuse']:.0f} ps ×)"
+        axes[1].plot(s['t'], (s['E'] - s['E'][0]) / 108, color=col, ls=ls, lw=1.4 if r['compute'] not in ('f64', 'f32') or r['mode'] == 'quant' else 2.0, label=lab)
+        if r.get('t_fuse') is not None:
+            k = int(np.argmin(np.abs(s['t'] - r['t_fuse']))); axes[1].plot(s['t'][k], (s['E'][k] - s['E'][0]) / 108, marker='x', ms=10, mew=2, color=INK)
     axes[1].set_xlabel('time (ps)'); axes[1].set_ylabel('(E − E₀)/N (eV)'); axes[1].set_title('Cu MLIP long runs (30 ps)'); axes[1].legend(fontsize=6)
     save(fig, 'fig8_long_runs.png')
 
@@ -345,16 +351,20 @@ def fig_pareto():
              ('posit16 es1', 'p16e1', 'native', 'posit16_1', 'mac'), ('posit8 es2', 'p8e2', 'native', 'posit8_2', 'mac'),
              ('posit8 es0', 'p8e0', 'native', 'posit8_0', 'mac'),
              ('posit16 es2 + quire', 'p16e2', 'quire', 'posit16_2', 'quire_mac'), ('posit32 + quire', 'p32e2', 'quire', 'posit32_2', 'quire_mac'),
-             ('posit8 es2 + quire', 'p8e2', 'quire', 'posit8_2', 'quire_mac'), ('float16 + Kulisch', 'fp16', 'quire', 'fp16', 'quire_mac'),
-             ('bfloat16 + Kulisch', 'bf16', 'quire', 'bf16', 'quire_mac')]
+             ('posit8 es2 + quire', 'p8e2', 'quire', 'posit8_2', 'quire_mac'), ('float16 + Kulisch', 'fp16', 'quire', 'fp16', 'kulisch_mac'),
+             ('bfloat16 + Kulisch', 'bf16', 'quire', 'bf16', 'kulisch_mac')]
     pts = []
     for lab, comp, acc, hf, unit in cands:
         h = hw_cost(hf, unit); f = next((r for r in LJF if r['pos'] == 'f64' and r['compute'] == comp and r['acc'] == acc), None)
         d = lj('f64', comp, acc)
-        if h and f and h.get('nand2_eq'): pts.append((lab, comp, acc, float(h['nand2_eq']), f['rel_rmse'], abs(d['drift']) if d and d['drift'] is not None else np.nan, d and d['t_instab'] is not None))
+        RS = rep_stats(); de = np.nan
+        if ('f64', comp, acc) in RS: de = float(np.exp(np.mean(np.log([x[5] for x in RS[('f64', comp, acc)]]))))
+        elif d and d['t_instab'] is None:
+            s_ = series('lj', d['name']); de = energy_walk(s_['t'], s_['E'], 256)[3]
+        if h and f and h.get('nand2_eq'): pts.append((lab, comp, acc, float(h['nand2_eq']), f['rel_rmse'], de, d and d['t_instab'] is not None))
     if not pts: print('pareto: no matching hw rows'); return
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    for ax, k, yl in [(axes[0], 4, 'LJ relative force RMSE'), (axes[1], 5, 'LJ |energy drift| (ε/atom/τ)')]:
+    for ax, k, yl in [(axes[0], 4, 'LJ relative force RMSE'), (axes[1], 5, 'LJ energy diffusion D_E (ε²/atom²/τ)')]:
         P = sorted(pts, key=lambda p: p[3])
         best, front = np.inf, []
         for p in P:
@@ -363,9 +373,10 @@ def fig_pareto():
         for p in pts:
             m, fill = ACC_MARK[p[2]]
             ax.plot(p[3], p[k], marker='x' if p[6] else m, ms=8, color=FMT_COLOR[p[1]], mfc=FMT_COLOR[p[1]] if fill == 'full' else 'white', mew=1.6, ls='none')
-            ax.annotate(p[0], (p[3], p[k]), textcoords='offset points', xytext=(5, 3), fontsize=6.5, color=INK)
+            off = {'posit8 es0': (4, -11), 'float16': (5, -11), 'posit16 es1': (5, -11)}.get(p[0], (5, 3)) if k == 4 else (5, 3)
+            ax.annotate(p[0], (p[3], p[k]), textcoords='offset points', xytext=off, fontsize=6.5, color=INK)
         ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('MAC unit cost (NAND2-equivalent gates, Yosys; proxy)'); ax.set_ylabel(yl)
-    axes[0].set_title('fidelity vs hardware cost: force error'); axes[1].set_title('fidelity vs hardware cost: energy drift')
+    axes[0].set_title('fidelity vs hardware cost: force error'); axes[1].set_title('fidelity vs hardware cost: energy random walk\n(stable configurations; replica geo-mean where available)', fontsize=9)
     save(fig, 'fig9_pareto.png')
     # 8-bit MLIP network: MAC cost per format vs force error of the quantized network
     nn = [('int8 + int32 acc', 'int8', 'exact', 'int8', 'mac'), ('MXINT8 (per element)', 'mxint8', 'exact', 'mxint8', 'mac_per_element'),
@@ -379,17 +390,29 @@ def fig_pareto():
         h = hw_cost(hf, unit); f = next((r for r in MLF if r['set'] == 'nve_liquid' and r['nn'] == s_ and r['nnacc'] == acc), None)
         if h and f: q.append((lab, s_, acc, float(h['nand2_eq']), f['rel_rmse']))
     if q:
-        fig, ax = plt.subplots(figsize=(6.5, 4))
+        fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
         fam = lambda s: C['green'] if s.startswith('p') else (C['yellow'] if 'int' in s else (C['orange'] if 'mx' in s or s == 'fp8' else C['blue']))
+        offs = {'scaled posit8 es2, native': (5, -11), 'scaled posit8 es2 + quire': (5, -11), 'FP8 E4M3, native': (-20, 7), 'MXINT8 (per element)': (-30, -12)}
+        q2 = []
         for lab, s_, acc, x, y in q:
-            m, fill = ACC_MARK[acc]
-            ax.plot(x, y, marker=m, ms=8, color=fam(s_), mfc=fam(s_) if fill == 'full' else 'white', mew=1.6, ls='none')
-            ax.annotate(lab, (x, y), textcoords='offset points', xytext=(5, 3), fontsize=6.5)
-        ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('MAC cost (NAND2-eq, Yosys proxy)'); ax.set_ylabel('relative force RMSE (Cu MLIP, NN quantized)')
-        ax.set_title('8-bit network formats: fidelity vs MAC cost')
+            reps = mlip_reps(f'grid__f64__nn-{s_}__{acc}__n5000'); des = [d for _, d in reps if np.isfinite(d)]
+            unstable = any(r['t_instab'] is not None for r, _ in reps)
+            de = float(np.exp(np.mean(np.log(des)))) if des and not unstable else np.nan
+            q2.append((lab, s_, acc, x, y, de, unstable))
+        for ax, k, yl in [(axes[0], 4, 'relative force RMSE (Cu MLIP, network quantized)'), (axes[1], 5, 'energy diffusion D_E (eV²/atom²/ps), replica geo-mean')]:
+            for p in q2:
+                m, fill = ACC_MARK[p[2]]
+                if k == 5 and not np.isfinite(p[5]):
+                    continue
+                ax.plot(p[3], p[k], marker=m, ms=8, color=fam(p[1]), mfc=fam(p[1]) if fill == 'full' else 'white', mew=1.6, ls='none')
+                ax.annotate(p[0], (p[3], p[k]), textcoords='offset points', xytext=offs.get(p[0], (5, 3)), fontsize=6.5)
+            ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('MAC cost (NAND2-eq, Yosys proxy)'); ax.set_ylabel(yl)
+        axes[0].set_title('network formats: force error vs MAC cost')
+        axes[1].set_title('network formats: energy random walk vs MAC cost\n(unstable configurations omitted)', fontsize=9)
         save(fig, 'fig10_pareto_nn8.png')
-        table('pareto_nn8.md', ['NN format', 'MAC NAND2-eq', 'rel. force RMSE'], [[a, f'{d:.0f}', fmt_e(e, 2)] for a, _, _, d, e in sorted(q, key=lambda t: t[3])])
-    table('pareto_points.md', ['configuration', 'MAC NAND2-eq', 'LJ rel. force RMSE', 'LJ |drift|', 'unstable'],
+        table('pareto_nn8.md', ['NN format', 'MAC NAND2-eq', 'rel. force RMSE', 'D_E (geo-mean)', 'unstable in any replica'],
+              [[p[0], f'{p[3]:.0f}', fmt_e(p[4], 2), fmt_e(p[5], 2), 'yes' if p[6] else 'no'] for p in sorted(q2, key=lambda t: t[3])])
+    table('pareto_points.md', ['configuration', 'MAC NAND2-eq', 'LJ rel. force RMSE', 'LJ D_E', 'unstable'],
           [[p[0], f'{p[3]:.0f}', fmt_e(p[4], 2), fmt_e(p[5], 1), 'yes' if p[6] else 'no'] for p in sorted(pts, key=lambda p: p[3])])
 
 # ---------------------------------------------------------------- summary tables
@@ -473,15 +496,71 @@ def energy_walk(t, E, n):
     DE = np.mean(rms[sel] ** 2 / (2 * L[sel])) if sel.sum() else np.nan
     return L, rms, alpha, DE
 
+def de_trunc(system, r, nat):
+    s_ = series(system, r['name'])
+    if s_ is None: return np.nan
+    t, E = s_['t'], s_['E']
+    if r.get('t_instab') is not None:
+        keep = t < r['t_instab']
+        if not keep.any() or t[keep][-1] < 2.0: return np.nan   # need at least 2 time units before the failure
+        t, E = t[keep], E[keep]
+    return energy_walk(t, E, nat)[3]
+
+def fig_fusion():
+    """atom-fusion events (pair distance < 1.5 A, i.e. the MLIP hole) per simulated time, by numerics group"""
+    groups = {}
+    for r in ML:
+        if r['reverse'] or r['name'].startswith('probe__'): continue
+        if r.get('mode') == 'quant':
+            nn = r['nn']
+            g = ('network ≥32-bit' if nn == 'f32' else 'network 16-bit (bf16/fp16/posit16)' if nn in ('bf16', 'fp16', 'p16e2')
+                 else f"network 8-bit, {'exact' if r['nnacc'] == 'exact' else 'native'} accumulation")
+        else:
+            g = 'whole pipeline ≥32-bit (f64/f32/posit32)' if r['compute'] in ('f64', 'f32', 'p32e2') else 'whole pipeline 16-bit'
+        s_ = series('mlip', r['name']); tend = float(s_['t'][-1]) if s_ is not None else 0.0
+        ends = [x for x in (r.get('t_instab_energy'), r.get('t_fuse')) if x is not None]
+        exposure = min(ends) if ends else tend
+        ev = 1 if (r.get('t_fuse') is not None and (r.get('t_instab_energy') is None or r['t_fuse'] <= r['t_instab_energy'])) else 0
+        G = groups.setdefault(g, dict(runs=0, events=0, ps=0.0, names=[]))
+        G['runs'] += 1; G['events'] += ev; G['ps'] += exposure
+        if ev: G['names'].append(r['name'].replace('grid__f64__', '').replace('__n5000', ''))
+    rows = []
+    for g in sorted(groups):
+        G = groups[g]; rate = G['events'] / G['ps'] * 1000 if G['ps'] else np.nan
+        ub = (3.0 if G['events'] == 0 else np.nan) / G['ps'] * 1000 if G['ps'] else np.nan
+        rows.append([g, G['runs'], f"{G['ps']:.0f}", G['events'], f'{rate:.0f}' if G['events'] else f'0 (95% upper bound {ub:.0f})', ', '.join(G['names'])])
+    table('mlip_fusion.md', ['numerics group', 'runs', 'simulated ps (to first failure)', 'fusion events', 'rate per ns', 'runs that fused'], rows)
+
+def fig_fusion_probe():
+    """dedicated fusion-rate probe: 60 x 10 ps per scheme from perturbed starts; exact Poisson 95% intervals"""
+    from scipy.stats import chi2
+    rows, rates = [], []
+    for key, lab in [('probe__f64__f64__native', 'float64 (whole pipeline)'), ('probe__f64__nn-int8__exact', 'int8 network'),
+                     ('probe__f64__nn-mxint8__exact', 'MXINT8 network')]:
+        S = [r for r in ML if r['name'].startswith(key)]
+        if not S: continue
+        ev = sum(1 for r in S if r.get('t_fuse') is not None)
+        ps = 0.0
+        for r in S:
+            s_ = series('mlip', r['name']); tend = float(s_['t'][-1])
+            ps += r['t_fuse'] if r.get('t_fuse') is not None else tend
+        lo = chi2.ppf(0.025, 2 * ev) / 2 if ev else 0.0; hi = chi2.ppf(0.975, 2 * ev + 2) / 2
+        rows.append([lab, len(S), f'{ps:.0f}', ev, f'{1000 * ev / ps:.1f}', f'{1000 * lo / ps:.1f} – {1000 * hi / ps:.1f}'])
+        rates.append((lab, ev, ps))
+    if len(rates) == 3:
+        from scipy.stats import binomtest
+        e0, p0 = rates[0][1], rates[0][2]; e8 = rates[1][1] + rates[2][1]; p8 = rates[1][2] + rates[2][2]
+        pv = binomtest(e0, e0 + e8, p0 / (p0 + p8), alternative='less').pvalue
+        rows.append(['8-bit networks pooled vs float64', '', f'{p8:.0f} vs {p0:.0f}', f'{e8} vs {e0}', f'{1000*e8/p8:.1f} vs {1000*e0/p0:.1f}', f'one-sided conditional binomial p = {pv:.3f}'])
+    table('mlip_fusion_probe.md', ['scheme', 'runs (10 ps)', 'simulated ps', 'fusion events', 'rate per ns', '95% CI per ns'], rows)
+
 def mlip_reps(base):
     """base run + its perturbed replicas: list of (row, D_E)"""
     out = []
     for r in ML:
         if r['reverse'] or r['steps'] != 5000: continue
         if r['name'] == base or (r['name'].startswith(base + '__p') ):
-            s_ = series('mlip', r['name'])
-            DE = energy_walk(s_['t'], s_['E'], 108)[3] if (s_ is not None and r['t_instab'] is None) else np.nan
-            out.append((r, DE))
+            out.append((r, de_trunc('mlip', r, 108)))
     return out
 
 def fig_energy_walk():
@@ -525,6 +604,6 @@ def hw_table():
     table('hw_summary.md', ['format', 'add', 'mul', 'MAC (2 roundings)', 'FMA', 'quire/Kulisch MAC', 'quire→posit', 'MX per element'], rows)
 
 if __name__ == '__main__':
-    for f in [fig_lj_traces, fig_lj_heatmap, fig_h2, fig_force, fig_rev, fig_obs, fig_h3, fig_long, fig_pareto, tables, hw_table, fig_h1h2_replicas, fig_energy_walk]:
+    for f in [fig_lj_traces, fig_lj_heatmap, fig_h2, fig_force, fig_rev, fig_obs, fig_h3, fig_long, fig_pareto, tables, hw_table, fig_h1h2_replicas, fig_energy_walk, fig_fusion, fig_fusion_probe]:
         try: f()
         except Exception as e: print('FIGURE FAILED', f.__name__, repr(e))

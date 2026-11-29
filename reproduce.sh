@@ -40,8 +40,10 @@ python reference/emt_data.py data
 python scripts/run_mlip.py all
 python scripts/force_rmse_mlip.py > /dev/null
 python scripts/analyze_mlip.py
+python scripts/min_distance_mlip.py
 # ---- 6. hardware cost proxy (Yosys)
 bash hw/run_synth.sh
 # ---- 7. figures and tables
 python scripts/make_figures.py
-echo "done: see report/REPORT.md"
+python scripts/build_report_html.py
+echo "done: see report/REPORT.md (and report/REPORT.html)"

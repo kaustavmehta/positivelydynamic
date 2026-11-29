@@ -12,6 +12,17 @@ RUNS = os.path.join(ROOT, 'results', 'mlip', 'runs')
 SER = os.path.join(ROOT, 'results', 'mlip', 'series'); os.makedirs(SER, exist_ok=True)
 MODEL = R.load_model(os.path.join(ROOT, 'data', 'mlip_model.txt'))
 PS = 1000 * units.fs    # ASE time units per picosecond
+FUSE_R = 1.5            # A. Training data never goes below 1.91 A, and the float64 MLIP has an unphysical hole below about 1.7 A
+                        # (no repulsive core): a pair closer than 1.5 A means the trajectory has fallen into it ("atom fusion").
+
+def min_pair_distance(frames, box):
+    n = frames.shape[2]; iu = np.triu_indices(n, 1); out = np.full(len(frames), np.nan)
+    for k, f in enumerate(frames):
+        p = f[0]
+        if not np.all(np.isfinite(p)): break
+        d = p[:, None, :] - p[None, :, :]; d -= box * np.rint(d / box)
+        out[k] = np.sqrt(np.einsum('ijk,ijk->ij', d, d))[iu].min()
+    return out
 
 def energy_fn(p, v, box):
     return R.total_energy(MODEL, p, v, box)
@@ -34,9 +45,15 @@ def analyze(d):
     t = np.arange(len(fr)) * meta['out_every'] * dt / PS        # picoseconds
     E = M.energy_series(fr, box, energy_fn)
     row['E0_per_atom'] = E[0] / n
-    row['t_instab'] = M.first_instability(t, E, n)
-    if meta['unstable_step'] >= 0 and row['t_instab'] is None:
-        row['t_instab'] = meta['unstable_step'] * dt / PS
+    row['t_instab_energy'] = M.first_instability(t, E, n)
+    if meta['unstable_step'] >= 0 and row['t_instab_energy'] is None:
+        row['t_instab_energy'] = meta['unstable_step'] * dt / PS
+    rmin = min_pair_distance(fr, box)
+    fused = np.where(rmin < FUSE_R)[0]
+    row['t_fuse'] = float(t[fused[0]]) if len(fused) else None
+    row['min_pair_A'] = float(np.nanmin(rmin))
+    cands = [x for x in (row['t_instab_energy'], row['t_fuse']) if x is not None]
+    row['t_instab'] = min(cands) if cands else None
     ok = np.isfinite(E)
     if row['t_instab'] is not None: ok &= t < row['t_instab']
     row['drift'], row['fluct'] = M.drift_and_fluct(t[ok], E[ok], n)      # eV/atom/ps, eV/atom
